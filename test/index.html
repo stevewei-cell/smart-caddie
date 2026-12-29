@@ -15,7 +15,7 @@ button,input,select{font:inherit;color:inherit}button{min-height:44px;border:1px
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--dirt);outline-offset:2px}
 h2{font-size:21px;margin:0}h3{font-size:16px;margin:18px 0 4px}p{margin:6px 0}small,.m{color:var(--mute);font-size:14px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.sum,.sum *{font-weight:800}</style></head><body>
+.sum,.sum *{font-weight:800}.u{font-size:.56em}</style></head><body>
 <style>
 #start{min-height:100dvh;max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 24px)}
 #start h1{font-size:36px;font-stretch:88%;line-height:1.05;margin:0 0 18px}
@@ -101,14 +101,13 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 </style>
 <div id="sheets">
 <dialog id="dPL" aria-label="Plays like"><div class="sh"><div class="hd"><h2 id="plh">Plays like</h2><button data-close>Done</button></div>
- <div id="brk"></div><div id="win"></div><h3>Where to aim</h3><div id="aimb"></div><label class="chk"><input type="checkbox" id="bias2"> Allow for my usual miss</label><h3>Clubs either side</h3><div id="alts"></div>
+ <div id="brk"></div><button id="gsgo" hidden style="width:100%;margin:12px 0 0"></button><div id="win"></div><h3>Where to aim</h3><div id="aimb"></div><label class="chk"><input type="checkbox" id="bias2"> Allow for my usual miss</label><h3>Clubs either side</h3><div id="alts"></div>
  <h3>Wind and temperature</h3><p id="wxline" class="m"></p>
  <div class="f"><label>Wind speed, mph<input id="ws" type="number" inputmode="decimal" min="0" max="60"></label>
  <label>Blowing from<select id="wf"></select></label>
  <label>Temperature, °F<input id="wt" type="number" inputmode="decimal" min="20" max="120"></label>
  <label>Altitude, feet<input id="wa" type="number" inputmode="numeric" min="-300" max="12000"></label></div>
  <button id="live">Get live weather</button>
- <div class="f"><label>Green speed (stimp)<input id="stp" type="number" inputmode="decimal" min="6" max="14" step="0.5"></label></div>
  <label class="chk"><input type="checkbox" id="slope"> Allow for uphill, downhill and uneven lies</label>
  <p class="m">Forecast wind is for open ground 33 feet up. If trees or a hill shelter you, type in a lower number.</p></div></dialog>
 <dialog id="dMenu" aria-label="Menu"><div class="sh"><div class="hd"><h2>Menu</h2><button data-close>Done</button></div>
@@ -120,6 +119,11 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <h3>Wedge swings</h3><div id="wed"></div><p class="m">Yards for each swing length. Leave one blank to skip it.</p>
  <label class="chk"><input type="checkbox" id="bias"> Allow for my usual miss</label><p class="m">Adds your usual miss to the aim when your launch monitor shots clearly lean one way. Off means the aim is for wind only. Right now that is 5 wood, 7, 8 and 9 iron, all left.</p>
  <div class="f"><label>Normal temperature, °F<input id="bt" type="number" inputmode="numeric" min="30" max="110"></label><label>Normal altitude, feet<input id="ba" type="number" inputmode="numeric" min="-300" max="12000"></label></div></details>
+<details id="gsd"><summary>Green speed</summary><p class="m" id="gsn"></p>
+ <div class="f" style="align-items:end"><label>Stimp, if you know it<input id="stp" type="number" inputmode="decimal" min="6" max="15" step="0.1"></label><label>Or paces my toe stroke rolls<input id="stpp" type="number" inputmode="decimal" min="5" max="25" step="0.5"></label></div>
+ <p class="m">Enter either one and the other fills in. For paces, putt on a level spot with the putter going back to the tip of your right foot, then walk it off. One pace is 3 feet.</p>
+ <div class="f"><label>My standard on a stimp 10 green, paces<input id="toe" type="number" inputmode="decimal" min="6" max="20" step="0.5"></label></div>
+ <p class="m">Putts are shown in your standard paces, so your toe stroke is always the same number, whatever the green speed.</p></details>
 <details><summary>Finger aiming</summary>
  <p class="m">Close one eye and hold your arm straight out. Line up one edge of your fingers with the target, then aim at the other edge.</p>
  <div class="f"><label>One finger's width, inches<input id="fg" type="number" inputmode="decimal" step="0.05" min="0.3" max="1.5"></label><label>Eye to finger, inches<input id="fa" type="number" inputmode="decimal" step="0.5" min="12" max="40"></label></div>
@@ -194,7 +198,7 @@ const $=i=>document.getElementById(i),DEG=Math.PI/180,YD=1.09361,PTS=['N','NNE',
 const DEF={hole:0,bag:[['Driver',225],['5 wood',205],['7 wood',195],['5 iron',183],['6 iron',168],['7 iron',155],['8 iron',138],['9 iron',128],['PW',115]],
  // wedge swings: 1/4, 1/2, 3/4, full. From his Dec 27, 2026 chart, which has no full swings (0 = skipped).
  wedges:[['50°',45,75,95,0],['54°',40,65,80,0],['60°',32,50,60,0]],
- base:{temp:60,alt:0},tour:false,bias:true,slope:true,arrows:true,full:false,stimp:10,finger:.7,arm:24,shots:'',course:'',tees:{},fixes:{},hi:PLAYER.index,hiFrom:'',allow:100,round:0,wx:null,pins:{},reads:{},sheet:null};
+ base:{temp:60,alt:0},tour:false,bias:true,slope:true,arrows:true,full:false,stimp:10,speeds:{pgcc:{by:'s',v:10}},toe:12,finger:.7,arm:24,shots:'',course:'',tees:{},fixes:{},hi:PLAYER.index,hiFrom:'',allow:100,round:0,wx:null,pins:{},reads:{},sheet:null};
 const TEST=/\/test\//.test(location.pathname),KEY=TEST?'windcaddie1test':'windcaddie1'; // the test page starts from the live settings, then keeps its own
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('windcaddie1')||'{}')}}catch(e){}
 if(S.shots!==SHOTS.version){S.bag=DEF.bag;S.wedges=DEF.wedges;S.shots=SHOTS.version} // new chart: start from its distances
@@ -216,7 +220,11 @@ const dist=(a,b)=>{const p=xy(a),q=xy(b);return Math.hypot(p[0]-q[0],p[1]-q[1])*
 const bear=(a,b)=>{const p=xy(a),q=xy(b);return(Math.atan2(q[0]-p[0],q[1]-p[1])/DEG+360)%360};
 
 let FB=[];
-function loadCourse(id){COURSE=COURSES.find(c=>c.id===id)||COURSES[0];S.course=COURSE.id;cos0=Math.cos(COURSE.center[0]*DEG);E=COURSE.elev;EB=E?atob(E.d):'';FB=(COURSE.fine||[]).map(f=>({...f,b:atob(f.d)}));BOX=[];
+let started=false;
+// Green speed per course: a stimp reading, or the paces his standard stroke (back to the right toe) rolls there.
+// The same stroke rolls in proportion to the stimp, and S.toe is what it rolls on a stimp 10 green.
+const stimp=()=>{const g=S.speeds[COURSE.id];return g?Math.max(6,Math.min(15,g.by==='p'?10*g.v/S.toe:g.v)):S.stimp};
+function loadCourse(id){COURSE=COURSES.find(c=>c.id===id)||COURSES[0];S.course=COURSE.id;if(started)speedUI();cos0=Math.cos(COURSE.center[0]*DEG);E=COURSE.elev;EB=E?atob(E.d):'';FB=(COURSE.fine||[]).map(f=>({...f,b:atob(f.d)}));BOX=[];
  for(const k of ['fairway','water','bunker','green'])for(const f of COURSE.feat[k]||[])BOX.push([k,f.map(xy)]);
  wx=S.wx&&S.wx.src!=='placeholder'&&(S.wx.course||'kiahuna')===COURSE.id&&Date.now()-S.wx.at<108e5?S.wx:{...NOWX,alt:COURSE.alt,temp:S.base.temp};view=null;gpKey='';settle()}
 const teeI=()=>{const i=S.tees[COURSE.id];if(i>=0&&i<COURSE.tees.length)return i;const b=COURSE.tees.findIndex(t=>/blue/i.test(t.name));return b<0?0:b};
@@ -259,11 +267,11 @@ const surveyed=p=>FB.some(f=>inFine(p,f))||!!patch()&&inFine(p,patch());
 // False front: the front edge climbs too steeply to hold a ball. Tiers: two or more flat areas at different heights with a steep step between.
 // Tuned on PGCC, where it finds the false fronts and the tiered greens (8, 12, 14) a member named.
 let gmKey='',gmVal=null;const GN=53,GH=26;
-function greenMap(){const key=[COURSE.id,S.hole,green(),S.stimp].join();if(key===gmKey)return gmVal;gmKey=key;gmVal=null;const G=greenPoly();if(!patch()||!G)return null;
+function greenMap(){const key=[COURSE.id,S.hole,green(),stimp()].join();if(key===gmKey)return gmVal;gmKey=key;gmVal=null;const G=greenPoly();if(!patch()||!G)return null;
  const c=green(),A=axis(),N=GN,Z=new Float32Array(N*N),I=new Uint8Array(N*N),at=(x,y)=>move(c,A,y,x);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=at(i-GH,j-GH);Z[j*N+i]=elev(p)*YD_M;I[j*N+i]=inside(p,G)?1:0}
  const der=d=>{const o=new Float32Array(N*N);for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++)o[j*N+i]=(Z[j*N+i+d]-Z[j*N+i-d])*50;return blur(o)},sx=der(1),sy=der(N);
- const HOLD=Math.max(4,Math.min(6.5,50/S.stimp)),PEAK=7,CUT=4.5,top=new Array(N).fill(null);
+ const HOLD=Math.max(4,Math.min(6.5,50/stimp())),PEAK=7,CUT=4.5,top=new Array(N).fill(null);
  for(let i=0;i<N;i++){const ys=[];for(let j=0;j<N;j++)if(I[j*N+i])ys.push(j);if(ys.length<4)continue;const f=ys[0],e=ys[ys.length-1];let j=f;while(j<f+4&&sy[j*N+i]<HOLD)j++;if(j>=f+4)continue;let pk=0;while(j<=e&&sy[j*N+i]>=HOLD){pk=Math.max(pk,sy[j*N+i]);j++}top[i]=[f,j-f,pk]}
  let F0=N,F1=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(I[j*N+i]){F0=Math.min(F0,j);F1=Math.max(F1,j)}F1-=F0; // a front is on the near part of the green, not where a tier meets the side
  const ff=new Array(N).fill(null);let run=[];for(let i=0;i<=N;i++){if(i<N&&top[i])run.push(i);else{{const m=run.map(q=>top[q][0]).sort((a,b)=>a-b)[run.length>>1];run=m-F0>Math.max(6,.3*F1)?[]:run.filter(q=>top[q][0]<=m+4)}if(run.length>3&&run.some(q=>top[q][2]>=PEAK)){const d=run.map(q=>top[q][1]).sort((a,b)=>a-b)[run.length>>1];if(d>1)run.forEach(q=>ff[q]=[top[q][0],Math.min(top[q][1],d+3)])}run=[]}}
@@ -289,7 +297,7 @@ function nearSlopes(z,t,b,px){const o=[],G=greenPoly(),R=z==='green'?10:30,bad=C
 const fineStep=px=>2.5*px>=9?2.5:5; // px = pixels per yard
 // A putt, worked out backward from the hole: the ball drops with enough left to go 18 inches past, and every step back adds the friction and
 // slope it fought. Turning the arrival direction until the path runs through the ball gives the start direction and speed.
-function putt(p,h){const g=9.81,Y=.9144,mu=1.829*1.829/(2*g*S.stimp*.3048),D=dist(p,h)*Y,b0=bear(h,p),past=.4572,ve=Math.sqrt(2*mu*g*past),rise=elev(h)-elev(p),base={ft:D/.3048,rise:rise*39.37};if(D<.3)return{...base,plays:base.ft,off:0,path:[p,h]};
+function putt(p,h){const g=9.81,Y=.9144,mu=1.829*1.829/(2*g*stimp()*.3048),D=dist(p,h)*Y,b0=bear(h,p),past=.4572,ve=Math.sqrt(2*mu*g*past),rise=elev(h)-elev(p),base={ft:D/.3048,rise:rise*39.37};if(D<.3)return{...base,plays:base.ft,off:0,path:[p,h]};
  const go=th=>{let x=0,y=0,vx=ve*Math.sin(th),vy=ve*Math.cos(th);const dt=.03,P=[[0,0]]; // x right, y from the hole toward the ball; v points back along the path
   for(let i=0;i<900;i++){const q=move(h,b0,y/Y,x/Y),k=1,G=(a,b)=>(elev(a)-elev(b))/(2*k*Y),sx=G(move(q,b0,0,k),move(q,b0,0,-k)),sy=G(move(q,b0,k,0),move(q,b0,-k,0)),v=Math.hypot(vx,vy);if(v<.08)return null;
    vx+=(mu*g*vx/v-g*5/7*sx)*dt;vy+=(mu*g*vy/v-g*5/7*sy)*dt;const X=x+vx*dt,Q=y+vy*dt;if(Q>=D){const t=(D-y)/(Q-y);P.push([x+(X-x)*t,D]);return{e:x+(X-x)*t,v:Math.hypot(vx,vy),vx,vy,P}}x=X;y=Q;P.push([x,y]);if(y<-1)return null}return null};
@@ -533,13 +541,13 @@ function render(){if(!playing)return;
  // club menu: rebuilt only when it changes, so an open menu is never disturbed
  const list=bag(),oh=`<option value="">Suggested${r.auto?': '+esc(swing(r.auto)):''}</option>`+list.map(c=>`<option value="${esc(c[0])}">${esc(swing(c))} · ${n(c[1])}</option>`).join('');if(oh!==opts){opts=oh;$('club').innerHTML=oh}$('club').value=sel||'';
  $('why').style.display=$('why').textContent==='\u00a0'&&$('lie').textContent?'none':'';puttCard(r);draw(r);status()}
-function puttCard(r){const on=!!r.ong;$('dl').textContent=on?'To hole':'To target';if(!on)return;const q=r.putt,ft=x=>`${n(x)} ft`,inch=x=>{const a=Math.abs(x);return a<12?`${n(a)} in`:a<36?`${Math.round(a/3)*3} in`:`${(Math.round(a/6)/2).toString().replace('.5','½').replace(/^0½/,'½')} ft`};
- $('dist').textContent=ft(r.D*3);$('fb').textContent=S.pins[S.hole]?(q?Math.abs(q.rise)<1?'About level':`${inch(q.rise)} ${q.rise>0?'uphill':'downhill'}`:'\u00a0'):'Pin not set: using middle';$('sl').textContent='On the green';$('sg').textContent='Putter';$('why').style.display='';
+function puttCard(r){const on=!!r.ong;$('dl').textContent=on?'To hole':'To target';$('gsgo').hidden=!on;if(!on)return;const q=r.putt,ft=x=>`${n(x)} ft`,hp=x=>x/3<9.75?Math.round(x/1.5)/2:n(x/3),pt=x=>String(x).replace('.5','½').replace(/^0½/,'½'),pc=x=>`${pt(x)} pace${x>1?'s':''}`,big=x=>`${pt(x)} <span class=u>pace${x>1?'s':''}</span>`,inch=x=>{const a=Math.abs(x);return a<12?`${n(a)} in`:a<36?`${Math.round(a/3)*3} in`:`${(Math.round(a/6)/2).toString().replace('.5','½').replace(/^0½/,'½')} ft`};
+ $('dist').innerHTML=big(hp(r.D*3));$('fb').textContent=S.pins[S.hole]?ft(r.D*3)+(q?Math.abs(q.rise)<1?', about level':`, ${inch(q.rise)} ${q.rise>0?'uphill':'downhill'}`:''):'Pin not set: using middle';$('sl').textContent='On the green';$('sg').textContent='Putter';$('why').style.display='';
  if(!q||q.none){$('pl').textContent='–';$('plw').textContent='\u00a0';$('aim').textContent='–';$('fing').textContent='';$('why').textContent=!q?'No close-up survey of this green':q.quick?'Too quick to stop at the hole: just touch it':'Too much slope to work out from here';$('lie').textContent='';return}
- const d=n(q.plays)-n(q.ft),side=q.off>0?'right':'left',a=Math.abs(q.off);$('pl').textContent=ft(q.plays);$('plw').textContent=d?`${Math.abs(d)} ft ${d>0?'longer':'shorter'}`:'Same as actual';$('plh').textContent=`${ft(q.ft)} plays like ${ft(q.plays)}`;
+ const st=stimp(),A=hp(q.ft),L=hp(q.plays),Z=hp(q.plays*10/st),d=Z-A,dd=(x,a,b)=>x?`${pc(Math.abs(x))} ${x>0?a:b}`:'no change',side=q.off>0?'right':'left',a=Math.abs(q.off);$('pl').innerHTML=big(Z);$('plw').textContent=d?dd(d,'longer','shorter'):'Same as actual';$('plh').textContent=`${pc(A)} plays like ${pt(Z)}`;
  $('aim').textContent=a<1?'At the hole':`${inch(a)} ${side}`;const cups=Math.round(a/4.25);$('fing').textContent=a<1?'':cups<1?'Inside the cup':`${cups} cup${cups>1?'s':''}`;
- $('why').textContent=a<1?'Little or no break':`Breaks ${q.off>0?'left':'right'}. Pace: ${ft(q.plays)} level putt`;$('lie').textContent=me||lock?'':gps?`GPS is only good to ${Math.max(1,n(gps.acc))} yds: tap Me, slide to ball`:'';
- $('brk').innerHTML=row(Math.abs(q.rise)<1?'About level':`${inch(q.rise)} ${q.rise>0?'uphill':'downhill'}`,d?`${Math.abs(d)} ft ${d>0?'longer':'shorter'}`:'no change')+row('Green speed (stimp)',String(S.stimp));$('aimb').innerHTML=row('Slope breaks it',a<1?'none':`${inch(a)} ${q.off>0?'left':'right'}`)+`<div class="sum">${row('So aim',a<1?'at the hole':`${inch(a)} ${side}`)}</div><p class="m">A general read only. It is paced to finish about 18 inches past, and small breaks near the hole won't show.</p>`;$('alts').innerHTML='';$('win').innerHTML=''}
+ $('why').textContent=a<1?`Little or no break. Hit it ${pc(Z)}`:`Breaks ${q.off>0?'left':'right'}. Hit it ${pc(Z)}`;$('lie').textContent=me||lock?'':gps?`GPS is only good to ${Math.max(1,n(gps.acc))} yds: tap Me, slide to ball`:'';
+ $('brk').innerHTML=row(Math.abs(q.rise)<1?'About level':`${inch(q.rise)} ${q.rise>0?'uphill':'downhill'}`,dd(L-A,'longer','shorter'))+row(`Green speed, stimp ${r1(st)}`,dd(Z-L,'longer','shorter'))+row('My toe stroke',pc(S.toe));$('aimb').innerHTML=row('Slope breaks it',a<1?'none':`${inch(a)} ${q.off>0?'left':'right'}`)+`<div class="sum">${row('So aim',a<1?'at the hole':`${inch(a)} ${side}`)}</div><p class="m">A general read only. It is paced to finish about 18 inches past, and small breaks near the hole won't show.</p>`;$('alts').innerHTML='';$('win').innerHTML=''}
 function status(){ // dots, wind box and messages: cheap, no shot math
  const a=age(),none=wx.src==='none'||a>180;$('wdot').className='dot'+(none?'':a>10?' y':' g');
  $('wbtn').setAttribute('aria-label',none?'No wind info. Tap to enter wind.':`Wind ${n(wx.speed)} miles per hour from ${PTS[n(wx.from/22.5)%16]}, ${a>10?n(a)+' minutes old':'current'}`);
@@ -727,12 +735,17 @@ $('bag').addEventListener('change',e=>{const m=e.target.id.match(/^c([ny])(\d+)$
 $('wed').addEventListener('change',e=>{const m=e.target.id.match(/^w(\d+)_(\d)$/);if(!m)return;S.wedges=S.wedges.map((w,i)=>i===+m[1]?w.map((v,j)=>j!==+m[2]?v:j?Math.max(0,Math.min(200,parseFloat(e.target.value)||0)):e.target.value.trim()||'Wedge'):w);sel=null;save();render()});
 $('bag').addEventListener('click',e=>{const i=e.target.dataset.x;if(i!=null){S.bag=S.bag.filter((_,j)=>j!==+i);save();bagUI();render()}});
 $('add').onclick=()=>{S.bag=[...S.bag,['New club',170]];save();bagUI();render()};
-$('stp').value=S.stimp;$('stp').onchange=()=>{const v=parseFloat($('stp').value);if(v>=6&&v<=14)S.stimp=v;$('stp').value=S.stimp;save();render()};
+const r1=x=>String(Math.round(x*10)/10);
+function speedUI(){const g=S.speeds[COURSE.id],s=stimp();$('gsn').textContent=`${COURSE.name}: ${g?(g.by==='p'?`${r1(g.v)} paces, about stimp ${r1(s)}`:`stimp ${r1(s)}`):'not set, using stimp 10'}. Saved for this course only.`;$('stp').value=r1(s);$('stpp').value=r1(s*S.toe/10);$('toe').value=S.toe;$('gsgo').textContent=`Green speed here: stimp ${r1(s)}. Change`}
+const setSpeed=(by,id,lo,hi)=>{$(id).onchange=()=>{const v=parseFloat($(id).value);if(v>=lo&&v<=hi)S.speeds={...S.speeds,[COURSE.id]:{by,v}};else say(`Enter a number from ${lo} to ${hi}`);save();speedUI();render()}};
+setSpeed('s','stp',6,15);$('stpp').onchange=()=>{const v=parseFloat($('stpp').value),lo=Math.ceil(S.toe*6)/10,hi=Math.floor(S.toe*15)/10;if(v>=lo&&v<=hi)S.speeds={...S.speeds,[COURSE.id]:{by:'p',v}};else say(`Enter a number from ${lo} to ${hi}`);save();speedUI();render()};
+$('toe').onchange=()=>{const v=parseFloat($('toe').value);if(v>=6&&v<=20)S.toe=v;save();speedUI();render()};
+$('gsgo').onclick=()=>{$('dPL').close();$('gsd').open=true;$('dMenu').showModal();$('gsd').scrollIntoView({block:'center'})};
 for(const [i,k] of [['slope','slope'],['arrows','arrows'],['bias','bias'],['bias2','bias'],['tm','tour']]){$(i).checked=S[k];$(i).onchange=()=>{S[k]=$(i).checked;if(k==='bias')$('bias').checked=$('bias2').checked=S.bias;if(k==='tour')sel=null;save();render()}}
 $('fix').onclick=()=>{if(!gps||gps.acc>12||dist(gps.p,H().green)>45){$('fixline').textContent='Not saved. This needs a good GPS fix while you stand on this green.';return}S.fixes={...S.fixes,[COURSE.id]:{...fix(),[S.hole]:gps.p}};save();$('fixline').textContent=`Saved for hole ${S.hole+1}.`;render()};
 $('unfix').onclick=()=>{const f={...fix()};delete f[S.hole];S.fixes={...S.fixes,[COURSE.id]:f};save();$('fixline').textContent=`Hole ${S.hole+1} is back to the original map.`;render()};
 new ResizeObserver(()=>{if(playing&&!drag){view=null;render()}}).observe($('mapbox'));
-loadCourse(S.course||COURSES[0].id);if(S.hole>=N())S.hole=0;bagUI();fields();
+loadCourse(S.course||COURSES[0].id);if(S.hole>=N())S.hole=0;started=true;speedUI();bagUI();fields();
 // back mid-round: straight to the hole. A new day starts at the course list.
 if(S.sheet&&S.sheet.date==='test'&&S.sheet.at!==today()){const o=S.sheet.pins,P={};for(const k in S.pins)if(JSON.stringify(S.pins[k])!==JSON.stringify(o[k]))P[k]=S.pins[k];S.pins=P;S.sheet=null;save()}
 if(S.round&&Date.now()-S.round<216e5)play(false);else lobby();
