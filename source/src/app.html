@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Smart Caddie</title>
+<meta name="claude:search" content="Golf caddie for the phone. Pick a course and tee, then see the distance to the target, what it plays like after wind, temperature and elevation, which club to hit and how many yards or finger widths to aim left or right, with a dispersion oval on a map of the hole. Mapped courses are listed on the start screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Smart Caddie"><meta name="theme-color" content="#0a3d4a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap" media="print" onload="this.media='all'">
+<style>
+/*CSS*/</style></head><body>
+<div id="start" hidden>
+ <h1>Smart Caddie<small id="tst" hidden> test version</small></h1>
+ <button class="big" id="resume" style="margin-top:0" hidden></button>
+ <h2 style="margin-bottom:8px">Course</h2><div id="courses"></div><p class="m" id="cst" role="status" style="margin:0 0 10px"></p>
+ <button class="course" id="mng"><b>Manage courses</b></button>
+ <button class="course" id="addc" style="border-style:dashed;margin-bottom:0"><b>+ Add a course</b></button>
+ <div id="addbox" hidden><p style="margin-top:0">New courses are mapped and checked with Claude first, then added to this list. Enter the name, copy the request, and paste it into a Claude chat.</p>
+  <label class="m">Course name and town<input id="newc" placeholder="Peninsula Golf, San Mateo"></label>
+  <p><button id="copyc">Copy request</button> <span class="m" id="copied" role="status"></span></p></div>
+ <h2 style="margin:24px 0 8px">Tee</h2><div id="tees"></div>
+ <h2 style="margin:24px 0 8px">Pins</h2><button id="ppaste" style="width:100%">Paste pins</button><div id="pbox" hidden><input id="ptext" aria-label="Pin link" placeholder="Pin link from Claude" style="width:100%;height:46px;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:17px"></div><p class="m" style="margin:8px 0 0"><span id="pst" role="status"></span> <button id="pclear" hidden style="min-height:32px;padding:2px 10px;font-size:14px">Clear</button></p>
+ <div id="gsd"><h2 style="margin:24px 0 8px">Green speed</h2>
+ <div class="gs"><label class="m">Stimp<input id="stp" type="number" inputmode="decimal" min="6" max="15" step="0.1"></label><span class="m">or</span><label class="m">My standard rolls, paces<input id="stpp" type="number" inputmode="decimal" min="5" max="25" step="0.5"></label></div>
+ <p class="m" id="gsn" role="status" style="margin:8px 0 0"></p></div>
+ <button class="big" id="play">Start round</button>
+</div>
+<div id="app" hidden>
+<header>
+ <div class="top"><button id="prev" aria-label="Previous hole">‹</button><button id="info" aria-label="Hole details. Tap to change tee"><b id="hn"></b><span id="hp"></span></button><button id="next" aria-label="Next hole">›</button>
+ <button id="gear" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button></div>
+ <div class="nums"><div><small id="dl">To target</small><b id="dist">–</b><small id="fb">&nbsp;</small><small id="cm">&nbsp;</small></div>
+ <button id="plbox" aria-label="Plays like. Tap for wind, temperature and elevation"><small>Plays like</small><b id="pl">–</b><small id="plw">&nbsp;</small><svg viewBox="0 0 24 24" fill="none" stroke="#d3e8ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+</header>
+<div class="field">
+<div id="mapbox"><svg id="map" role="img" aria-label="Map of the hole. Drag the target, or tap to move it. Pinch to zoom."><g id="mapGround"></g><g id="mapRead"></g><g id="mapMarks"></g><g id="mapShot"></g></svg>
+ <button class="h" id="hA" aria-label="Drag the aim point"></button><button class="h" id="hC" aria-label="Drag the target"></button>
+ <div id="sugg"><div><small id="sl">Suggested club</small><b><span id="sg"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></b></div><div id="aimc"><small>Aim</small><span id="aim"></span><span id="fing"></span></div><small id="why"></small><small id="lie"></small><small id="dpt"></small><select id="club" aria-label="Choose a club"></select></div>
+ <button id="toast" hidden></button>
+ <div class="views" id="views" role="group" aria-label="Map view"><button data-v="hole">Hole</button><button data-v="green">Green</button></div><button id="pinb" hidden>Pin</button><button id="slb" hidden aria-label="Show all slopes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18L3 7z"/><path d="M12 5l7 4.700M19 5.500v4.200h-4.200"/></svg></button>
+ <div id="psh" hidden><b id="poff" aria-label="Yards from the middle of the green"></b><b id="pdep"></b><b id="ppos" aria-label="Yards on, and yards from the nearer side"></b></div>
+ <div id="pinp" hidden><div class="pr"><button data-y="-1" aria-label="One yard closer">−</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="1" aria-label="One yard farther">+</button><span>to flag</span></div>
+  <div class="pr eq"><button data-t=".17">Left</button><button data-t=".5">Middle</button><button data-t=".83">Right</button></div>
+  <small class="fr">Or count fingers in from the edge</small><div class="pr fr"><span id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></span><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
+  <small id="ped"></small><div class="pr eq"><button id="pclr">Remove pin</button><button id="pdone">Done</button></div></div></div>
+<div class="rail">
+ <button id="wbtn" aria-label="Wind"><i class="dot" id="wdot"></i><svg viewBox="-22 -22 44 44"><path id="warr" d="M0 -19 L11 4 L3.5 1 L3.5 19 L-3.5 19 L-3.5 1 L-11 4 Z" fill="var(--dirt)"/></svg><b id="wspd"></b><small id="wtxt"></small></button>
+ <button id="mT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Target</button>
+ <button id="mM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4.5 21c0-4.5 3.2-7.5 7.500-7.5s7.500 3 7.500 7.500"/></svg>Me</button>
+ <button id="usegps"><i class="dot" id="gdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.500 3.500 3.500 10.800l7.200 2.500 2.500 7.200z"/></svg>GPS</button>
+ <button id="mB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 18 5M4 20h13"/><circle cx="18.500" cy="4.500" r="1.800"/><circle cx="18.500" cy="20" r="1.800" fill="currentColor"/><path d="M10.500 20a7 7 0 0 0-1.800-4.700"/></svg>Ball</button>
+ <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.600 10A8 8 0 1 1 4 13.500"/></svg>Reset</button>
+</div></div></div>
+<div id="sheets">
+<dialog id="dPL" aria-label="Plays like"><div class="sh"><div class="hd"><h2 id="plh">Plays like</h2><button data-close>Done</button></div>
+ <div id="brk"></div><button id="gsgo" hidden style="width:100%;margin:12px 0 0"></button><div id="win"></div><h3>Where to aim</h3><div id="aimb"></div><label class="chk"><input type="checkbox" id="bias2"> Allow for my usual miss</label><h3>Clubs either side</h3><div id="alts"></div>
+ <h3>Wind and temperature</h3><p id="wxline" class="m"></p>
+ <div class="f"><label>Wind speed, mph<input id="ws" type="number" inputmode="decimal" min="0" max="60"></label>
+ <label>Blowing from<select id="wf"></select></label>
+ <label>Temperature, °F<input id="wt" type="number" inputmode="decimal" min="20" max="120"></label>
+ <label>Altitude, feet<input id="wa" type="number" inputmode="numeric" min="-300" max="12000"></label></div>
+ <button id="live">Get live weather</button>
+ <label class="chk"><input type="checkbox" id="slope"> Allow for uphill, downhill and uneven lies</label>
+ <p class="m">Forecast wind is for open ground 33 feet up. If trees or a hill shelter you, type in a lower number.</p></div></dialog>
+<dialog id="dMenu" aria-label="Menu"><div class="sh"><div class="hd"><h2>Menu</h2><button data-close>Done</button></div>
+ <button id="toStart" style="width:100%">Change course or tee</button>
+<details><summary>My handicap</summary><p class="m" id="hline"></p>
+ <div class="f"><label>Handicap Index<input id="hi" type="text" inputmode="text" autocomplete="off"></label><label>Allowance, %<input id="al" type="number" inputmode="numeric" min="10" max="100"></label></div>
+ <p class="m">Your Index changes often, so check GHIN before a round. For a plus handicap, type the plus sign, such as +1.2. Leave the allowance at 100 unless your format uses less.</p></details>
+<details><summary>My clubs</summary><p class="m">Carry on a calm day at your normal temperature. Changing one updates every recommendation.</p><div id="bag"></div><button id="add">Add a club</button>
+ <h3>My putting standard</h3><div class="f"><label>Paces on a stimp 10 green<input id="toe" type="number" inputmode="decimal" min="6" max="20" step="0.5"></label></div><p class="m">How far the ball rolls on the level when the putter goes back to the tip of your right foot. One pace is 3 feet. Putts are shown in these paces, so that stroke is always the same number, whatever the green speed.</p>
+ <h3>Wedge swings</h3><div id="wed"></div><p class="m">Yards for each swing length. Leave one blank to skip it.</p>
+ <label class="chk"><input type="checkbox" id="bias"> Allow for my usual miss</label><p class="m">Adds your usual miss to the aim when your launch monitor shots clearly lean one way. Off means the aim is for wind only. Right now that is 5 wood, 7, 8 and 9 iron, all left.</p>
+ <div class="f"><label>Normal temperature, °F<input id="bt" type="number" inputmode="numeric" min="30" max="110"></label><label>Normal altitude, feet<input id="ba" type="number" inputmode="numeric" min="-300" max="12000"></label></div></details>
+<details><summary>Finger aiming</summary>
+ <p class="m">Close one eye and hold your arm straight out. Line up one edge of your fingers with the target, then aim at the other edge.</p>
+ <div class="f"><label>One finger's width, inches<input id="fg" type="number" inputmode="decimal" step="0.05" min="0.3" max="1.5"></label><label>Eye to finger, inches<input id="fa" type="number" inputmode="decimal" step="0.5" min="12" max="40"></label></div>
+ <p class="m" id="fline"></p></details>
+<details><summary>Tournament mode and map fixes</summary>
+ <label class="chk"><input type="checkbox" id="arrows"> Show slope arrows</label><p class="m">On the green, a red line marks a false front, a dashed blue line the step between tiers, and a dotted blue line a crest that sends the ball a different way on each side. Purple spikes beside a green mark a drop-off of 4 feet or more within 10 yards of the edge, with its depth. On putts, a red dashed tail shows where the ball ends up if you hit it 2 paces too firm. Arrows point downhill, and a bigger, bolder arrow is a steeper slope. In the fairway they start at 3°, then step up at 5° and 8°. On the green they start at 1%, then step up at 2% and 4%. The slope button at the lower right of the map switches between every arrow and just those near your target: within 30 yards in Hole view and 10 yards in Green view, where the green is read every 2½ yards. A red line marks a false front: a ball that stops short of it rolls back off. Blue dashes mark the top of a step between tiers. Only courses with a detailed survey have these: right now, PGCC.</p>
+ <label class="chk"><input type="checkbox" id="tm"> Tournament mode: distance only</label>
+ <p class="m">The Rules of Golf don't allow a device to suggest a club or line for your position. Turn this on for competitions and any round you post for handicap.</p>
+ <button id="fix">Save my spot as this green's middle</button> <button id="unfix">Undo</button>
+ <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
+<p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey. Greens checked against Esri World Imagery.</p>
+<p class="m" id="gpsline"></p><p class="m">Smart Caddie /*VERSION*/</p></div></dialog>
+<dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
+ <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
+  <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one. Then step away from the cart and stand still.</p>
+  <button class="big" id="bgo">Measure the angle</button><button id="bskip" style="width:100%">Place it on the map instead</button></div>
+ <div id="b1" hidden><p class="bs">1. Point the orange arrow at the flag</p><p class="m">Hold it flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
+ <div id="b2" hidden><p class="bs">2. Turn and point the arrow at your ball</p><p id="bturn"></p><button class="big" id="bb">On the ball</button></div>
+ <div id="b3" hidden><div id="bres"></div><p id="bdet"></p><button class="big" id="bmap">Show it on the map</button><button id="bagain" style="width:100%">Point again</button></div>
+ <p id="bmsg" role="status"></p></div></dialog>
+<dialog id="dCourses" aria-label="Manage courses"><div class="sh"><div class="hd"><h2>Manage courses</h2><button data-close>Done</button></div>
+ <p class="m">Switch a course on to show it on the start page and keep its map on this phone, so it works with no signal. Switch it off to hide it and remove its map. Your tee, green speed and green fixes for it are kept.</p>
+ <div id="clist"></div><p class="m" id="cuse"></p></div></dialog>
+<dialog id="dTee" aria-label="Tee"><div class="sh"><div class="hd"><h2>Playing from</h2><button data-close>Done</button></div><div id="tees2"></div></div></dialog>
+</div>
+<script>
+/*ENGINE*/
+</script>
+<script type="application/json" id="player-data">{"index":10.0,"asOf":"2026-12-27"}</script>
+<script type="application/json" id="course-data">/*COURSES*/</script>
+<script>
+const PLAYER=JSON.parse(document.getElementById('player-data').textContent); // Handicap Index from GHIN
+const COURSES=JSON.parse(document.getElementById('course-data').textContent);
+// Launch monitor shots per club: [yards long(+)/short(-) of the club's average, yards right(+)/left(-)]
+const SHOTS=/*SHOTS*/;
+</script>
+<script>
+{
+/*APP*/}
+</script></body></html>
