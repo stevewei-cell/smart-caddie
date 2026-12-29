@@ -59,13 +59,14 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 #aimc{border-left:1px solid #ffffff40;padding-left:14px}#aim{font-size:17px;font-weight:700;display:block;color:#ffc9ae;white-space:nowrap}#fing{font-size:15px;font-weight:600;white-space:nowrap}#sugg #why{grid-column:1/-1;margin-top:5px;min-height:15px;white-space:normal}
 #club{position:absolute;inset:0 45% 0 0;width:55%;height:100%;opacity:0;font-size:17px;border:0}
 .views{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex}.views button{min-width:66px;font-size:15px;padding:0 10px}.views button:first-child{border-radius:10px 0 0 10px}.views button:last-child{border-radius:0 10px 10px 0;margin-left:-1px}[aria-pressed=true].on,.views [aria-pressed=true],.rail [aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+#psh{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 58px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;color:#12304f;border-radius:10px;padding:5px 12px;font-size:19px;font-variant-numeric:tabular-nums;pointer-events:none}#psh[hidden]{display:none}#poff{color:#c5261b}#pdep{font-size:15px;font-weight:600}#ppos{text-align:right}
 #pinb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);min-width:66px;font-size:15px;padding:0 12px;font-weight:700}#pinb[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 #pinp{position:absolute;left:8px;right:8px;top:8px;background:var(--sea);color:#fff;border-radius:12px;padding:8px 10px 10px;line-height:1.2}#pinp small{display:block;font-size:13px;color:#d3e8ea;margin:7px 0 4px}#pinp button{min-height:40px;padding:0 8px;font-size:15px;font-weight:600;background:#ffffff1c;border:1px solid #ffffff40;color:#fff}#pinp button[aria-pressed=true],#pdone{background:#fff!important;color:#0a3d4a!important}
-.pr{display:flex;align-items:center;gap:6px;margin-top:6px}.pr:first-child{margin-top:0}.pr.eq>*{flex:1}#pinp .pr>button[data-y],#pinp .pr>button[data-f]{width:40px;padding:0;font-size:22px;flex:none}#pd{width:74px;height:44px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:24px;font-weight:800}#pf{min-width:30px;text-align:center;font-size:19px}#pside{display:flex;flex:1}#pside button{flex:1;padding:0 2px;font-size:14px;white-space:nowrap}#pside button:first-child{border-radius:8px 0 0 8px}#pside button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
-#tst{font-size:16px;color:var(--dirt)}#dBall .big{min-height:84px}#bres{font-size:54px;font-weight:800;line-height:1.05}.bs{font-size:20px;font-weight:700;margin:14px 0 6px}#bturn{font-size:30px;font-weight:800}#bmsg{color:var(--dirt);font-weight:600;min-height:22px}
-#toast{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 60px);background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:15px;padding:9px 12px;text-align:left;line-height:1.25}
+.pr{display:flex;align-items:center;gap:6px;margin-top:6px}.pr:first-child{margin-top:0}.pr.eq>*{flex:1}#pinp .pr>button[data-y],#pinp .pr>button[data-f]{width:40px;padding:0;font-size:22px;flex:none}#pd{width:74px;height:44px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:24px;font-weight:800}#pf{min-width:30px;text-align:center;font-size:19px}#pinp.near .fr{display:none}#pside{display:flex;flex:1}#pside button{flex:1;padding:0 2px;font-size:14px;white-space:nowrap}#pside button:first-child{border-radius:8px 0 0 8px}#pside button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+#tst{font-size:16px;color:var(--dirt)}#bptr{position:fixed;display:none;left:50%;top:calc(env(safe-area-inset-top) + 2px);height:min(36dvh,260px);transform:translateX(-50%);pointer-events:none}#dBall.aiming #bptr{display:block}#dBall .big{min-height:84px}#bres{font-size:54px;font-weight:800;line-height:1.05}.bs{font-size:20px;font-weight:700;margin:14px 0 6px}#bturn{font-size:30px;font-weight:800}#bmsg{color:var(--dirt);font-weight:600;min-height:22px}
+#toast{z-index:1;position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 60px);background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:15px;padding:9px 12px;text-align:left;line-height:1.25}
 .rail{display:flex;flex-direction:column;gap:8px;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px)}.rail button{flex:0 1 74px;min-height:52px;padding:4px 0;font-size:13px;font-weight:600;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}.rail svg{width:27px;height:27px}
-#wbtn{flex:none;min-height:112px;gap:0;margin-bottom:auto}#wbtn svg{width:46px;height:46px}#wbtn b{font-size:19px;font-weight:800;font-stretch:85%;margin-top:3px}#wbtn small{font-size:13px}.rail{min-height:0}@media(max-height:620px){.rail{gap:5px;padding-top:6px}#wbtn{min-height:84px}#wbtn svg{width:32px;height:32px}.rail button{min-height:44px}.rail button:not(#wbtn) svg{width:22px;height:22px}}
+#wbtn{flex:none;min-height:112px;gap:0;margin-bottom:auto}#wbtn svg{width:46px;height:46px}#wbtn b{font-size:19px;font-weight:800;font-stretch:85%;margin-top:3px}#wbtn small{font-size:13px}.rail{min-height:0}@media(max-height:620px){.rail{gap:5px;padding-top:6px}#wbtn{min-height:84px}#wbtn svg{width:32px;height:32px}.rail button{min-height:44px}#pinp .fr,#pinp #ped{display:none}.rail button:not(#wbtn) svg{width:22px;height:22px}}
 .dot{position:absolute;right:7px;top:7px;width:12px;height:12px;border-radius:50%;background:#c5261b}.dot.y{background:#f0b400}.dot.g{background:#1f9d55}.rail .dot{border:1px solid #0003}
 </style>
 <div class="field">
@@ -74,9 +75,10 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
  <div id="sugg"><div><small id="sl">Suggested club</small><b><span id="sg"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></b></div><div id="aimc"><small>Aim</small><span id="aim"></span><span id="fing"></span></div><small id="why"></small><select id="club" aria-label="Choose a club"></select></div>
  <button id="toast" hidden></button>
  <div class="views" id="views" role="group" aria-label="Map view"><button data-v="hole">Hole</button><button data-v="green">Green</button></div><button id="pinb" hidden>Pin</button>
+ <div id="psh" hidden><b id="poff" aria-label="Yards from the middle of the green"></b><b id="pdep"></b><b id="ppos" aria-label="Yards on, and yards from the nearer side"></b></div>
  <div id="pinp" hidden><div class="pr"><button data-y="-1" aria-label="One yard closer">−</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="1" aria-label="One yard farther">+</button><span>to flag</span></div>
   <div class="pr eq"><button data-t=".17">Left</button><button data-t=".5">Middle</button><button data-t=".83">Right</button></div>
-  <small>Or count fingers in from the edge</small><div class="pr"><span id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></span><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
+  <small class="fr">Or count fingers in from the edge</small><div class="pr fr"><span id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></span><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
   <small id="ped"></small><div class="pr eq"><button id="pclr">Remove pin</button><button id="pdone">Done</button></div></div></div>
 <div class="rail">
  <button id="wbtn" aria-label="Wind"><i class="dot" id="wdot"></i><svg viewBox="-22 -22 44 44"><path id="warr" d="M0 -19 L11 4 L3.5 1 L3.5 19 L-3.5 19 L-3.5 1 L-11 4 Z" fill="var(--dirt)"/></svg><b id="wspd"></b><small id="wtxt"></small></button>
@@ -127,12 +129,12 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
 <p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey.</p>
 <p class="m" id="gpsline"></p></div></dialog>
-<dialog id="dBall" aria-label="Find my ball"><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
+<dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
  <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
   <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one. Then step away from the cart and stand still.</p>
   <button class="big" id="bgo">Measure the angle</button><button id="bskip" style="width:100%">Place it on the map instead</button></div>
- <div id="b1" hidden><p class="bs">1. Point the top of the phone at the flag</p><p class="m">Hold it flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
- <div id="b2" hidden><p class="bs">2. Turn and point it at your ball</p><p id="bturn"></p><button class="big" id="bb">On the ball</button></div>
+ <div id="b1" hidden><p class="bs">1. Point the orange arrow at the flag</p><p class="m">Hold it flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
+ <div id="b2" hidden><p class="bs">2. Turn and point the arrow at your ball</p><p id="bturn"></p><button class="big" id="bb">On the ball</button></div>
  <div id="b3" hidden><div id="bres"></div><p id="bdet"></p><button class="big" id="bmap">Show it on the map</button><button id="bagain" style="width:100%">Point again</button></div>
  <p id="bmsg" role="status"></p></div></dialog>
 <dialog id="dTee" aria-label="Tee"><div class="sh"><div class="hd"><h2>Playing from</h2><button data-close>Done</button></div><div id="tees2"></div></div></dialog>
@@ -189,7 +191,7 @@ const $=i=>document.getElementById(i),DEG=Math.PI/180,YD=1.09361,PTS=['N','NNE',
 const DEF={hole:0,bag:[['Driver',225],['3 wood',220],['5 wood',205],['7 wood',195],['5 iron',183],['6 iron',168],['7 iron',155],['8 iron',138],['9 iron',128],['PW',115]],
  // wedge swings: 1/4, 1/2, 3/4, full. From his Dec 27, 2026 chart, which has no full swings (0 = skipped).
  wedges:[['50°',45,75,95,0],['54°',40,65,80,0],['60°',32,50,60,0]],
- base:{temp:60,alt:0},tour:false,bias:true,slope:true,finger:.7,arm:24,shots:'',course:'',tees:{},fixes:{},hi:PLAYER.index,hiFrom:'',allow:100,round:0,wx:null,pins:{}};
+ base:{temp:60,alt:0},tour:false,bias:true,slope:true,finger:.7,arm:24,shots:'',course:'',tees:{},fixes:{},hi:PLAYER.index,hiFrom:'',allow:100,round:0,wx:null,pins:{},reads:{}};
 const TEST=/\/test\//.test(location.pathname),KEY=TEST?'windcaddie1test':'windcaddie1'; // the test page starts from the live settings, then keeps its own
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('windcaddie1')||'{}')}}catch(e){}
 if(S.shots!==SHOTS.version){S.bag=DEF.bag;S.wedges=DEF.wedges;S.shots=SHOTS.version} // new chart: start from its distances
@@ -241,7 +243,11 @@ const PAT={};for(const [k,v] of Object.entries(SHOTS.clubs)){const N=v.n,m=v.pts
 const pattern=c=>PAT[norm(c[0])]||{avg:c[1],roll:0,n:0,pts:[],vv:(c[2]?1.8+.03*c[1]:.035*c[1])**2,ss:(c[2]?.6+.05*c[1]:.055*c[1])**2,vs:0,lean:0};
 const move=(p,b,f,rt)=>{const q=xy(p),a=b*DEG;return ll([q[0]+(f*Math.sin(a)+rt*Math.cos(a))/YD,q[1]+(f*Math.cos(a)-rt*Math.sin(a))/YD])};
 const inside=(p,g)=>{let c=false;for(let i=0,j=g.length-1;i<g.length;j=i++)if((g[i][0]>p[0])!==(g[j][0]>p[0])&&p[1]<(g[j][1]-g[i][1])*(p[0]-g[i][0])/(g[j][0]-g[i][0])+g[i][1])c=!c;return c};
-const greenPoly=()=>COURSE.feat.green.find(g=>inside(green(),g));
+let gpKey='',gpVal=null; // this hole's green. When two holes share one, only the half nearer this hole's middle.
+function greenPoly(){const m=green(),key=COURSE.id+S.hole+m;if(key===gpKey)return gpVal;let G=COURSE.feat.green.find(g=>inside(m,g));
+ if(G)COURSE.holes.forEach((h,i)=>{const o=fix()[i]||h.green;if(i===S.hole||!inside(o,G))return;const a=xy(m),b=xy(o),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,sd=p=>{const q=xy(p);return(q[0]-mx)*(a[0]-b[0])+(q[1]-my)*(a[1]-b[1])},R=[];
+  G.forEach((p,j)=>{const q=G[(j+1)%G.length],u=sd(p),v=sd(q);if(u>=0)R.push(p);if(u>=0!==v>=0){const t=u/(u-v);R.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}});if(R.length>2)G=R});
+ gpKey=key;return gpVal=G}
 function frontBack(p,g){const G=greenPoly();if(!G||inside(p,G))return null;const b=bear(p,g),d=dist(p,g),on=x=>inside(move(p,b,x,0),G);let f=d,k=d;while(f>0&&on(f-1))f--;while(k<d+80&&on(k+1))k++;return[f,k]}
 // The parts of the green that are exactly D yards from o, as bearings [left, right], a yard inside the edges. A curved green can have two.
 function arcs(o,D){const G=greenPoly();if(!G)return[];const c=bear(o,green()),st=.4/D/DEG,on=a=>inside(move(o,c+a,D,0),G),L=Math.min(130,4500/D),R=[];let run=null;
@@ -253,8 +259,29 @@ function setPin(D,b){const p=pos()===(lock&&lock.p)?lock.base:base(),o0=p,F=fron
  const V=greenPoly().map(q=>dist(o0,q)),lo=Math.min(...V)+1.5,hi=Math.max(...V)-1.5,miss=D<lo?D-lo:D>hi?D-hi:0;if(Math.abs(miss)>20)return false;
  const o=miss?move(o0,bear(o0,green()),-miss,0):o0,t=b??bear(o,flag()),A=arc(o,D,t);if(!A)return false;
  lock={hole:S.hole,base:p,p:o};S.pins={...S.pins,[S.hole]:move(o,clampB(t,A),D,0)};mid=false;target=null;sel=null;save();return{miss}}
+const PM=5; // place the flag from crossed readings only when they agree to about this many yards
+function reading(D){ // a distance typed from your rangefinder: remember it with where you stood, and cross it with earlier ones
+ const o=pos()===(lock&&lock.p)?lock.base:base(),s=Math.hypot(1,me?4:here()?Math.max(2.5,gps.acc*YD/1.5):5),L=(S.reads[S.hole]||[]).filter(q=>dist(q.o,o)>15).slice(-3),A=[...L,{o,d:D,s}];
+ const x=setPin(D);if(!x)return x;S.reads={...S.reads,[S.hole]:A};let c=null;
+ if(L.length){c=cross(A);if(c&&c.pm<=PM&&c.fit<2.2){const y=setPin(D,bear(pos(),c.p));if(y){c.used=true;A[A.length-1].pm=c.pm}}else if(c&&c.fit>=2.2)c.bad=true}
+ save();return{...x,c}}
+
 // The green's outer edges as you see them, for counting fingers in from one side
 function sides(o){const G=greenPoly(),c=bear(o,green());let a=0,b=0;for(const q of G||[]){const t=turn(c,bear(o,q));a=Math.min(a,t);b=Math.max(b,t)}return[c+a,c+b]}
+// Pin sheet numbers, measured along the line of play into the green: depth, how far on, how far from the nearer side
+const axis=()=>bear(H().path[H().path.length-2],green());
+function sheet(p){const G=greenPoly();if(!G)return null;const a=axis()*DEG,o=xy(green()),pr=q=>{const z=xy(q),x=(z[0]-o[0])*YD,y=(z[1]-o[1])*YD;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]};
+ const Q=G.map(pr),lo=Math.min(...Q.map(q=>q[1])),hi=Math.max(...Q.map(q=>q[1])),[x,y]=pr(p),X=[];
+ for(let i=0,j=Q.length-1;i<Q.length;j=i++){const A=Q[i],B=Q[j];if((A[1]>y)!==(B[1]>y))X.push(A[0]+(y-A[1])*(B[0]-A[0])/(B[1]-A[1]))}
+ const L=Math.max(...X.filter(v=>v<=x+.01)),R=Math.min(...X.filter(v=>v>=x-.01));
+ return{depth:hi-lo,lo,on:y-lo,off:y-lo-(hi-lo)/2,left:x-L,right:R-x}}
+// ---- where the flag must be, given every rangefinder reading on this hole. Each spot on the green is weighed by how well it fits
+// all the distances, allowing for GPS error. Returns the best spot and how far off it could be in its least certain direction.
+function cross(R){const G=greenPoly();if(!G)return null;const g=G.map(xy),b=[Math.min(...g.map(q=>q[0])),Math.max(...g.map(q=>q[0])),Math.min(...g.map(q=>q[1])),Math.max(...g.map(q=>q[1]))],O=R.map(q=>xy(q.o)),st=.6;
+ let W=0,X=0,Y=0,XX=0,YY=0,XY=0;const C=[];let top=1e9;
+ for(let x=b[0];x<=b[1];x+=st)for(let y=b[2];y<=b[3];y+=st){if(!inside([y,x],g.map(q=>[q[1],q[0]])))continue;let e=0;R.forEach((q,i)=>{const m=(Math.hypot(x-O[i][0],y-O[i][1])*YD-q.d)/q.s;e+=m*m});C.push([x,y,e]);if(e<top)top=e}
+ if(!C.length)return null;for(const [x,y,e] of C){const w=Math.exp(-(e-top)/2);W+=w;X+=w*x;Y+=w*y;XX+=w*x*x;YY+=w*y*y;XY+=w*x*y}
+ X/=W;Y/=W;const a=XX/W-X*X,c=YY/W-Y*Y,d=XY/W-X*Y,big=(a+c)/2+Math.sqrt((a-c)**2/4+d*d);return{p:ll([X,Y]),pm:Math.sqrt(Math.max(0,big))*YD,fit:Math.sqrt(top/R.length)}}
 const n=x=>Math.round(x),yds=x=>`${n(x)} yd${n(x)===1?'':'s'}`;
 const swing=c=>c[2]&&c[3]<3?`${c[2]} ${SW[c[3]]}`:c[2]?c[2]+' full':c[0];
 const sim=(c,cd)=>{const s=Flight.shot(c[1],cd,S.base),f=pattern(c),k=s.carry/f.avg;return{s,k,roll:f.roll*k,fin:s.carry+f.roll*k}}; // fin: where a full swing finishes
@@ -291,10 +318,10 @@ function unwrap(q,v){const a=v.b*DEG,x=q[0],y=-q[1];return ll([v.o[0]+x*Math.cos
 const FILL={fairway:'light-dark(#a9d07c,#386141)',water:'light-dark(#7fbfdc,#245c74)',bunker:'light-dark(#f6e6bd,#cdb987)',green:'light-dark(#4fb583,#4c9c74)'};
 const CORR=41; // metres kept clear either side of the hole's line, for errant shots
 function draw(r){
- const box=$('map'),W=box.clientWidth,Q=box.clientHeight;if(!W||!Q)return;const pts=path(),z=zoom,TOP=mode==='pin'?$('pinp').offsetHeight+34:S.tour?16:104,BOT=66;press('views',z);
+ const box=$('map'),W=box.clientWidth,Q=box.clientHeight;if(!W||!Q)return;const pts=path(),z=zoom,TOP=mode==='pin'?$('pinp').offsetHeight+34:S.tour?16:104,BOT=z==='green'?104:66;press('views',z);
  if(z!==shown){shown=z;zm={f:1,x:0,y:0}}
  if(!drag||!view){
-  if(z==='green'){const keep=mode==='me'&&view&&view.z===z&&view.hole===S.hole,v={b:keep?view.v.b:bear(r.p,green()),o:xy(green())},k=Math.max(84/(Q-TOP),62/W);view={v,k,x0:-W*k/2,y0:-(TOP+(Q-TOP-BOT)*.46)*k}}
+  if(z==='green'){const keep=mode==='me'&&view&&view.z===z&&view.hole===S.hole,v={b:keep?view.v.b:bear(r.p,green()),o:xy(green())},AV=Math.max(150,Q-TOP-BOT),G=(greenPoly()||[green()]).map(p=>wrap(p,v)),gX=G.map(a=>a[0]),gY=G.map(a=>a[1]),l=Math.min(...gX),e=Math.max(...gX),t=Math.min(...gY),f=Math.max(...gY),k=Math.max(84/(Q-TOP),62/W,(e-l+7)/W,(f-t+7)/AV);let x=0,y=0;const hw=W*k/2-3.5,hh=AV*k/2-3.5;x=Math.max(e-hw,Math.min(l+hw,0));y=Math.max(f-hh,Math.min(t+hh,0));view={v,k,x0:x-W*k/2,y0:y-(TOP+(Q-TOP-BOT)/2)*k}}
   else{const v={b:bear(pts[0],green()),o:xy(green())},q=pts.map(p=>wrap(p,v)),X=q.map(a=>a[0]),Y=q.map(a=>a[1]),bx=[Math.min(...X)-CORR,Math.max(...X)+CORR,Math.min(...Y)-24,Math.max(...Y)+14];
    for(const p of [r.p,r.t,ball&&ball.o])if(p){const a=wrap(p,v);bx[0]=Math.min(bx[0],a[0]-8);bx[1]=Math.max(bx[1],a[0]+8);bx[2]=Math.min(bx[2],a[1]-8);bx[3]=Math.max(bx[3],a[1]+8)}
    const k=Math.max((bx[1]-bx[0])/W,(bx[3]-bx[2])/(Q-TOP-BOT));view={v,k,x0:(bx[0]+bx[1])/2-W*k/2,y0:(bx[2]+bx[3])/2-(TOP+(Q-TOP-BOT)/2)*k}}}
@@ -305,12 +332,17 @@ function draw(r){
  for(const [kind,q] of BOX){const s=q.map(PX);let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const u of s){if(u[0]<a)a=u[0];if(u[0]>b)b=u[0];if(u[1]<c)c=u[1];if(u[1]>d)d=u[1]}if(b<0||a>W||d<0||c>Q)continue;
   const mine=kind==='green'?inside(G,q):kind!=='fairway'&&q.some(a=>dl(a)<CORR);
   const el=`<path d="M${s.map(J).join('L')}Z" fill="${FILL[kind]}"${kind==='green'?' stroke="light-dark(#fff,#dfeee6)" stroke-width="1.5"':kind==='bunker'?' stroke="#a88d4e" stroke-width="1"':''}/>`;if(mine)near+=el;else o+=el}
+ const sh=z==='green'&&sheet(flag()),set=!!S.pins[S.hole];
  // fade everything that belongs to other holes
  o+=`<mask id="mk"><rect width="${W}" height="${Q}" fill="#fff"/><path d="M${pts.map(p=>J(P(p))).join('L')}" fill="none" stroke="#000" stroke-width="${(2*CORR/k).toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/></mask><rect width="${W}" height="${Q}" fill="light-dark(#dfe9cb,#1a2c1e)" fill-opacity=".82" mask="url(#mk)"/>`+near;
+ if(sh){const c=5/YD/k,A=axis(),q=P(move(green(),A,sh.lo+sh.depth/2,0)),G=greenPoly().map(P),R=Math.ceil(80/YD/k/c),w=R*c;let g='';
+  // faint 5-yard grid out from the center: the middle lines are stronger, and each line across is 5 yards of the +/- number
+  for(let i=-R;i<=R;i++){if(i)g+=`M${i*c} ${-w}V${w}M${-w} ${i*c}H${w}`}
+  o+=`<clipPath id="gc"><path d="M${G.map(J).join('L')}Z"/></clipPath><path d="M${G.map(J).join('L')}Z" fill="#79c41f"/><g clip-path="url(#gc)"><g id="grid" transform="translate(${q[0]} ${q[1]}) rotate(${A-v.b})" fill="none" stroke="#17380a"><path d="${g}" stroke-width="1" stroke-opacity=".34"/><path d="M0 ${-w}V${w}M${-w} 0H${w}" stroke-width="1.8" stroke-opacity=".6"/></g></g><path d="M${G.map(J).join('L')}Z" fill="none" stroke="#2c4a12" stroke-width="2"/>`}
  const [gx,gy]=P(flag()),[mx,my]=P(r.p);
- if(mode==='pin'){const O=pos(),D=dist(O,flag());for(const A of arcs(O,D)){const w=(turn(A[0],A[1])+360)%360,q=[];for(let i=0;i<=24;i++)q.push(J(P(move(O,A[0]+w*i/24,D,0))));o+=`<path d="M${q.join('L')}" fill="none" stroke="#0b1f26" stroke-width="7" stroke-linecap="round" stroke-opacity=".35"/><path d="M${q.join('L')}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`}o+=`<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".55" stroke="#0a3d4a" stroke-width="2.5"/>`}
+ if(mode==='pin'){const O=pos(),D=dist(O,flag());for(const A of arcs(O,D)){const w=(turn(A[0],A[1])+360)%360,q=[];for(let i=0;i<=24;i++)q.push(J(P(move(O,A[0]+w*i/24,D,0))));o+=`<path d="M${q.join('L')}" fill="none" stroke="#0b1f26" stroke-width="7" stroke-linecap="round" stroke-opacity=".35"/><path d="M${q.join('L')}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`}o+=`<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`}
  if(ball){const [ox,oy]=P(ball.o),R=ball.d/YD/k;o+=`<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0a3d4a" stroke-width="2.5" stroke-dasharray="3 6"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox+11}" y="${oy+5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`}
- o+=`<path d="M${gx} ${gy}v-26l14 5-14 6" fill="#d2391a" stroke="#0b1f26" stroke-width="1.5"/>`;
+ if(!(sh&&set))o+=`<path d="M${gx} ${gy}v-26l14 5-14 6" fill="#d2391a" stroke="#0b1f26" stroke-width="1.5"/>`;
  let hc=null,ha=null;const T=r.t&&P(r.t);
  if(mode==='pin');else if(!S.tour&&r.c){const [ax,ay]=ha=P(r.aim),[cx,cy]=P(r.mid),f=r.pat,m=Math.min(1,r.fin/r.D)*.62,qx=mx+(ax-mx)*m,qy=my+(ay-my)*m;hc=T;
   // two standard deviations either way: about 6 shots in 7
@@ -319,9 +351,12 @@ function draw(r){
   o+=`<line x1="${mx}" y1="${my}" x2="${ax}" y2="${ay}" stroke="#0b1f26" stroke-width="2" stroke-dasharray="6 6"/><path d="M${mx} ${my}Q${qx} ${qy} ${cx} ${cy}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
   o+=`<path d="M${ax-9} ${ay}h18M${ax} ${ay-9}v18" stroke="#fff" stroke-width="6"/><path d="M${ax-8} ${ay}h16M${ax} ${ay-8}v16" stroke="#0b1f26" stroke-width="3"/>`}
  else if(T){o+=`<line x1="${mx}" y1="${my}" x2="${T[0]}" y2="${T[1]}" stroke="#fff" stroke-width="3"/>`;hc=r.close?null:T}
- if(T&&mode!=='pin')o+=`<circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="7.5" fill="#d2391a" stroke="#fff" stroke-width="2.5"/>`;
+ const on=sh&&set&&r.t&&dist(r.t,flag())<1.5;
+ if(T&&mode!=='pin')o+=on?`<circle cx="${T[0]}" cy="${T[1]}" r="11" fill="none" stroke="#fff" stroke-width="6"/><circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="11" fill="none" stroke="#d2391a" stroke-width="3.5"/>`:`<circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="7.5" fill="#d2391a" stroke="#fff" stroke-width="2.5"/>`;
+ if(sh&&set)o+=`<circle id="hole" cx="${gx}" cy="${gy}" r="5" fill="#000" stroke="#fff" stroke-width="1"/>`;
  if(mode==='me'||mode==='ball')o+=`<circle cx="${mx}" cy="${my}" r="22" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
  o+=ball?`<circle id="mdot" cx="${mx}" cy="${my}" r="8" fill="#fff" stroke="#0b1f26" stroke-width="2.5"/>`:`<circle id="mdot" cx="${mx}" cy="${my}" r="9" fill="#0a3d4a" stroke="#fff" stroke-width="3"/>`;
+ $('psh').hidden=!sh;if(sh){const u=Math.min(sh.left,sh.right);$('pdep').textContent=`Depth: ${n(sh.depth)}`;const f=n(sh.off);$('poff').textContent=set?(f>0?'+':'')+f:'';$('ppos').textContent=set?`${n(sh.on)},${n(u)}${sh.left<=sh.right?'L':'R'}`:''}
  box.setAttribute('viewBox',`0 0 ${W} ${Q}`);box.innerHTML=o;
  const put=(id,q,show)=>{const el=$(id);el.hidden=!show||q[0]<0||q[1]<0||q[0]>W||q[1]>Q;if(show)el.style.transform=`translate(${q[0]}px,${q[1]}px)`};
  put('hC',hc,!!hc&&mode==='target');put('hA',ha,!!ha&&mode==='target'&&(drag==='hA'||Math.hypot(ha[0]-hc[0],ha[1]-hc[1])>26));
@@ -443,17 +478,18 @@ $('map').onclick=e=>{if(mode!=='target'||Date.now()-quiet<350)return;target=at(e
  el.addEventListener('pointermove',e=>{if(!k||drag!==k.m||!e.isPrimary||wait)return;wait=requestAnimationFrame(()=>{wait=0;if(k&&drag===k.m)step(e)})});
  const end=e=>{if(!k||!e.isPrimary)return;const on=drag===k.m;k=null;if(on){drag=null;save();render()}};el.addEventListener('pointerup',e=>{if(k&&drag===k.m)step(e);end(e)});el.addEventListener('pointercancel',end)}
 // Pin panel
-const pinAt=(D,b)=>{const x=setPin(D,b);if(!x)say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);else if(Math.abs(x.miss)>=3)say(`GPS was about ${n(Math.abs(x.miss))} yds off, so your spot moved to match.`);render();return x};
+const pinAt=(D,b,typed)=>{const was=S.pins,x=typed?reading(D):setPin(D,b);if(!x)say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);else if(x.c&&x.c.used){say(`Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2,Math.ceil(x.c.pm))} yds. Slide it if you see better.`)}else if(x.c&&x.c.bad)say('These distances don\'t agree with each other. Check the numbers, or remove the pin and start again.');else if(x.c)say('Your spots are too nearly in line to tell left from right. Shoot again from farther to the side.');else if(Math.abs(x.miss)>=3)say(`GPS was about ${n(Math.abs(x.miss))} yds off, so your spot moved to match.`);render();return x};
 const FA=()=>Math.atan(S.finger/S.arm)/DEG;
-function pinUI(){const o=pos(),p=flag(),D=dist(o,p),b=bear(o,p),A=arc(o,D,b),E2=sides(o),F=frontBack(o,p),y=a=>n(D*Math.abs(turn(a,b))*DEG);
+function pinUI(){const o=pos(),p=flag(),D=dist(o,p),b=bear(o,p),A=arc(o,D,b),E2=sides(o);
  if(document.activeElement!==$('pd'))$('pd').value=n(D);$('pside').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.s===side));
- const f=n(Math.abs(turn(side<0?E2[0]:E2[1],b))/FA()*2)/2;$('pf').textContent=f%1?(f>1?Math.floor(f):'')+'½':f;$('pf').dataset.v=f;
- $('ped').textContent=A&&F?`Yards to edge: ${y(A[0])+1} left, ${y(A[1])+1} right, ${n(D-F[0])} front, ${n(F[1]-D)} back`:'Type the distance to the flag.'}
-$('pinb').onclick=()=>{if(mode==='pin'){mode='target';render();return}mode='pin';shown='';target=null;mid=false;render();if(!S.pins[S.hole]){const D=dist(pos(),green());pinAt(D)}};
+ $('pinp').classList.toggle('near',(turn(E2[0],E2[1])+360)%360>35);const f=n(Math.abs(turn(side<0?E2[0]:E2[1],b))/FA()*2)/2;$('pf').textContent=f%1?(f>1?Math.floor(f):'')+'½':f;$('pf').dataset.v=f;
+ const R=S.reads[S.hole]||[],z=R[R.length-1],here2=pos()===(lock&&lock.p)?lock.base:base(),mv=z?dist(z.o,here2):0;
+ $('ped').textContent=!z?'Type your rangefinder distance.':mv>15?`You have moved ${n(mv)} yds. Shoot the flag again and type it to cross-check.`:z.pm?`Placed from ${R.length} readings.`:'Optional: shoot again from well off to one side, and I will cross the two.'}
+$('pinb').onclick=()=>{if(mode==='pin'){mode='target';render();return}mode='pin';shown='';target=null;mid=false;render();if(!S.pins[S.hole]){const D=dist(pos(),green());pinAt(D)}render()};
 $('pdone').onclick=()=>{mode='target';shown='';render()};
-$('pclr').onclick=()=>{const q={...S.pins};delete q[S.hole];S.pins=q;lock=null;mode='target';shown='';save();render();say('Flag is back in the middle of the green.')};
+$('pclr').onclick=()=>{const q={...S.pins};delete q[S.hole];S.pins=q;{const w={...S.reads};delete w[S.hole];S.reads=w}lock=null;mode='target';shown='';save();render();say('Flag is back in the middle of the green.')};
 $('pd').addEventListener('focus',()=>$('pd').select());
-$('pd').addEventListener('change',()=>{const v=parseFloat($('pd').value);if(Number.isFinite(v))pinAt(v);$('pd').blur();render()});
+$('pd').addEventListener('change',()=>{const v=parseFloat($('pd').value);if(Number.isFinite(v))pinAt(v,null,true);$('pd').blur();render()});
 $('pinp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const o=pos(),D=dist(o,flag()),A=arc(o,D,bear(o,flag()));
  if(t.dataset.y)pinAt(Math.round(D)+ +t.dataset.y);
  else if(t.dataset.t&&A)pinAt(D,A[0]+((turn(A[0],A[1])+360)%360)*t.dataset.t);
@@ -469,7 +505,7 @@ const listen=on=>{if(on===listening)return;listening=on;yaw=[];(on?addEventListe
 // average heading just before the tap, so the tap itself doesn't move it
 function steady(){const t=Date.now();let q=yaw.filter(a=>t-a[0]>120&&t-a[0]<650);if(q.length<3)q=yaw.slice(-5);if(!q.length)return null;const d=q.map(a=>turn(q[0][1],a[1]));return{h:q[0][1]+d.reduce((a,x)=>a+x,0)/d.length,wob:Math.max(...d)-Math.min(...d)}}
 const third=(a,b,t)=>Math.sqrt(Math.max(0,a*a+b*b-2*a*b*Math.cos(t*DEG)));
-function bStep(k,msg){bf.step=k;for(let i=0;i<4;i++)$('b'+i).hidden=i!==k;$('bmsg').textContent=msg||'';if(k===2)$('bturn').textContent='Lined up with the flag';if(k===0||k===3)listen(false)}
+function bStep(k,msg){bf.step=k;$('dBall').classList.toggle('aiming',k===1||k===2);for(let i=0;i<4;i++)$('b'+i).hidden=i!==k;$('bmsg').textContent=msg||'';if(k===2)$('bturn').textContent='Lined up with the flag';if(k===0||k===3)listen(false)}
 function bNums(){const f=parseFloat($('bfl').value),b=parseFloat($('bbl').value);if(!(f>=5&&f<=600)){$('bmsg').textContent='Type the distance to the flag.';return false}if(!(b>=2&&b<=350)){$('bmsg').textContent='Type the distance to the ball.';return false}bf.fd=f===bf.pre?bf.exact:f;bf.bd=b;return true}
 $('mB').onclick=()=>{if(ball){mode=mode==='ball'?'target':'ball';render();return}me=null;if(mode!=='target')mode='target';render();bf={};$('bfl').value=n(dist(pos(),flag()));$('bbl').value='';$('bfn').textContent=S.pins[S.hole]?'From your pin. Type over it if you shoot it again.':'GPS to the middle of the green. Type over it if you shoot the flag.';bStep(0);bf.pre=+$('bfl').value;bf.exact=dist(pos(),flag());$('dBall').showModal();document.activeElement.blur()};
 $('bgo').onclick=async()=>{if(!bNums())return;
@@ -481,7 +517,7 @@ $('bb').onclick=()=>{const s=steady();if(!s)return;if(s.wob>6){$('bmsg').textCon
  const t=turn(bf.f,s.h);bf.t=t;bStep(3);$('bres').textContent=`${n(third(bf.fd,bf.bd,t))} yds`;$('bdet').textContent=`from your ball to the flag. The ball is ${n(Math.abs(t))}° ${t>0?'right':'left'} of the flag from where you stand.`;$('bmsg').textContent=''};
 $('bagain').onclick=()=>{listen(true);bStep(1)};
 function toMap(t){ // the flag first: a new distance moves the pin, then the ball goes at the measured angle from it
- if(bf.fd!==bf.exact){const x=setPin(bf.fd);if(!x){$('bmsg').textContent=`A flag ${n(bf.fd)} yds away isn't on hole ${S.hole+1}'s green from here, so the ball can't go on the map.`;return}}
+ if(bf.fd!==bf.exact){const x=reading(bf.fd);if(!x){$('bmsg').textContent=`A flag ${n(bf.fd)} yds away isn't on hole ${S.hole+1}'s green from here, so the ball can't go on the map.`;return}}
  const o=pos();let b=bear(o,flag());if(t==null){const L=path(),q=nearPath(o,L),a=xy(L[q[1]]),c=xy(L[q[1]+1]),m=ll([a[0]+q[2]*(c[0]-a[0]),a[1]+q[2]*(c[1]-a[1])]);if(q[0]>5)b=bear(o,m)}else b+=t;
  ball={o,d:bf.bd,b};me=move(o,b,bf.bd,0);gpsOff();target=null;sel=null;mode='ball';zoom='hole';shown='';$('dBall').close();render();say(t==null?'Slide the ball around the circle to where it lies.':'If the ball looks wrong, slide it around the circle.')}
 $('bmap').onclick=()=>toMap(bf.t);$('bskip').onclick=()=>{if(bNums())toMap(null)};
@@ -496,7 +532,7 @@ let due=0,grab=[0,0];for(const id of ['hC','hA']){const el=$(id);
 
 // sheets
 const open=id=>{fields();$(id).showModal();document.activeElement.blur()};
-document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',()=>render())});
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d&&!d.classList.contains('aiming')||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',()=>render())});
 $('plbox').onclick=()=>open('dPL');$('wbtn').onclick=()=>open('dPL');$('gear').onclick=()=>open('dMenu');
 const teeRows=()=>COURSE.tees.map((t,i)=>`<button class="tee" data-i="${i}" aria-pressed="${i===teeI()}"><i style="background:${esc(t.color)}"></i><span>${esc(t.name)}<small>${t.rating&&t.slope?`Rating ${(+t.rating).toFixed(1)} · Slope ${t.slope}`:'No rating listed'}</small></span><span class="r">${t.yards.reduce((a,b)=>a+b,0).toLocaleString()}${playing18(t)==null?'':`<small>${phText(playing18(t))} stroke${playing18(t)===1?'':'s'}</small>`}</span></button>`).join('')+`<p class="m">Handicap Index ${S.hi<0?'+'+(-S.hi).toFixed(1):S.hi.toFixed(1)}${S.allow===100?'':`, ${S.allow}% allowance`}. Change it in the menu under My handicap.</p>`;
 const setTee=e=>{const b=e.target.closest('.tee');if(!b)return false;S.tees={...S.tees,[COURSE.id]:+b.dataset.i};save();return true};
@@ -504,8 +540,8 @@ $('info').onclick=()=>{$('tees2').innerHTML=teeRows();open('dTee')};$('tees2').o
 // start screen
 function lobby(){playing=false;wake();$('app').hidden=true;$('start').hidden=false;$('resume').hidden=!S.round;$('resume').textContent=`Resume at hole ${S.hole+1}`;
  $('courses').innerHTML=COURSES.map(c=>`<button class="course" data-id="${esc(c.id)}" aria-pressed="${c.id===COURSE.id}"><b>${esc(c.name)}</b><small>${esc(c.place)} · Par ${c.holes.reduce((a,h)=>a+h.par,0)}</small></button>`).join('');$('tees').innerHTML=teeRows();scrollTo(0,0)}
-function play(fresh){if(fresh){S.hole=0;S.pins={}}clearShot();zoom=opening();view=null;shown='';mode='target';S.round=Date.now();save();playing=true;$('start').hidden=true;$('app').hidden=false;fields();render();wake()}
-$('courses').onclick=e=>{const b=e.target.closest('.course');if(!b)return;if(b.dataset.id!==COURSE.id){loadCourse(b.dataset.id);S.round=0;S.hole=0;S.pins={};gps=null;clearShot();save()}lobby()};
+function play(fresh){if(fresh){S.hole=0;S.pins={};S.reads={}}clearShot();zoom=opening();view=null;shown='';mode='target';S.round=Date.now();save();playing=true;$('start').hidden=true;$('app').hidden=false;fields();render();wake()}
+$('courses').onclick=e=>{const b=e.target.closest('.course');if(!b)return;if(b.dataset.id!==COURSE.id){loadCourse(b.dataset.id);S.round=0;S.hole=0;S.pins={};S.reads={};gps=null;clearShot();save()}lobby()};
 $('tees').onclick=e=>{if(setTee(e))$('tees').innerHTML=teeRows()};
 $('play').onclick=()=>play(true);$('resume').onclick=()=>play(false);$('toStart').onclick=()=>{$('dMenu').close();lobby()};
 $('addc').onclick=()=>{$('addbox').hidden=!$('addbox').hidden};
