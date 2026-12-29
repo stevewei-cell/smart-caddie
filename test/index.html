@@ -33,6 +33,7 @@ h2{font-size:21px;margin:0}h3{font-size:16px;margin:18px 0 4px}p{margin:6px 0}sm
   <label class="m">Course name and town<input id="newc" placeholder="Peninsula Golf, San Mateo"></label>
   <p><button id="copyc">Copy request</button> <span class="m" id="copied" role="status"></span></p></div>
  <h2 style="margin:24px 0 8px">Tee</h2><div id="tees"></div>
+ <h2 style="margin:24px 0 8px">Pins</h2><button id="ppaste" style="width:100%">Paste pins</button><div id="pbox" hidden><input id="ptext" aria-label="Pin link" placeholder="Pin link from Claude" style="width:100%;height:46px;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:17px"></div><p class="m" style="margin:8px 0 0"><span id="pst" role="status"></span> <button id="pclear" hidden style="min-height:32px;padding:2px 10px;font-size:14px">Clear</button></p>
  <button class="big" id="play">Start round</button>
 </div>
 <style>
@@ -188,16 +189,17 @@ const SHOTS={"version":"2026-12-27c","clubs":{"Driver":{"n":8,"avg":225,"pts":[[
 <script>
 {
 const $=i=>document.getElementById(i),DEG=Math.PI/180,YD=1.09361,PTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
-const DEF={hole:0,bag:[['Driver',225],['3 wood',220],['5 wood',205],['7 wood',195],['5 iron',183],['6 iron',168],['7 iron',155],['8 iron',138],['9 iron',128],['PW',115]],
+const DEF={hole:0,bag:[['Driver',225],['5 wood',205],['7 wood',195],['5 iron',183],['6 iron',168],['7 iron',155],['8 iron',138],['9 iron',128],['PW',115]],
  // wedge swings: 1/4, 1/2, 3/4, full. From his Dec 27, 2026 chart, which has no full swings (0 = skipped).
  wedges:[['50°',45,75,95,0],['54°',40,65,80,0],['60°',32,50,60,0]],
- base:{temp:60,alt:0},tour:false,bias:true,slope:true,finger:.7,arm:24,shots:'',course:'',tees:{},fixes:{},hi:PLAYER.index,hiFrom:'',allow:100,round:0,wx:null,pins:{},reads:{}};
+ base:{temp:60,alt:0},tour:false,bias:true,slope:true,finger:.7,arm:24,shots:'',course:'',tees:{},fixes:{},hi:PLAYER.index,hiFrom:'',allow:100,round:0,wx:null,pins:{},reads:{},sheet:null};
 const TEST=/\/test\//.test(location.pathname),KEY=TEST?'windcaddie1test':'windcaddie1'; // the test page starts from the live settings, then keeps its own
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('windcaddie1')||'{}')}}catch(e){}
 if(S.shots!==SHOTS.version){S.bag=DEF.bag;S.wedges=DEF.wedges;S.shots=SHOTS.version} // new chart: start from its distances
 if(!S.gap50){S.wedges=S.wedges.map(w=>w[0]==='48°'?['50°',...w.slice(1)]:w);S.gap50=true}
 if(!S.gapYds){S.wedges=S.wedges.map(w=>w.join()==='50°,50,75,83,90'?DEF.wedges[0]:w);S.gapYds=true}
 if(S.wedgeSet!=='2026-12-27'){S.wedges=DEF.wedges;S.wedgeSet='2026-12-27'} // new wedge chart replaces saved wedge numbers
+if(!S.no3w){S.bag=S.bag.filter(c=>!/^3\s*-?\s*w(ood)?$/i.test(String(c[0]).trim()));S.no3w=true} // not carrying it as of Dec 28, 2026; can be added back under My clubs
 if(S.fix){S.fixes={kiahuna:S.fix,...S.fixes};delete S.fix} // green fixes from before there were several courses
 if(S.hiFrom!==PLAYER.asOf){S.hi=PLAYER.index;S.hiFrom=PLAYER.asOf;S.hiSet=PLAYER.asOf} // newer GHIN lookup in the file wins
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -362,6 +364,8 @@ function draw(r){
  put('hC',hc,!!hc&&mode==='target');put('hA',ha,!!ha&&mode==='target'&&(drag==='hA'||Math.hypot(ha[0]-hc[0],ha[1]-hc[1])>26));
  $('warr').setAttribute('transform',`rotate(${wx.from+180-v.b})`)}
 
+// The club for the following shot. Between two clubs, the longer one. No driver, so the longest fairway wood is the limit.
+function after(p){const g=goal(),D=dist(p,g),G=greenPoly();if(G&&inside(p,G))return'';if(D<20)return'short game';const c=cond(bear(p,g),p,g),L=bag().filter(x=>!isDriver(x)).map(x=>({x,f:sim(x,c).fin})).sort((a,b)=>a.f-b.f);if(!L.length)return'';return swing((L.find(q=>q.f>=D-1)||L[L.length-1]).x)}
 const press=(id,val)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val));
 const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sg=x=>{const r=n(x);return r?`${yds(Math.abs(r))} ${r>0?'longer':'shorter'}`:'no change'};
@@ -378,7 +382,7 @@ function render(){if(!playing)return;
  const al=r.c?r.c.along:0,cr=r.c?r.c.cross:0,parts=[Math.abs(al)>=1&&`${n(Math.abs(al))} mph ${al>0?'helping':'hurting'}`,Math.abs(cr)>=1&&`${n(Math.abs(cr))} mph pushing ${cr>0?'right':'left'}`].filter(Boolean);
  $('plw').textContent=wx.src==='none'?'No wind info':r.PL?(n(r.PL)-n(r.D)?`${Math.abs(n(r.PL)-n(r.D))} ${r.PL>r.D?'longer':'shorter'}`:'Same as actual'):'\u00a0';
  $('plh').textContent=r.PL?`${n(r.D)} plays like ${n(r.PL)}`:'Plays like';
- if(!r.c){$('brk').innerHTML=$('aimb').innerHTML=$('alts').innerHTML='';$('sl').textContent='Suggested club';$('sg').textContent=r.close?'Short game':'–';$('aim').textContent='–';$('fing').textContent='';$('why').textContent=mode==='me'?`Hit ${n(dist(here()||path()[0],r.p))}, leaves ${n(r.dg)}`:'\u00a0'}
+ if(!r.c){$('brk').innerHTML=$('aimb').innerHTML=$('alts').innerHTML='';$('sl').textContent='Suggested club';$('sg').textContent=r.close?'Short game':'–';$('aim').textContent='–';$('fing').textContent='';$('why').textContent='\u00a0'}
  else{
   const mine=r.own&&r.own[0]!==r.auto[0];
   $('sl').textContent=mine?'Your pick':!sug.autoPart?'Suggested club':sug.PL<r.auto[1]*.8?'Suggested: part':'Suggested: easy';$('sg').textContent=swing(mine?r.own:r.auto);
@@ -388,11 +392,13 @@ function render(){if(!playing)return;
   const hf=Math.round(Math.atan(Math.abs(r.off)/r.D)/Math.atan(S.finger/S.arm)*2)/2,ft=hf%1?(hf>1?Math.floor(hf):'')+'½':hf;
   $('fing').textContent=d<1?'':hf<.5?'Under ½ finger':`${ft} finger${hf>1?'s':''}`;
   const o=n(r.over),lv=n(dist(r.mid,r.g));
-  $('why').textContent=mode==='me'?`Hit ${n(dist(here()||path()[0],r.p))}, leaves ${n(r.dg)}`:mine?`${Math.abs(o)<2?'Finishes on target':`Finishes ${Math.abs(o)} ${o>0?'past':'short'}`}. Suggested: ${swing(r.auto)}`:r.part?`Swing it like a ${n(r.PL)}-yard shot`:r.kind==='spot'&&o<-8?`Finishes ${-o} short, leaves ${lv}`:!nearG?`Carries ${n(r.land)}${n(r.roll)?`, rolls ${n(r.roll)}`:''}, leaves ${lv}`:Math.abs(o)<2?'Full swing finishes on target':`Full swing finishes ${Math.abs(o)} ${o>0?'past':'short'}`;
+  const nx=nearG?'':after(r.mid),then=nx?`, then ${nx}`:'';
+  $('why').textContent=!nearG?`${!r.part&&r.kind==='spot'&&o<-8?`Finishes ${-o} short`:`Carries ${n(r.land)}`}, leaves ${lv}${then}`:mine?`${Math.abs(o)<2?'Finishes on target':`Finishes ${Math.abs(o)} ${o>0?'past':'short'}`}. Suggested: ${swing(r.auto)}`:r.part?`Swing it like a ${n(r.PL)}-yard shot`:Math.abs(o)<2?'Full swing finishes on target':`Full swing finishes ${Math.abs(o)} ${o>0?'past':'short'}`;
   let g='';if(wx.gust>wx.speed+4){const e=Math.min(wx.gust,40)/Math.max(Math.min(wx.speed,40),1);g=row(`In a ${n(wx.gust)} mph gust`,`plays ${n(Flight.playsLike(Math.max(r.D-r.roll,5),{...r.c,along:al*e,cross:cr*e},S.base)+r.roll)}`)}
   // whole numbers that add up to the headline: any rounding left over goes on the biggest item
   const q=[r.dW,r.dE,r.dT,r.dA].map(n),big=[r.dW,r.dE,r.dT,r.dA].reduce((a,x,i,A)=>Math.abs(x)>Math.abs(A[a])?i:a,0);q[big]+=n(r.PL)-n(r.D)-q.reduce((a,x)=>a+x,0);
   $('brk').innerHTML=row(`Wind: ${wx.src==='none'?'no info, using calm':parts.length?parts.join(', '):'calm'}`,sg(q[0]))+(S.slope&&E?row(Math.abs(r.c.rise)<.3?'Elevation: level':`Elevation: ${n(Math.abs(r.c.rise)*3.281)} ft ${r.c.rise>0?'uphill':'downhill'}`,sg(q[1])):'')+row(`Temperature: ${n(wx.temp)}°F`,sg(q[2]))+row(`Altitude: ${n(wx.alt)} ft`,sg(q[3]))+g;
+  if(n(r.roll))$('brk').innerHTML+=row('Roll after it lands',yds(r.roll));
   // aim: wind push + usual miss = the number on the map, at the target's distance
   const lr=x=>x?`${yds(Math.abs(x))} ${x>0?'right':'left'}`:'none',tot=Math.sign(r.off)*n(Math.abs(r.off)),ln=n(r.lean),mv=S.bias&&r.lean?tot-n(r.drift*r.D/r.land):0;
   $('aimb').innerHTML=row('Wind pushes the ball',lr(tot-mv))+(mv||ln?row(`Your usual ${esc(r.club[0])} miss${S.bias?'':' (not allowed for)'}`,lr(S.bias?mv:ln)):'')+`<div class="sum">${row('So aim',tot?lr(-tot):'at target')}</div>`;
@@ -478,6 +484,28 @@ $('map').onclick=e=>{if(mode!=='target'||Date.now()-quiet<350)return;target=at(e
  el.addEventListener('pointermove',e=>{if(!k||drag!==k.m||!e.isPrimary||wait)return;wait=requestAnimationFrame(()=>{wait=0;if(k&&drag===k.m)step(e)})});
  const end=e=>{if(!k||!e.isPrimary)return;const on=drag===k.m;k=null;if(on){drag=null;save();render()}};el.addEventListener('pointerup',e=>{if(k&&drag===k.m)step(e);end(e)});el.addEventListener('pointercancel',end)}
 // Pin panel
+// #pins=course~2027-01-15~1,31/36,5L;2,... = hole, yards on / the sheet's green depth, yards from the left or right edge
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const sheetOn=()=>S.sheet&&S.sheet.course===COURSE.id&&(S.sheet.date===today()||S.sheet.date==='test')?S.sheet:null;
+function fromSheet(on,depth,u,side){const G=greenPoly();if(!G)return null;const A=axis(),s0=sheet(green()),k=depth?s0.depth/depth:1,y=Math.max(1,Math.min(s0.depth-1,on*k)),q=move(green(),A,s0.lo+y,0),X=[]; // depth is stretched to fit this map's green
+ const a=A*DEG,o=xy(q),Q=G.map(p=>{const z=xy(p),dx=(z[0]-o[0])*YD,dy=(z[1]-o[1])*YD;return[dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)]});
+ for(let i=0,j=Q.length-1;i<Q.length;j=i++){const m=Q[i],w=Q[j];if((m[1]>0)!==(w[1]>0))X.push(m[0]+(0-m[1])*(w[0]-m[0])/(w[1]-m[1]))}
+ X.sort((m,w)=>m-w);if(X.length<2)return null;const run=side==='R'?[X[X.length-2],X[X.length-1]]:[X[0],X[1]],W=run[1]-run[0],e=Math.min(1,W/4),x=Math.max(run[0]+e,Math.min(run[1]-e,side==='R'?run[1]-u:side==='L'?run[0]+u:(run[0]+run[1])/2));
+ return{p:move(q,A,0,x),off:!!depth&&Math.abs(s0.depth-depth)>Math.max(5,depth*.2)||u>W+1}}
+function readSheet(t){const m=/pins=([a-z0-9-]+)~(test|\d{4}-\d\d-\d\d)~([^\s&]+)/i.exec((()=>{try{return decodeURIComponent(t)}catch(e){return t}})());if(!m)return'No pins found in that text.';
+ const c=COURSES.find(x=>x.id===m[1]);if(!c)return'Those pins are for a course that is not in this app yet.';
+ if(c.id!==COURSE.id){loadCourse(c.id);S.round=0;S.hole=0;gps=null;clearShot();S.pins={};S.reads={}}
+ const h0=S.hole,pins={},off=[];for(const e of m[3].split(';')){const q=/^(\d+),(\d+(?:\.\d+)?)(?:\/(\d+))?,(\d+(?:\.\d+)?)?([LRC])$/i.exec(e);if(!q||+q[1]<1||+q[1]>N())continue;S.hole=q[1]-1;const x=fromSheet(+q[2],+q[3]||0,+q[4]||0,q[5].toUpperCase());if(x){pins[S.hole]=x.p;if(x.off)off.push(+q[1])}}
+ S.hole=h0;const k=Object.keys(pins).length;if(!k)return'No pins could be read from that text.';
+ S.sheet={course:c.id,date:m[2],pins,off};if(playing&&sheetOn()){S.pins={...S.pins,...pins};S.reads={};lock=null;target=null;mid=false}save();return''}
+function sheetUI(msg){const q=S.sheet&&S.sheet.course===COURSE.id?S.sheet:null,k=q?Object.keys(q.pins).length:0,d=q&&q.date!=='test'?new Date(q.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
+ $('pst').textContent=msg||(!q?'':q.date==='test'?`${k} test pins loaded.`:sheetOn()?`${k} pins loaded for today, ${d}.`:`${k} pins saved for ${d}. They are only used that day.`)+(q&&q.off.length?` Check hole${q.off.length>1?'s':''} ${q.off.join(', ')}: the sheet and this map differ there.`:'');$('pclear').hidden=!q}
+const takeSheet=t=>{const e=readSheet(t);if(playing){render();say(e||(sheetOn()?`${Object.keys(S.sheet.pins).length} pins placed.`:'Those pins are for another day, so they were saved but not placed.'))}else{lobby();sheetUI(e)}};
+$('ppaste').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(/pins=/.test(t)){$('pbox').hidden=true;takeSheet(t)}else{$('pbox').hidden=false;sheetUI(t?'What you copied has no pins in it. Paste the link here instead.':'Paste the pin link here.');$('ptext').value='';$('ptext').focus()}};
+$('ptext').addEventListener('input',()=>{if(/pins=.+~.+~.+/.test($('ptext').value)){$('pbox').hidden=true;takeSheet($('ptext').value)}});
+$('pclear').onclick=()=>{S.sheet=null;save();sheetUI()};
+const hashPins=()=>{if(!/pins=/.test(location.hash))return;const t=location.hash;history.replaceState(null,'',location.pathname+location.search);takeSheet(t)};
+addEventListener('hashchange',hashPins);
 const pinAt=(D,b,typed)=>{const was=S.pins,x=typed?reading(D):setPin(D,b);if(!x)say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);else if(x.c&&x.c.used){say(`Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2,Math.ceil(x.c.pm))} yds. Slide it if you see better.`)}else if(x.c&&x.c.bad)say('These distances don\'t agree with each other. Check the numbers, or remove the pin and start again.');else if(x.c)say('Your spots are too nearly in line to tell left from right. Shoot again from farther to the side.');else if(Math.abs(x.miss)>=3)say(`GPS was about ${n(Math.abs(x.miss))} yds off, so your spot moved to match.`);render();return x};
 const FA=()=>Math.atan(S.finger/S.arm)/DEG;
 function pinUI(){const o=pos(),p=flag(),D=dist(o,p),b=bear(o,p),A=arc(o,D,b),E2=sides(o);
@@ -539,8 +567,8 @@ const setTee=e=>{const b=e.target.closest('.tee');if(!b)return false;S.tees={...
 $('info').onclick=()=>{$('tees2').innerHTML=teeRows();open('dTee')};$('tees2').onclick=e=>{if(setTee(e)){view=null;fields();$('dTee').close()}};
 // start screen
 function lobby(){playing=false;wake();$('app').hidden=true;$('start').hidden=false;$('resume').hidden=!S.round;$('resume').textContent=`Resume at hole ${S.hole+1}`;
- $('courses').innerHTML=COURSES.map(c=>`<button class="course" data-id="${esc(c.id)}" aria-pressed="${c.id===COURSE.id}"><b>${esc(c.name)}</b><small>${esc(c.place)} · Par ${c.holes.reduce((a,h)=>a+h.par,0)}</small></button>`).join('');$('tees').innerHTML=teeRows();scrollTo(0,0)}
-function play(fresh){if(fresh){S.hole=0;S.pins={};S.reads={}}clearShot();zoom=opening();view=null;shown='';mode='target';S.round=Date.now();save();playing=true;$('start').hidden=true;$('app').hidden=false;fields();render();wake()}
+ $('courses').innerHTML=COURSES.map(c=>`<button class="course" data-id="${esc(c.id)}" aria-pressed="${c.id===COURSE.id}"><b>${esc(c.name)}</b><small>${esc(c.place)} · Par ${c.holes.reduce((a,h)=>a+h.par,0)}</small></button>`).join('');$('tees').innerHTML=teeRows();sheetUI();scrollTo(0,0)}
+function play(fresh){if(fresh){S.hole=0;S.pins=sheetOn()?{...S.sheet.pins}:{};S.reads={}}clearShot();zoom=opening();view=null;shown='';mode='target';S.round=Date.now();save();playing=true;$('start').hidden=true;$('app').hidden=false;fields();render();wake()}
 $('courses').onclick=e=>{const b=e.target.closest('.course');if(!b)return;if(b.dataset.id!==COURSE.id){loadCourse(b.dataset.id);S.round=0;S.hole=0;S.pins={};S.reads={};gps=null;clearShot();save()}lobby()};
 $('tees').onclick=e=>{if(setTee(e))$('tees').innerHTML=teeRows()};
 $('play').onclick=()=>play(true);$('resume').onclick=()=>play(false);$('toStart').onclick=()=>{$('dMenu').close();lobby()};
@@ -566,5 +594,6 @@ new ResizeObserver(()=>{if(playing&&!drag){view=null;render()}}).observe($('mapb
 loadCourse(S.course||COURSES[0].id);if(S.hole>=N())S.hole=0;bagUI();fields();
 // back mid-round: straight to the hole. A new day starts at the course list.
 if(S.round&&Date.now()-S.round<216e5)play(false);else lobby();
+hashPins();
 }
 </script></body></html>
