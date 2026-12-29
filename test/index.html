@@ -271,7 +271,7 @@ const PM=5; // place the flag from crossed readings only when they agree to abou
 function reading(D){ // a distance typed from your rangefinder: remember it with where you stood, and cross it with earlier ones
  const o=pos()===(lock&&lock.p)?lock.base:base(),s=Math.hypot(1,me?4:here()?Math.max(2.5,gps.acc*YD/1.5):5),L=(S.reads[S.hole]||[]).filter(q=>dist(q.o,o)>15).slice(-3),A=[...L,{o,d:D,s}];
  const x=setPin(D);if(!x)return x;S.reads={...S.reads,[S.hole]:A};let c=null;
- if(L.length){c=cross(A);if(c&&c.pm<=PM&&c.fit<2.2){const y=setPin(D,bear(pos(),c.p));if(y){c.used=true;A[A.length-1].pm=c.pm}}else if(c&&c.fit>=2.2)c.bad=true}
+ if(L.length){c=cross(A);if(c&&c.pm<=PM&&c.fit<2.2){const y=setPin(D,bear(pos(),c.p));if(y){c.used=true;A[A.length-1].pm=c.pm}}else if(c&&c.fit>=2.2)c.bad=true;if(!(c&&c.used))A[A.length-1].res=c&&c.bad?'bad':'line'}
  save();return{...x,c}}
 
 // The green's outer edges as you see them, for counting fingers in from one side
@@ -516,18 +516,21 @@ $('ptext').addEventListener('input',()=>{if(/pins=.+~.+~.+/.test($('ptext').valu
 $('pclear').onclick=()=>{S.sheet=null;save();sheetUI()};
 const hashPins=()=>{if(!/pins=/.test(location.hash))return;const t=location.hash;history.replaceState(null,'',location.pathname+location.search);takeSheet(t)};
 addEventListener('hashchange',hashPins);
-const pinAt=(D,b,typed)=>{const was=S.pins,x=typed?reading(D):setPin(D,b);if(!x)say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);else if(x.c&&x.c.used){say(`Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2,Math.ceil(x.c.pm))} yds. Slide it if you see better.`)}else if(x.c&&x.c.bad)say('These distances don\'t agree with each other. Check the numbers, or remove the pin and start again.');else if(x.c)say('Your spots are too nearly in line to tell left from right. Shoot again from farther to the side.');else if(Math.abs(x.miss)>=3)say(`GPS was about ${n(Math.abs(x.miss))} yds off, so your spot moved to match.`);render();return x};
+const pinAt=(D,b,typed)=>{const was=S.pins,x=typed?reading(D):setPin(D,b);if(x&&!typed){const L=S.reads[S.hole];if(L&&L.length&&L[L.length-1].pm){L[L.length-1].slid=true;save()}}if(!x)say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);else if(x.c&&x.c.used){say(`Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2,Math.ceil(x.c.pm))} yds. Slide it if you see better.`)}else if(x.c&&x.c.bad)say('These distances don\'t agree with each other. Check the numbers, or remove the pin and start again.');else if(x.c)say('Your spots are too nearly in line to tell left from right. Shoot again from farther to the side.');else if(Math.abs(x.miss)>=3)say(`GPS was about ${n(Math.abs(x.miss))} yds off, so your spot moved to match.`);render();return x};
 const FA=()=>Math.atan(S.finger/S.arm)/DEG;
 function pinUI(){const o=pos(),p=flag(),D=dist(o,p),b=bear(o,p),A=arc(o,D,b),E2=sides(o);
  if(document.activeElement!==$('pd'))$('pd').value=n(D);$('pside').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.s===side));
  $('pinp').classList.toggle('near',(turn(E2[0],E2[1])+360)%360>35);const f=n(Math.abs(turn(side<0?E2[0]:E2[1],b))/FA()*2)/2;$('pf').textContent=f%1?(f>1?Math.floor(f):'')+'½':f;$('pf').dataset.v=f;
  const R=S.reads[S.hole]||[],z=R[R.length-1],here2=pos()===(lock&&lock.p)?lock.base:base(),mv=z?dist(z.o,here2):0;
- $('ped').textContent=!z?'Type your rangefinder distance.':mv>15?`You have moved ${n(mv)} yds. Shoot the flag again and type it to cross-check.`:z.pm?`Placed from ${R.length} readings.`:'Optional: shoot again from well off to one side, and I will cross the two.'}
+ const q=!z?'':z.pm?(z.slid?`Placed from ${R.length} readings, then moved by you.`:`Placed from ${R.length} readings, good to about ${Math.max(2,Math.ceil(z.pm))} yds.`):z.res==='bad'?'Your distances don\'t agree. Check the numbers, or remove the pin and start again.':z.res==='line'?'Not placed yet: your spots are too nearly in line. Shoot again from farther to the side.':'1 reading so far. Shoot again from well off to one side to place it.';
+ $('ped').textContent=!z?'Type your rangefinder distance.':mv>15?(z.pm?q+' Shoot again from here to double-check it.':`You have moved ${n(mv)} yds. Shoot the flag again and type it to cross-check.`):q;$('ped').classList.toggle('ok',!!(z&&z.pm&&!z.slid))}
 $('pinb').onclick=()=>{if(mode==='pin'){mode='target';render();return}mode='pin';shown='';target=null;mid=false;render();if(!S.pins[S.hole]){const D=dist(pos(),green());pinAt(D)}render()};
 $('pdone').onclick=()=>{mode='target';shown='';render()};
 $('pclr').onclick=()=>{const q={...S.pins};delete q[S.hole];S.pins=q;{const w={...S.reads};delete w[S.hole];S.reads=w}lock=null;mode='target';shown='';save();render();say('Flag is back in the middle of the green.')};
 $('pd').addEventListener('focus',()=>$('pd').select());
-$('pd').addEventListener('change',()=>{const v=parseFloat($('pd').value);if(Number.isFinite(v))pinAt(v,null,true);$('pd').blur();render()});
+let pdTyped=false;$('pd').addEventListener('input',()=>{pdTyped=true});
+const pdTake=()=>{if(!pdTyped)return;pdTyped=false;const v=parseFloat($('pd').value);if(Number.isFinite(v))pinAt(v,null,true);render()};
+$('pd').addEventListener('blur',pdTake);$('pd').addEventListener('keydown',e=>{if(e.key==='Enter')$('pd').blur()});
 $('pinp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const o=pos(),D=dist(o,flag()),A=arc(o,D,bear(o,flag()));
  if(t.dataset.y)pinAt(Math.round(D)+ +t.dataset.y);
  else if(t.dataset.t&&A)pinAt(D,A[0]+((turn(A[0],A[1])+360)%360)*t.dataset.t);
