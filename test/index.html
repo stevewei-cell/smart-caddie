@@ -42,14 +42,14 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 .top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;gap:2px}.top button{background:none;border:0;color:#fff;padding:0;font-size:32px;line-height:1}.top svg{width:25px;height:25px;display:block;margin:auto}
 #info{text-align:center;font-size:16px;min-height:52px}#info b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-stretch:90%}#info em{font-style:normal;font-size:13px;font-weight:700;font-stretch:100%;background:#ffc9ae;color:#5a1d08;border-radius:20px;padding:2px 9px;vertical-align:4px;white-space:nowrap}#info span{font-size:15px;color:#d3e8ea;white-space:nowrap}#info i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff;margin-right:5px;vertical-align:-1px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.nums>*{background:#ffffff1c;border:0;border-radius:10px;color:#fff;padding:6px 12px 7px;text-align:left;min-height:74px;line-height:1.15}.nums small{color:#d3e8ea;font-size:13px;display:block;white-space:nowrap}.nums b{font-size:35px;font-weight:800;line-height:1.02;font-stretch:88%;font-variant-numeric:tabular-nums}
+.nums>*{background:#ffffff1c;border:0;border-radius:10px;color:#fff;padding:6px 12px 7px;text-align:left;min-height:74px;line-height:1.15}.nums small{color:#d3e8ea;font-size:13px;display:block;white-space:nowrap}#cm{color:#fff!important;font-weight:700;margin-top:2px}.nums b{font-size:35px;font-weight:800;line-height:1.02;font-stretch:88%;font-variant-numeric:tabular-nums}
 #plbox{position:relative}#plbox svg{position:absolute;right:10px;top:10px;width:18px;height:18px}
 </style>
 <div id="app" hidden>
 <header>
  <div class="top"><button id="prev" aria-label="Previous hole">‹</button><button id="info" aria-label="Hole details. Tap to change tee"><b id="hn"></b><span id="hp"></span></button><button id="next" aria-label="Next hole">›</button>
  <button id="gear" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button></div>
- <div class="nums"><div><small id="dl">To target</small><b id="dist">–</b><small id="fb">&nbsp;</small></div>
+ <div class="nums"><div><small id="dl">To target</small><b id="dist">–</b><small id="fb">&nbsp;</small><small id="cm">&nbsp;</small></div>
  <button id="plbox" aria-label="Plays like. Tap for wind, temperature and elevation"><small>Plays like</small><b id="pl">–</b><small id="plw">&nbsp;</small><svg viewBox="0 0 24 24" fill="none" stroke="#d3e8ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </header>
 <style>
@@ -101,7 +101,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 </style>
 <div id="sheets">
 <dialog id="dPL" aria-label="Plays like"><div class="sh"><div class="hd"><h2 id="plh">Plays like</h2><button data-close>Done</button></div>
- <div id="brk"></div><h3>Where to aim</h3><div id="aimb"></div><label class="chk"><input type="checkbox" id="bias2"> Allow for my usual miss</label><h3>Clubs either side</h3><div id="alts"></div>
+ <div id="brk"></div><div id="win"></div><h3>Where to aim</h3><div id="aimb"></div><label class="chk"><input type="checkbox" id="bias2"> Allow for my usual miss</label><h3>Clubs either side</h3><div id="alts"></div>
  <h3>Wind and temperature</h3><p id="wxline" class="m"></p>
  <div class="f"><label>Wind speed, mph<input id="ws" type="number" inputmode="decimal" min="0" max="60"></label>
  <label>Blowing from<select id="wf"></select></label>
@@ -129,7 +129,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <button id="fix">Save my spot as this green's middle</button> <button id="unfix">Undo</button>
  <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
 <p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey. Kiahuna greens checked against Esri World Imagery.</p>
-<p class="m" id="gpsline"></p></div></dialog>
+<p class="m" id="gpsline"></p><p class="m">Smart Caddie 1.2</p></div></dialog>
 <dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
  <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
   <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one. Then step away from the cart and stand still.</p>
@@ -294,6 +294,21 @@ const n=x=>Math.round(x),yds=x=>`${n(x)} yd${n(x)===1?'':'s'}`;
 const swing=c=>c[2]&&c[3]<3?`${c[2]} ${SW[c[3]]}`:c[2]?c[2]+' full':c[0];
 const sim=(c,cd)=>{const s=Flight.shot(c[1],cd,S.base),f=pattern(c),k=s.carry/f.avg;return{s,k,roll:f.roll*k,fin:s.carry+f.roll*k}}; // fin: where a full swing finishes
 
+// Cover and max: the safe window for a shot at the green, in yards from o along the line to t. Sand and water within SIDE yards of that
+// line count. Trouble centered before the middle of the green sets cover (its far edge); trouble beyond it sets max (its near edge).
+// With no trouble on a side, that number is just the green's edge and doesn't steer the club. lo/hi = the window after a cushion.
+const SIDE=7,PAD=5;
+function safeWindow(o,t){const G=greenPoly(),D=dist(o,t),b=bear(o,t);if(!G||inside(o,G)||D<25||D>260)return null;
+ let f=null,k=null;for(let y=Math.max(1,D-50);y<=D+50;y++)if(inside(move(o,b,y,0),G)){f=f??y;k=y}if(f==null)return null;
+ const a=b*DEG,O=xy(o),X=xy(t),m=(f+k)/2,w={front:f,back:k,cover:f,max:k,short:'',long:''};
+ for(const [kind,q] of BOX){if(kind!=='bunker'&&kind!=='water'||inside(O,q)||!q.some(z=>Math.hypot(z[0]-X[0],z[1]-X[1])<90))continue;let y0=1e9,y1=-1e9;
+  for(let y=Math.max(5,f-25);y<=k+25;y++)for(let x=-SIDE;x<=SIDE;x++)if(inside([O[0]+(y*Math.sin(a)+x*Math.cos(a))/YD,O[1]+(y*Math.cos(a)-x*Math.sin(a))/YD],q)){y0=Math.min(y0,y);y1=Math.max(y1,y);break}
+  if(y1<0)continue;const nm=kind==='water'?'water':'sand';
+  if((y0+y1)/2<m){if(y1+1>=f-15&&(!w.short||y1+1>w.cover)){w.cover=y1+1;w.short=nm}}else if(y0-1<=k+15&&(!w.long||y0-1<w.max)){w.max=y0-1;w.long=nm}}
+ if(!w.short&&w.cover>w.max)w.cover=w.max;if(!w.long&&w.max<w.cover)w.max=w.cover;
+ const pad=Math.min(PAD,(w.max-w.cover)/2);w.tight=!!(w.short||w.long)&&w.max-w.cover<6;
+ w.lo=w.short&&!w.tight?w.cover+pad:-1e9;w.hi=w.long&&!w.tight?w.max-pad:1e9;return w}
+
 function solve(noPick){
  const p=pos(),g=goal(),dg=dist(p,g),pts=path(),np=nearPath(p,pts),B=S.base;
  let left=0,full=0;for(let i=0;i<pts.length-1;i++){const d=dist(pts[i],pts[i+1]);full+=d;left+=i<np[1]?0:i===np[1]?d*(1-np[2]):d}
@@ -310,16 +325,20 @@ function solve(noPick){
   t=hit||g}
  const D=dist(p,t),b=bear(p,t),c=cond(b,p,t);
  if(D<8)return{p,g,dg,t,D,b,kind,close:true};
- const all=clubs.map(x=>({x,...sim(x,c)}));let pick=all.reduce((a,x)=>Math.abs(x.fin-D)<Math.abs(a.fin-D)?x:a),part=false;
+ const all=clubs.map(x=>({x,...sim(x,c)}));const w=dist(t,g)<30?safeWindow(p,t):null,
+  to=w?Math.max(w.lo,Math.min(w.hi,D)):D, // where the shot should finish: the target, unless that is too close to trouble
+  fits=x=>!w||x.s.carry>=w.lo-.5&&x.fin<=w.hi+.5,near=L=>L.reduce((a,x)=>!a||Math.abs(x.fin-to)<Math.abs(a.fin-to)?x:a,null);
+ let pick=near(all.filter(fits))||near(all),part=false;
  // between clubs: take the shortest club that gets there and swing it easier
- if(kind!=='fairway'&&Math.abs(pick.fin-D)>5){const z=all.filter(x=>x.fin>=D).pop();if(z){pick=z;part=true}}
+ if(kind!=='fairway'&&(Math.abs(pick.fin-to)>(Math.abs(to-D)>1?2.5:5)||!fits(pick))){const z=all.filter(x=>x.fin>=to).pop();if(z){pick=z;part=true}}
  const auto=pick,autoPart=part;if(own){pick=all.find(z=>z.x===own);part=false}
  const roll=part?0:pick.roll,want=Math.max(D-roll,5); // carry needed so the ball finishes on the target
- const P1=Flight.playsLike(want,{temp:c.temp,alt:B.alt},B),P2=Flight.playsLike(want,{temp:c.temp,alt:c.alt},B),P3=Flight.playsLike(want,{temp:c.temp,alt:c.alt,rise:c.rise},B),PL=Flight.playsLike(want,c,B);
- const s=part?Flight.shot(PL,c,B):pick.s,land=part?want:Math.max(s.carry,1),pat=pattern(pick.x),k=land/pat.avg,fin=land+roll;
+ const P1=Flight.playsLike(want,{temp:c.temp,alt:B.alt},B),P2=Flight.playsLike(want,{temp:c.temp,alt:c.alt},B),P3=Flight.playsLike(want,{temp:c.temp,alt:c.alt,rise:c.rise},B),PL=Flight.playsLike(want,c,B),
+  PS=part&&to!==D?Flight.playsLike(to,c,B):PL; // the swing to make, when it isn't the target's own number
+ const s=part?Flight.shot(PS,c,B):pick.s,land=part?to:Math.max(s.carry,1),pat=pattern(pick.x),k=land/pat.avg,fin=land+roll;
  // off = yards right of the aim line that the shot finishes, at the target's distance
  const lean=pat.lean*k,drift=s.side,off=(drift+(S.bias?lean:0))*D/land;
- return{p,g,dg,t,D,b,kind,c,PL:PL+roll,dT:P1-want,dA:P2-P1,dE:P3-P2,dW:PL-P3,club:pick.x,part,s,drift,lean,off,land,roll,fin,pat,k,mid:move(p,b,fin,0),aim:move(p,b,D,-off),own,auto:auto.x,autoPart,all,clubs,over:fin-D}}
+ return{p,g,dg,t,D,b,kind,c,w,to,PS,PL:PL+roll,dT:P1-want,dA:P2-P1,dE:P3-P2,dW:PL-P3,club:pick.x,part,s,drift,lean,off,land,roll,fin,pat,k,mid:move(p,b,fin,0),aim:move(p,b,D,-off),own,auto:auto.x,autoPart,all,clubs,over:fin-D}}
 
 function wrap(p,v){const q=xy(p),a=v.b*DEG,x=q[0]-v.o[0],y=q[1]-v.o[1];return[x*Math.cos(a)-y*Math.sin(a),-(x*Math.sin(a)+y*Math.cos(a))]}
 function unwrap(q,v){const a=v.b*DEG,x=q[0],y=-q[1];return ll([v.o[0]+x*Math.cos(a)+y*Math.sin(a),v.o[1]-x*Math.sin(a)+y*Math.cos(a)])}
@@ -389,6 +408,9 @@ function render(){if(!playing)return;
  $('dist').textContent=n(r.D??r.dg);const nearG=r.t&&dist(r.t,r.g)<30,F=frontBack(r.p,r.g);
  const pinOff=S.pins[S.hole]&&r.t&&dist(r.t,flag())>1.5;
  $('fb').textContent=nearG?(F?pinOff?`F ${n(F[0])} · Pin ${n(dist(r.p,flag()))} · B ${n(F[1])}`:`Front ${n(F[0])} · Back ${n(F[1])}`:'On the green'):`${n(r.dg)} to ${S.pins[S.hole]&&!mid?'pin':'green'}`;
+ const w=r.t&&!r.close&&dist(r.t,r.g)<30?r.w!==undefined?r.w:safeWindow(r.p,r.t):null;
+ $('cm').textContent=w?w.short||w.long?`Cover ${n(w.cover)} · Max ${n(w.max)}`:'No sand or water in line':'\u00a0';
+ $('win').innerHTML=w?'<h3>Safe window</h3>'+row(w.short?`Cover: carry the ${w.short} short`:'Cover: front of the green',n(w.cover))+row(w.long?`Max: stop before the ${w.long} long`:'Max: back of the green',n(w.max))+`<p class="m">${w.tight?'Too tight to fit a club safely, so the suggestion is for the target only.':`The suggested club keeps ${PAD} yards clear of sand and water where it can.`} Counts mapped sand and water within ${SIDE} yards of your line. Check a close carry with your rangefinder.</p>`:'';
  $('plbox').style.visibility=T?'hidden':'';$('sugg').hidden=T||r.none||mode==='pin';$('pl').textContent=r.PL?n(r.PL):'–';
  const al=r.c?r.c.along:0,cr=r.c?r.c.cross:0,parts=[Math.abs(al)>=1&&`${n(Math.abs(al))} mph ${al>0?'helping':'hurting'}`,Math.abs(cr)>=1&&`${n(Math.abs(cr))} mph pushing ${cr>0?'right':'left'}`].filter(Boolean);
  $('plw').textContent=wx.src==='none'?'No wind info':r.PL?(n(r.PL)-n(r.D)?`${Math.abs(n(r.PL)-n(r.D))} ${r.PL>r.D?'longer':'shorter'}`:'Same as actual'):'\u00a0';
@@ -396,14 +418,16 @@ function render(){if(!playing)return;
  if(!r.c){$('brk').innerHTML=$('aimb').innerHTML=$('alts').innerHTML='';$('sl').textContent='Suggested club';$('sg').textContent=r.close?'Short game':'–';$('aim').textContent='–';$('fing').textContent='';$('why').textContent='\u00a0'}
  else{
   const mine=r.own&&r.own[0]!==r.auto[0];
-  $('sl').textContent=mine?'Your pick':!sug.autoPart?'Suggested club':sug.PL<r.auto[1]*.8?'Suggested: part':'Suggested: easy';$('sg').textContent=swing(mine?r.own:r.auto);
+  $('sl').textContent=mine?'Your pick':!sug.autoPart?'Suggested club':sug.PS<r.auto[1]*.8?'Suggested: part':'Suggested: easy';$('sg').textContent=swing(mine?r.own:r.auto);
   const d=Math.abs(n(r.off)),side=r.off>0?'left':'right';
   $('aim').textContent=d<1?'At target':`${yds(d)} ${side}`;
   // fingers held up at arm's length: angle between target and aim line, divided by the angle one finger covers
   const hf=Math.round(Math.atan(Math.abs(r.off)/r.D)/Math.atan(S.finger/S.arm)*2)/2,ft=hf%1?(hf>1?Math.floor(hf):'')+'½':hf;
   $('fing').textContent=d<1?'':hf<.5?'Under ½ finger':`${ft} finger${hf>1?'s':''}`;
   const o=n(r.over),lv=n(dist(r.mid,r.g));
-  $('why').textContent=!nearG?(!r.part&&r.kind==='spot'&&o<-8?`Finishes ${-o} short of the target`:mine?`Suggested: ${swing(r.auto)}`:n(r.roll)?`Carries ${n(r.land)}, rolls ${n(r.roll)}`:r.part?`Swing it like a ${n(r.PL)}-yard shot`:'\u00a0'):mine?`${Math.abs(o)<2?'Finishes on target':`Finishes ${Math.abs(o)} ${o>0?'past':'short'}`}. Suggested: ${swing(r.auto)}`:r.part?`Swing it like a ${n(r.PL)}-yard shot`:Math.abs(o)<2?'Full swing finishes on target':`Full swing finishes ${Math.abs(o)} ${o>0?'past':'short'}`;
+  const cl=w&&w.short?n(r.land)-n(w.cover):null,mx=w&&w.long?n(w.max)-n(r.fin):null,moved=w&&r.part&&Math.abs(r.to-r.D)>=1.5;
+  const safe=!w||!(w.short||w.long)?'':w.tight?`Tight: ${Math.max(0,n(w.max)-n(w.cover))} yds between trouble`:mine?(cl!=null&&cl<0?`${-cl} short of cover`:mx!=null&&mx<0?`${-mx} past max`:''):moved?`Play it ${n(r.fin)}. Swing like a ${n(r.PS)}-yard shot`:!r.part&&cl!=null&&cl>=0?`${Math.abs(o)<2?'On target':`${Math.abs(o)} ${o>0?'past':'short'}`}, clears the ${w.short} by ${cl}`:!r.part&&mx!=null&&mx>=0&&o<-2?`${-o} short, stays clear of the ${w.long}`:'';
+  $('why').textContent=safe?safe+(mine&&!w.tight?`. Suggested: ${swing(r.auto)}`:''):!nearG?(!r.part&&r.kind==='spot'&&o<-8?`Finishes ${-o} short of the target`:mine?`Suggested: ${swing(r.auto)}`:n(r.roll)?`Carries ${n(r.land)}, rolls ${n(r.roll)}`:r.part?`Swing it like a ${n(r.PL)}-yard shot`:'\u00a0'):mine?`${Math.abs(o)<2?'Finishes on target':`Finishes ${Math.abs(o)} ${o>0?'past':'short'}`}. Suggested: ${swing(r.auto)}`:r.part?`Swing it like a ${n(r.PL)}-yard shot`:Math.abs(o)<2?'Full swing finishes on target':`Full swing finishes ${Math.abs(o)} ${o>0?'past':'short'}`;
   let g='';if(wx.gust>wx.speed+4){const e=Math.min(wx.gust,40)/Math.max(Math.min(wx.speed,40),1);g=row(`In a ${n(wx.gust)} mph gust`,`plays ${n(Flight.playsLike(Math.max(r.D-r.roll,5),{...r.c,along:al*e,cross:cr*e},S.base)+r.roll)}`)}
   // whole numbers that add up to the headline: any rounding left over goes on the biggest item
   const q=[r.dW,r.dE,r.dT,r.dA].map(n),big=[r.dW,r.dE,r.dT,r.dA].reduce((a,x,i,A)=>Math.abs(x)>Math.abs(A[a])?i:a,0);q[big]+=n(r.PL)-n(r.D)-q.reduce((a,x)=>a+x,0);
