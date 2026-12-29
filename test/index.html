@@ -43,7 +43,7 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 #info{text-align:center;font-size:16px;min-height:52px}#info b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-stretch:90%}#info em{font-style:normal;font-size:13px;font-weight:700;font-stretch:100%;background:#ffc9ae;color:#5a1d08;border-radius:20px;padding:2px 9px;vertical-align:4px;white-space:nowrap}#info span{font-size:15px;color:#d3e8ea;white-space:nowrap}#info i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff;margin-right:5px;vertical-align:-1px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .nums>*{background:#ffffff1c;border:0;border-radius:10px;color:#fff;padding:6px 12px 7px;text-align:left;min-height:74px;line-height:1.15}.nums small{color:#d3e8ea;font-size:13px;display:block;white-space:nowrap}#cm{color:#fff!important;font-weight:700;margin-top:2px}.nums b{font-size:35px;font-weight:800;line-height:1.02;font-stretch:88%;font-variant-numeric:tabular-nums}
-#plbox{position:relative}#plbox svg{position:absolute;right:10px;top:10px;width:18px;height:18px}
+#plbox{position:relative;display:flex;flex-direction:column;align-items:flex-start}#plbox svg{position:absolute;right:10px;top:10px;width:18px;height:18px}
 </style>
 <div id="app" hidden>
 <header>
@@ -251,7 +251,7 @@ const liePush=(L,d,y)=>{if(!L)return 0;const loft=Flight.launch(d)/.8*DEG,f=-.8*
 const lieText=L=>{if(!L)return'';const u=Math.round(Math.abs(L.up)),d=Math.round(Math.abs(L.side)),o=[];if(u>=2)o.push(`${u}° ${L.up>0?'uphill':'downhill'}`);if(d>=2)o.push(`ball ${d}° ${L.side>0?'above':'below'} feet`);return o.length?'Lie: '+o.join(', '):'Lie: about level'};
 // Bounce and roll over the real ground. flat = roll on level turf. R&A tests: about 2 yds less roll per degree steeper landing on a 25-yd roll,
 // so 8% per degree. After that the ball loses speed to the turf (MU) and gains or loses it to the slope, yard by yard.
-const MU=.36,TYP=[[60,0],[115,1.5],[140,4],[170,6],[195,8],[230,10]];
+const MU=.36,TYP=[[60,.3],[115,.3],[155,1],[183,3],[205,6],[230,10]];
 const typical=d=>{let i=0;while(i<TYP.length-2&&d>TYP[i+1][0])i++;const[a,b]=[TYP[i],TYP[i+1]];return Math.max(0,Math.min(10,a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0])))};
 function run(p,b,y,flat){if(!E||!S.slope||S.tour||flat<=0)return flat;const at=k=>move(p,b,y+k,0);if(COURSE.feat.green.some(g=>inside(at(0),g)))return flat;
  const gr=(k,w)=>Math.max(-.35,Math.min(.35,(elev(at(k+w))-elev(at(k-w)))*YD/(2*w))),a=Math.atan(gr(2,4))/DEG;let e=MU*flat*Math.max(.15,Math.min(2,1-.08*a)),d=0;
@@ -365,7 +365,7 @@ function unwrap(q,v){const a=v.b*DEG,x=q[0],y=-q[1];return ll([v.o[0]+x*Math.cos
 const FILL={fairway:'light-dark(#a9d07c,#386141)',water:'light-dark(#7fbfdc,#245c74)',bunker:'light-dark(#f6e6bd,#cdb987)',green:'light-dark(#4fb583,#4c9c74)'};
 const CORR=41; // metres kept clear either side of the hole's line, for errant shots
 function draw(r){
- const box=$('map'),W=box.clientWidth,Q=box.clientHeight;if(!W||!Q)return;const pts=path(),z=zoom,TOP=mode==='pin'?$('pinp').offsetHeight+34:S.tour?16:$('lie').textContent?122:104,BOT=z==='green'?104:66;press('views',z);
+ const box=$('map'),W=box.clientWidth,Q=box.clientHeight;if(!W||!Q)return;const pts=path(),z=zoom,TOP=mode==='pin'?$('pinp').offsetHeight+34:S.tour?16:$('lie').textContent&&$('why').style.display!=='none'?122:104,BOT=z==='green'?104:66;press('views',z);
  if(z!==shown){shown=z;zm={f:1,x:0,y:0}}
  if(!drag||!view){
   if(z==='green'){const keep=mode==='me'&&view&&view.z===z&&view.hole===S.hole,v={b:keep?view.v.b:bear(r.p,green()),o:xy(green())},AV=Math.max(150,Q-TOP-BOT),G=(greenPoly()||[green()]).map(p=>wrap(p,v)),gX=G.map(a=>a[0]),gY=G.map(a=>a[1]),l=Math.min(...gX),e=Math.max(...gX),t=Math.min(...gY),f=Math.max(...gY),k=Math.max(84/(Q-TOP),62/W,(e-l+7)/W,(f-t+7)/AV);let x=0,y=0;const hw=W*k/2-3.5,hh=AV*k/2-3.5;x=Math.max(e-hw,Math.min(l+hw,0));y=Math.max(f-hh,Math.min(t+hh,0));view={v,k,x0:x-W*k/2,y0:y-(TOP+(Q-TOP-BOT)/2)*k}}
@@ -387,7 +387,7 @@ function draw(r){
   for(let i=-R;i<=R;i++){if(i)g+=`M${i*c} ${-w}V${w}M${-w} ${i*c}H${w}`}
   o+=`<clipPath id="gc"><path d="M${G.map(J).join('L')}Z"/></clipPath><path d="M${G.map(J).join('L')}Z" fill="#79c41f"/><g clip-path="url(#gc)"><g id="grid" transform="translate(${q[0]} ${q[1]}) rotate(${A-v.b})" fill="none" stroke="#17380a"><path d="${g}" stroke-width="1" stroke-opacity=".34"/><path d="M0 ${-w}V${w}M${-w} 0H${w}" stroke-width="1.8" stroke-opacity=".6"/></g></g><path d="M${G.map(J).join('L')}Z" fill="none" stroke="#2c4a12" stroke-width="2"/>`}
  const [gx,gy]=P(flag()),[mx,my]=P(r.p);
- if(mode==='pin'){const O=pos(),D=dist(O,flag());for(const A of arcs(O,D)){const w=(turn(A[0],A[1])+360)%360,q=[];for(let i=0;i<=24;i++)q.push(J(P(move(O,A[0]+w*i/24,D,0))));o+=`<path d="M${q.join('L')}" fill="none" stroke="#0b1f26" stroke-width="7" stroke-linecap="round" stroke-opacity=".35"/><path d="M${q.join('L')}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`}o+=`<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`}
+ if(mode==='pin'){const O=pos(),D=dist(O,flag());for(const A of (S.reads[S.hole]||[]).length?arcs(O,D):[]){const w=(turn(A[0],A[1])+360)%360,q=[];for(let i=0;i<=24;i++)q.push(J(P(move(O,A[0]+w*i/24,D,0))));o+=`<path d="M${q.join('L')}" fill="none" stroke="#0b1f26" stroke-width="7" stroke-linecap="round" stroke-opacity=".35"/><path d="M${q.join('L')}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`}o+=`<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`}
  if(ball){const [ox,oy]=P(ball.o),R=ball.d/YD/k;o+=`<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0a3d4a" stroke-width="2.5" stroke-dasharray="3 6"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox+11}" y="${oy+5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`}
  if(!(sh&&set))o+=`<path d="M${gx} ${gy}v-26l14 5-14 6" fill="#d2391a" stroke="#0b1f26" stroke-width="1.5"/>`;
  let hc=null,ha=null,LB=null,LE=null;const T=r.t&&P(r.t);
@@ -460,7 +460,7 @@ function render(){if(!playing)return;
   const i=r.all.findIndex(z=>z.x===r.club);$('alts').innerHTML=[r.all[i-1],r.all[i],r.all[i+1]].filter(Boolean).map(z=>{const e=n(z.fin-r.D);return row(`${esc(swing(z.x))} goes ${n(z.fin)}`,e?`${Math.abs(e)} ${e>0?'past':'short'}`:'on target')}).join('')}
  // club menu: rebuilt only when it changes, so an open menu is never disturbed
  const list=bag(),oh=`<option value="">Suggested${r.auto?': '+esc(swing(r.auto)):''}</option>`+list.map(c=>`<option value="${esc(c[0])}">${esc(swing(c))} · ${n(c[1])}</option>`).join('');if(oh!==opts){opts=oh;$('club').innerHTML=oh}$('club').value=sel||'';
- draw(r);status()}
+ $('why').style.display=$('why').textContent==='\u00a0'&&$('lie').textContent?'none':'';draw(r);status()}
 function status(){ // dots, wind box and messages: cheap, no shot math
  const a=age(),none=wx.src==='none'||a>180;$('wdot').className='dot'+(none?'':a>10?' y':' g');
  $('wbtn').setAttribute('aria-label',none?'No wind info. Tap to enter wind.':`Wind ${n(wx.speed)} miles per hour from ${PTS[n(wx.from/22.5)%16]}, ${a>10?n(a)+' minutes old':'current'}`);
@@ -477,14 +477,14 @@ const say=t=>{say.text=t;say.until=Date.now()+4500;status();setTimeout(()=>{if(p
 function fields(){{const t=tee(),ph=playing18(t);$('hline').textContent=ph==null?'This tee has no rating, so strokes are not shown.':`Playing handicap ${phText(ph)} from ${t.name} at ${COURSE.name} (rating ${t.rating.toFixed(1)}, slope ${t.slope}). Index set ${new Date(S.hiSet+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}.`}$('fline').textContent=`One finger covers about ${(100*S.finger/S.arm).toFixed(1)} yds at 100 yds, and ${(200*S.finger/S.arm).toFixed(1)} at 200.`;for(const [i,v] of [['ws',n(wx.speed)],['wt',n(wx.temp)],['wa',n(wx.alt)],['bt',S.base.temp],['ba',S.base.alt],['fg',S.finger],['fa',S.arm],['hi',S.hi<0?'+'+(-S.hi).toFixed(1):S.hi.toFixed(1)],['al',S.allow]])if(document.activeElement!==$(i))$(i).value=v;$('wf').value=n(wx.from/22.5)%16}
 function bagUI(){$('wed').innerHTML=`<div class="wed"><span>Wedge</span>${SW.map(t=>`<span>${t==='full'?'Full':t}</span>`).join('')}</div>`+S.wedges.map((w,i)=>`<div class="wed"><input id="w${i}_0" aria-label="Wedge name" value="${esc(w[0])}">${SW.map((t,j)=>`<input id="w${i}_${j+1}" type="number" inputmode="numeric" min="0" max="200" aria-label="${esc(w[0])} ${t} swing yards" value="${w[j+1]||''}">`).join('')}</div>`).join('');$('bag').innerHTML=S.bag.map((c,i)=>`<div class="bag"><input id="cn${i}" aria-label="Club name" value="${esc(c[0])}"><input id="cy${i}" aria-label="Carry yards" type="number" inputmode="numeric" min="20" max="320" value="${esc(c[1])}"><button data-x="${i}" aria-label="Remove ${esc(c[0])}">✕</button></div>`).join('')}
 const setWx=o=>{wx={...wx,...o,course:COURSE.id};S.wx=wx;save();fields();render()};
-let tried=0;
-async function weather(){const id=COURSE.id,p=COURSE.center;tried=Date.now();$('live').textContent='Checking…';
+let tried=0,fails=0,again=0;
+async function weather(){const id=COURSE.id,p=COURSE.center;clearTimeout(again);tried=Date.now();$('live').textContent='Checking…';
  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
   const u=`https://api.open-meteo.com/v1/forecast?latitude=${p[0].toFixed(3)}&longitude=${p[1].toFixed(3)}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=mph&temperature_unit=fahrenheit`;
   const res=await fetch(u,{signal:ctl.signal});clearTimeout(tm);if(!res.ok)throw 0;const c=(await res.json()).current;
   if(![c.wind_speed_10m,c.wind_direction_10m,c.temperature_2m].every(Number.isFinite))throw 0;if(id!==COURSE.id)return;
-  $('live').textContent='Get live weather';setWx({speed:c.wind_speed_10m,from:c.wind_direction_10m,temp:c.temperature_2m,gust:c.wind_gusts_10m,alt:COURSE.alt,src:'live',at:Date.now()})}
- catch(e){$('live').textContent='Could not reach the weather. Try again';if(playing)status()}}
+  fails=0;$('live').textContent='Get live weather';setWx({speed:c.wind_speed_10m,from:c.wind_direction_10m,temp:c.temperature_2m,gust:c.wind_gusts_10m,alt:COURSE.alt,src:'live',at:Date.now()})}
+ catch(e){if(id!==COURSE.id)return;$('live').textContent='Could not reach the weather. Try again';const d=Math.min(15e3*2**fails++,12e4);tried=Date.now()-12e4+d;again=setTimeout(()=>{if(active()&&wx.src!=='manual'&&age()>8)weather()},d+50);if(playing)status()}}
 
 /* Battery: nothing runs while the phone is locked or another app is up. GPS runs in short bursts, 15 s apart while
    walking and 30 s when still, instead of all the time. The screen redraws only when something changed. */
@@ -530,9 +530,11 @@ $('map').onclick=e=>{if(mode!=='target'||Date.now()-quiet<350)return;target=at(e
  el.addEventListener('pointermove',e=>{if(drag!=='me'||!from||!e.isPrimary)return;if(from.length===2&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<4)return;from.length=3;const q=at(e);if(!wait)wait=requestAnimationFrame(()=>{wait=0;if(drag==='me')to(q)})});
  el.addEventListener('pointerup',e=>{if(drag!=='me'||!e.isPrimary)return;to(at(e));drag=null;render()});
  el.addEventListener('pointercancel',()=>{if(drag==='me'){drag=null;render()}})}
-// Pin and Ball: press anywhere and slide. The dot follows your finger's movement but stays on its arc
+// the nearest spot toward the middle that is on the green, a yard and a half in from the edge
+function onGreen(q){const G=greenPoly(),m=green();if(!G)return q;const D=dist(m,q),b=bear(m,q),ok=d=>inside(move(m,b,d,0),G);if(D<.3||ok(D)&&ok(D+1.5))return q;let lo=0,hi=D+1.5;if(!ok(0))return q;for(let d=0;d<=D+1.5;d+=.5)if(!ok(d)){hi=d;break}return move(m,b,Math.max(0,Math.min(D,hi-1.5)),0)}
+// Pin and Ball: press anywhere and slide. The ball stays on its arc. The flag moves freely until you type a rangefinder distance, then stays at it
 {const el=$('map');let k=null,wait=0;const add=(p,a,b)=>{const P=xy(p),A=xy(a),B=xy(b);return ll([P[0]+B[0]-A[0],P[1]+B[1]-A[1]])};
- const step=e=>{const q=add(k.p,k.a,at(e));if(k.m==='pin'){const w=bear(k.o,q),A=arc(k.o,k.d,w);if(A)S.pins={...S.pins,[S.hole]:move(k.o,clampB(w,A),k.d,0)}}else{ball={...ball,b:bear(ball.o,q)};me=move(ball.o,ball.b,ball.d,0)}render()};
+ const step=e=>{const q=add(k.p,k.a,at(e));if(k.m==='pin'){const L=S.reads[S.hole],w=bear(k.o,q),A=L&&L.length?arc(k.o,k.d,w):null;if(L&&L.length)L[L.length-1].slid=true;if(!A&&!(L&&L.length)){S.pins={...S.pins,[S.hole]:onGreen(q)}}if(A)S.pins={...S.pins,[S.hole]:move(k.o,clampB(w,A),k.d,0)}}else{ball={...ball,b:bear(ball.o,q)};me=move(ball.o,ball.b,ball.d,0)}render()};
  el.addEventListener('pointerdown',e=>{if(mode!=='pin'&&mode!=='ball'||!e.isPrimary||e.button)return;
   if(mode==='pin'){if(!S.pins[S.hole])pinAt(dist(pos(),flag()));const o=pos(),p=flag(),was=S.pins;k={m:'pin',o,p,d:dist(o,p),a:at(e)};held=()=>{S.pins=was}}
   else{const b=ball,w=me;k={m:'ball',p:me,a:at(e)};held=()=>{ball=b;me=w}}drag=mode;el.setPointerCapture(e.pointerId)});
@@ -541,7 +543,7 @@ $('map').onclick=e=>{if(mode!=='target'||Date.now()-quiet<350)return;target=at(e
 // Pin panel
 // #pins=course~2027-01-15~1,31/36,5L;2,... = hole, yards on / the sheet's green depth, yards from the left or right edge
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const sheetOn=()=>S.sheet&&S.sheet.course===COURSE.id&&(S.sheet.date===today()||S.sheet.date==='test')?S.sheet:null;
+const sheetOn=()=>S.sheet&&S.sheet.course===COURSE.id&&(S.sheet.date===today()||S.sheet.date==='test'&&S.sheet.at===today())?S.sheet:null;
 function fromSheet(on,depth,u,side){const G=greenPoly();if(!G)return null;const A=axis(),s0=sheet(green()),k=depth?s0.depth/depth:1,y=Math.max(1,Math.min(s0.depth-1,on*k)),q=move(green(),A,s0.lo+y,0),X=[]; // depth is stretched to fit this map's green
  const a=A*DEG,o=xy(q),Q=G.map(p=>{const z=xy(p),dx=(z[0]-o[0])*YD,dy=(z[1]-o[1])*YD;return[dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)]});
  for(let i=0,j=Q.length-1;i<Q.length;j=i++){const m=Q[i],w=Q[j];if((m[1]>0)!==(w[1]>0))X.push(m[0]+(0-m[1])*(w[0]-m[0])/(w[1]-m[1]))}
@@ -552,9 +554,9 @@ function readSheet(t){const m=/pins=([a-z0-9-]+)~(test|\d{4}-\d\d-\d\d)~([^\s&]+
  if(c.id!==COURSE.id){loadCourse(c.id);S.round=0;S.hole=0;gps=null;clearShot();S.pins={};S.reads={}}
  const h0=S.hole,pins={},off=[];for(const e of m[3].split(';')){const q=/^(\d+),(\d+(?:\.\d+)?)(?:\/(\d+))?,(\d+(?:\.\d+)?)?([LRC])$/i.exec(e);if(!q||+q[1]<1||+q[1]>N())continue;S.hole=q[1]-1;const x=fromSheet(+q[2],+q[3]||0,+q[4]||0,q[5].toUpperCase());if(x){pins[S.hole]=x.p;if(x.off)off.push(+q[1])}}
  S.hole=h0;const k=Object.keys(pins).length;if(!k)return'No pins could be read from that text.';
- S.sheet={course:c.id,date:m[2],pins,off};if(playing&&sheetOn()){S.pins={...S.pins,...pins};S.reads={};lock=null;target=null;mid=false}save();return''}
+ S.sheet={course:c.id,date:m[2],at:today(),pins,off};if(playing&&sheetOn()){S.pins={...S.pins,...pins};S.reads={};lock=null;target=null;mid=false}save();return''}
 function sheetUI(msg){const q=S.sheet&&S.sheet.course===COURSE.id?S.sheet:null,k=q?Object.keys(q.pins).length:0,d=q&&q.date!=='test'?new Date(q.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
- $('pst').textContent=msg||(!q?'':q.date==='test'?`${k} test pins loaded.`:sheetOn()?`${k} pins loaded for today, ${d}.`:`${k} pins saved for ${d}. They are only used that day.`)+(q&&q.off.length?` Check hole${q.off.length>1?'s':''} ${q.off.join(', ')}: the sheet and this map differ there.`:'');$('pclear').hidden=!q}
+ $('pst').textContent=msg||(!q?'':q.date==='test'?`${k} test pins loaded, for today only.`:sheetOn()?`${k} pins loaded for today, ${d}.`:`${k} pins saved for ${d}. They are only used that day.`)+(q&&q.off.length?` Check hole${q.off.length>1?'s':''} ${q.off.join(', ')}: the sheet and this map differ there.`:'');$('pclear').hidden=!q}
 const takeSheet=t=>{const e=readSheet(t);if(playing){render();say(e||(sheetOn()?`${Object.keys(S.sheet.pins).length} pins placed.`:'Those pins are for another day, so they were saved but not placed.'))}else{lobby();sheetUI(e)}};
 $('ppaste').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(/pins=/.test(t)){$('pbox').hidden=true;takeSheet(t)}else{$('pbox').hidden=false;sheetUI(t?'What you copied has no pins in it. Paste the link here instead.':'Paste the pin link here.');$('ptext').value='';$('ptext').focus()}};
 $('ptext').addEventListener('input',()=>{if(/pins=.+~.+~.+/.test($('ptext').value)){$('pbox').hidden=true;takeSheet($('ptext').value)}});
@@ -568,7 +570,7 @@ function pinUI(){const o=pos(),p=flag(),D=dist(o,p),b=bear(o,p),A=arc(o,D,b),E2=
  $('pinp').classList.toggle('near',(turn(E2[0],E2[1])+360)%360>35);const f=n(Math.abs(turn(side<0?E2[0]:E2[1],b))/FA()*2)/2;$('pf').textContent=f%1?(f>1?Math.floor(f):'')+'½':f;$('pf').dataset.v=f;
  const R=S.reads[S.hole]||[],z=R[R.length-1],here2=pos()===(lock&&lock.p)?lock.base:base(),mv=z?dist(z.o,here2):0;
  const q=!z?'':z.pm?(z.slid?`Placed from ${R.length} readings, then moved by you.`:`Placed from ${R.length} readings, good to about ${Math.max(2,Math.ceil(z.pm))} yds.`):z.res==='bad'?'Your distances don\'t agree. Check the numbers, or remove the pin and start again.':z.res==='line'?'Not placed yet: your spots are too nearly in line. Shoot again from farther to the side.':'1 reading so far. Shoot again from well off to one side to place it.';
- $('ped').textContent=!z?'Type your rangefinder distance.':mv>15?(z.pm?q+' Shoot again from here to double-check it.':`You have moved ${n(mv)} yds. Shoot the flag again and type it to cross-check.`):q;$('ped').classList.toggle('ok',!!(z&&z.pm&&!z.slid))}
+ $('ped').textContent=!z?'Drag the flag to where you see it, or type your rangefinder distance.':mv>15?(z.pm?q+' Shoot again from here to double-check it.':`You have moved ${n(mv)} yds. Shoot the flag again and type it to cross-check.`):q;$('ped').classList.toggle('ok',!!(z&&z.pm&&!z.slid))}
 $('pinb').onclick=()=>{if(mode==='pin'){mode='target';render();return}mode='pin';shown='';target=null;mid=false;render();if(!S.pins[S.hole]){const D=dist(pos(),green());pinAt(D)}render()};
 $('pdone').onclick=()=>{mode='target';shown='';render()};
 $('pclr').onclick=()=>{const q={...S.pins};delete q[S.hole];S.pins=q;{const w={...S.reads};delete w[S.hole];S.reads=w}lock=null;mode='target';shown='';save();render();say('Flag is back in the middle of the green.')};
@@ -627,7 +629,7 @@ $('info').onclick=()=>{$('tees2').innerHTML=teeRows();open('dTee')};$('tees2').o
 function lobby(){playing=false;wake();$('app').hidden=true;$('start').hidden=false;$('resume').hidden=!S.round;$('resume').textContent=`Resume at hole ${S.hole+1}`;
  $('courses').innerHTML=COURSES.map(c=>`<button class="course" data-id="${esc(c.id)}" aria-pressed="${c.id===COURSE.id}"><b>${esc(c.name)}</b><small>${esc(c.place)} · Par ${c.holes.reduce((a,h)=>a+h.par,0)}</small></button>`).join('');$('tees').innerHTML=teeRows();sheetUI();scrollTo(0,0)}
 function play(fresh){if(fresh){S.hole=0;S.pins=sheetOn()?{...S.sheet.pins}:{};S.reads={}}clearShot();zoom=opening();view=null;shown='';mode='target';S.round=Date.now();save();playing=true;$('start').hidden=true;$('app').hidden=false;fields();render();wake()}
-$('courses').onclick=e=>{const b=e.target.closest('.course');if(!b)return;if(b.dataset.id!==COURSE.id){loadCourse(b.dataset.id);S.round=0;S.hole=0;S.pins={};S.reads={};gps=null;clearShot();save()}lobby()};
+$('courses').onclick=e=>{const b=e.target.closest('.course');if(!b)return;if(b.dataset.id!==COURSE.id){loadCourse(b.dataset.id);tried=fails=0;S.round=0;S.hole=0;S.pins={};S.reads={};gps=null;clearShot();save()}lobby()};
 $('tees').onclick=e=>{if(setTee(e))$('tees').innerHTML=teeRows()};
 $('play').onclick=()=>play(true);$('resume').onclick=()=>play(false);$('toStart').onclick=()=>{$('dMenu').close();lobby()};
 $('addc').onclick=()=>{$('addbox').hidden=!$('addbox').hidden};
@@ -651,6 +653,7 @@ $('unfix').onclick=()=>{const f={...fix()};delete f[S.hole];S.fixes={...S.fixes,
 new ResizeObserver(()=>{if(playing&&!drag){view=null;render()}}).observe($('mapbox'));
 loadCourse(S.course||COURSES[0].id);if(S.hole>=N())S.hole=0;bagUI();fields();
 // back mid-round: straight to the hole. A new day starts at the course list.
+if(S.sheet&&S.sheet.date==='test'&&S.sheet.at!==today()){const o=S.sheet.pins,P={};for(const k in S.pins)if(JSON.stringify(S.pins[k])!==JSON.stringify(o[k]))P[k]=S.pins[k];S.pins=P;S.sheet=null;save()}
 if(S.round&&Date.now()-S.round<216e5)play(false);else lobby();
 hashPins();
 }
