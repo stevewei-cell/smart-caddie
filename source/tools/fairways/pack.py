@@ -1,7 +1,7 @@
 import json,math,base64,glob,numpy as np,cv2
 R=6378137;YD=1.0936
 d=json.load(open('../final.json'));C=math.cos(math.radians(d['center'][0]));P=json.load(open('fplan.json'))
-T={0:'7tbkwl',1:'zjcbnq',3:'bfxl8e',4:'fxmk9q',5:'rxvla1',6:'ejmcdo',9:'nv2ke2',10:'dm0qq5',11:'omobpy',12:'dqyx4p',13:'jz4z4e',14:'ppij2e',15:'phdi82',16:'g5th50',17:'pzhpda',18:'e2ytbb',19:'swfdhf',20:'ia7pyd',21:'dlqsct',22:'fp05as',23:'1e99sz',24:'thrjby',25:'37jn8v'}
+T={0: '0kquzm', 1: 'hcf5hy', 2: 'ewt54j', 3: 'o62zbe', 4: 'l9xvci', 5: 'lnkepo', 6: 'cy47gz', 7: 'sqse2p', 8: 'd9mu6w', 9: 'ols47m', 10: 't80pc3', 11: 'f77ale', 12: 'ynzl06', 13: 'r41m96', 14: '99jmwy'}
 mx=lambda lo:R*math.radians(lo);my=lambda la:R*math.log(math.tan(math.pi/4+math.radians(la)/2))
 bb=np.array([o['bb'] for o in P]);X0,Y0,X1,Y1=bb[:,0].min(),bb[:,1].min(),bb[:,2].max(),bb[:,3].max()
 q=.7;W=int((X1-X0)/q);H=int((Y1-Y0)/q);S=np.zeros((H,W),np.float32);N=S.copy();D=[]
@@ -24,7 +24,7 @@ E=d['elev'];cg=(np.frombuffer(base64.b64decode(E['d']),np.uint8).reshape(E['ny']
 def coarse(la,lo):
   x=np.clip((lo-E['nw'][1])/(E['se'][1]-E['nw'][1])*(E['nx']-1),0,E['nx']-1.001);y=np.clip((la-E['nw'][0])/(E['se'][0]-E['nw'][0])*(E['ny']-1),0,E['ny']-1.001)
   return cv2.remap(cg,x.astype(np.float32),y.astype(np.float32),cv2.INTER_LINEAR)
-SX,SY=-1.5,1.0  # yds: same map-to-survey shift as the greens
+SX,SY=1.5,-1.5  # yds: same map-to-survey shift as the greens
 MY=np.vectorize(my)
 def smp(A,la,lo,i=cv2.INTER_LINEAR):
   x=(np.radians(lo)*R+SX/YD/C-X0)/q-.5;y=(Y1-(MY(la)+SY/YD/C))/q-.5
@@ -41,6 +41,14 @@ for i,h in enumerate(d['holes']):
   p=h['path'];dl=Mm/YD/111320;dn=dl/C;F.append([max(a[0] for a in p)+dl,min(a[1] for a in p)-dn,min(a[0] for a in p)-dl,max(a[1] for a in p)+dn])
 gl=2.3/111320;ga=gl/C;la0,lo0=max(f[0] for f in F),min(f[1] for f in F);ny=int((la0-min(f[2] for f in F))/gl)+2;nx=int((max(f[3] for f in F)-lo0)/ga)+2
 la,lo=np.meshgrid(la0-np.arange(ny)*gl,lo0+np.arange(nx)*ga,indexing='ij');k=(smp(ok,la,lo)>.99).astype(np.uint8);res=smp(G,la,lo)-coarse(la,lo)
+# small holes in the survey (under about 16 yds across) are filled from the ground around them, not from the rough grid
+k0=k.copy();k=cv2.morphologyEx(cv2.copyMakeBorder(k,9,9,9,9,cv2.BORDER_REPLICATE),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))[9:-9,9:-9]
+res0=res.copy();todo=(k>0)&(k0==0);cur=(res*k0).astype(np.float32);have=k0.astype(np.float32)
+while todo.any():
+  b=cv2.blur(have,(3,3));v=cv2.blur(cur*have,(3,3));e=todo&(b>1e-3)
+  if not e.any():break
+  cur[e]=(v/np.maximum(b,1e-6))[e];have[e]=1;todo&=~e
+res=np.where(k0>0,res,np.where(k>0,cur,res)).astype(np.float32)
 U=np.zeros((ny,nx),np.uint8);B=[]
 for f in F:
   a=(int((la0-f[0])/gl),int((f[1]-lo0)/ga),int(math.ceil((la0-f[2])/gl)),int(math.ceil((f[3]-lo0)/ga)));B.append(a);U[a[0]:a[2]+1,a[1]:a[3]+1]=1
