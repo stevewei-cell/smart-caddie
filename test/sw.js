@@ -1,4 +1,4 @@
-/* Smart Caddie: keeps a copy of the page so it opens with no signal. Build 67340586fd
+/* Smart Caddie: keeps a copy of the page so it opens with no signal. Build d279519cd5
    Only the page itself is handled here. Course files are saved by the page (src/js/store.js); weather, fonts and
    everything else always go to the network. The page is fetched fresh whenever there is a signal, so a new version
    shows at once; the saved copy is used only if the network fails or takes over 3 seconds.
