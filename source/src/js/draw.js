@@ -275,6 +275,10 @@ function draw(r) {
         if (!on && z === "green" && dz.some((d) => d.q.some((x) => dist(x.p, p) < x.toe + 1))) continue;
         const [x, y] = P(p);
         if (x < -9 || y < -9 || x > W + 9 || y > Q + 9) continue;
+        if (l < 0) {
+          o += `<circle class="sd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5" fill="light-dark(#5b2a86,#dcc2ff)" fill-opacity=".5"/>`;
+          continue;
+        }
         const h = Math.min(small, [5, 6.5, 8][l]),
           w = small < 8 ? [1.1, 1.6, 2.3][l] : [1.4, 2, 2.8][l],
           a = Math.min(h * 0.65, [3, 3.8, 4.6][l]);

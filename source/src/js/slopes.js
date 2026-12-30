@@ -129,7 +129,7 @@ function readNearSlopes(z, t, b, px) {
       if (on) {
         const q = Math.tan(f[1] * DEG) * 100;
         if (q >= lo) o.push([p, f[0], q < 2 ? 0 : q < 4 ? 1 : 2, z === "green" ? 1 : 0]);
-      } else if (f[1] >= 2) o.push([p, f[0], f[1] < 5 ? 0 : f[1] < 8 ? 1 : 2, 0]);
+      } else o.push(groundMark(p, f));
     };
   if (z === "green" && G) {
     const s = fineStep(px),
@@ -148,6 +148,22 @@ function readNearSlopes(z, t, b, px) {
     for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) add(move(t, b, (i + 0.5) * s, (j + 0.5) * s), 2.5, 3);
   }
   return o;
+}
+// Both views use one rule for the ground: 2 degrees or more is an arrow (the same limit as the lie on the card), less is a dot.
+// So a dot means nearly flat, and an empty spot means sand, water or no survey.
+const STEEP = 2;
+const groundMark = (p, f) => [p, f[0], f[1] < STEEP ? -1 : f[1] < 5 ? 0 : f[1] < 8 ? 1 : 2, 0];
+// Average tilt of a w-yard square, so an arrow in the whole-hole view speaks for all the ground around it, not one 5-yard spot.
+function fallOver(p, b, w) {
+  let n = 0,
+    e = 0;
+  for (const [y, x] of [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    const [h, d] = fall(move(p, b, (y * w) / 4, (x * w) / 4)),
+      t = Math.tan(d * DEG) / 5;
+    n += t * Math.cos(h * DEG);
+    e += t * Math.sin(h * DEG);
+  }
+  return [Math.atan2(e, n) / DEG, Math.atan(Math.hypot(n, e)) / DEG];
 }
 const fineStep = (px) => (2.5 * px >= 9 ? 2.5 : 5); // px = pixels per yard
 let slKey = "",
@@ -177,8 +193,7 @@ function slopes(z, b, st) {
         bad.water.some((q) => inside(p, q))
       )
         continue;
-      const f = fall(p);
-      if (f[1] >= 3) o.push([p, f[0], f[1] < 5 ? 0 : f[1] < 8 ? 1 : 2, 0]);
+      o.push(groundMark(p, z === "green" ? fall(p) : fallOver(p, b, st)));
     }
   if (z === "green" && G) {
     const A = axis(),
