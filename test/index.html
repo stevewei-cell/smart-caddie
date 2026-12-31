@@ -1984,6 +1984,8 @@ function puttAt(p, h, ft) {
     ...base,
     plays,
     off: aside / 0.0254,
+    // how far, in inches, the ball swings past the straight line to the hole before it curls back: a simple break never does
+    swing: Math.max(0, ...r.P.map((q) => (aside > 0 ? q[0] : -q[0]))) / 0.0254,
     path: r.P.reverse()
       .filter((q, i, A) => i % 6 === 0 || i === A.length - 1)
       .map((q) => move(h, b0, q[1] / Y, q[0] / Y)),
@@ -3793,7 +3795,7 @@ function puttCard(r) {
   const hf = Math.round((Math.atan(a / 36 / (r.D + 2)) / Math.atan(S.finger / S.arm)) * 2) / 2,
     fw = hf < 0.5 ? "under ½ finger" : `${pt(hf)} finger${hf > 1 ? "s" : ""}`;
   setText("fing", a < 1 ? "" : cups < 1 ? "Inside the cup" : `${fw[0].toUpperCase() + fw.slice(1)}`);
-  setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}. Hit it ${pc(Z)}`);
+  setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}${q.swing >= 1 ? `, then back ${side} at the hole` : ""}. Hit it ${pc(Z)}`);
   setText("lie", q.long
     ? `Don't go long: ${q.long.off ? "it runs off the green" : `it runs ${n(q.long.past)} paces past`}`
     : (me || lock) && !(putting && pv.state === "weak")

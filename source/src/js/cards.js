@@ -327,7 +327,7 @@ function puttCard(r) {
   const hf = Math.round((Math.atan(a / 36 / (r.D + 2)) / Math.atan(S.finger / S.arm)) * 2) / 2,
     fw = hf < 0.5 ? "under ½ finger" : `${pt(hf)} finger${hf > 1 ? "s" : ""}`;
   setText("fing", a < 1 ? "" : cups < 1 ? "Inside the cup" : `${fw[0].toUpperCase() + fw.slice(1)}`);
-  setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}. Hit it ${pc(Z)}`);
+  setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}${q.swing >= 1 ? `, then back ${side} at the hole` : ""}. Hit it ${pc(Z)}`);
   setText("lie", q.long
     ? `Don't go long: ${q.long.off ? "it runs off the green" : `it runs ${n(q.long.past)} paces past`}`
     : (me || lock) && !(putting && pv.state === "weak")

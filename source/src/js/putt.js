@@ -85,6 +85,8 @@ function puttAt(p, h, ft) {
     ...base,
     plays,
     off: aside / 0.0254,
+    // how far, in inches, the ball swings past the straight line to the hole before it curls back: a simple break never does
+    swing: Math.max(0, ...r.P.map((q) => (aside > 0 ? q[0] : -q[0]))) / 0.0254,
     path: r.P.reverse()
       .filter((q, i, A) => i % 6 === 0 || i === A.length - 1)
       .map((q) => move(h, b0, q[1] / Y, q[0] / Y)),
