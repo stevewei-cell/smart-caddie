@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1e);--ink:light-dark(#0b1f26,#eef6f5);--mute:light-dark(#4b626a,#a3bcc0);--line:light-dark(#d5e0e1,#28434b);--sea:light-dark(#0a3d4a,#0f5262);--dirt:light-dark(#b8401c,#ff8a5c);--soft:light-dark(#eaf3f2,#142a31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{touch-action:pan-x pan-y}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--dirt);outline-offset:2px}
 h2{font-size:21px;margin:0}h3{font-size:16px;margin:18px 0 4px}p{margin:6px 0}small,.m{color:var(--mute);font-size:14px}[hidden]{display:none!important}
@@ -28,7 +28,7 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 .top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;gap:2px}.top button{background:none;border:0;color:#fff;padding:0;font-size:32px;line-height:1}.top svg{width:25px;height:25px;display:block;margin:auto}
 #info{text-align:center;font-size:16px;min-height:52px}#info b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-stretch:90%}#info em{font-style:normal;font-size:13px;font-weight:700;font-stretch:100%;background:#ffc9ae;color:#5a1d08;border-radius:20px;padding:2px 9px;vertical-align:4px;white-space:nowrap}#info span{font-size:15px;color:#d3e8ea;white-space:nowrap}#info i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff;margin-right:5px;vertical-align:-1px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.nums>*{background:#ffffff1c;border:0;border-radius:10px;color:#fff;padding:6px 12px 7px;text-align:left;min-height:74px;line-height:1.15}.nums small{color:#d3e8ea;font-size:13px;display:block;white-space:nowrap}#cm{color:#fff!important;font-weight:700;margin-top:2px}.nums b{font-size:35px;font-weight:800;line-height:1.02;font-stretch:88%;font-variant-numeric:tabular-nums}
+.nums>*{background:#ffffff1c;border:0;border-radius:10px;color:#fff;padding:6px 12px 7px;text-align:left;min-height:74px;line-height:1.15}.nums small{color:#d3e8ea;font-size:13px;display:block;white-space:nowrap}#cm,#cm2{color:#fff!important;font-weight:700;margin-top:2px}.nums b{font-size:35px;font-weight:800;line-height:1.02;font-stretch:88%;font-variant-numeric:tabular-nums}
 #plbox{position:relative;display:flex;flex-direction:column;align-items:flex-start}#plbox svg{position:absolute;right:10px;top:10px;width:18px;height:18px}
 .field{flex:1;min-height:0;display:grid;grid-template-columns:3fr 1fr;grid-template-rows:minmax(0,1fr);background:var(--bg)}
 #mapbox{position:relative;overflow:hidden;background:light-dark(#cfe3a8,#223a26)}#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}#map *{pointer-events:none}
@@ -37,14 +37,26 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 #aimc{border-left:1px solid #ffffff40;padding-left:14px}#aim{font-size:17px;font-weight:700;display:block;color:#ffc9ae;white-space:nowrap}#fing{font-size:15px;font-weight:600;white-space:nowrap}#sugg #lie{grid-column:1/-1;margin-top:3px;white-space:normal;font-weight:600;color:#fff}#sugg #dpt{grid-column:1/-1;margin-top:3px;font-weight:600;color:#f3c8ff;white-space:normal}#dpt:empty,#lie:empty{display:none!important}#sugg #why{grid-column:1/-1;margin-top:5px;min-height:15px;white-space:normal}
 #club{position:absolute;inset:0 45% 0 0;width:55%;height:100%;opacity:0;font-size:17px;border:0}
 .views{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex}.views button{min-width:66px;font-size:15px;padding:0 10px}.views button:first-child{border-radius:10px 0 0 10px}.views button:last-child{border-radius:0 10px 10px 0;margin-left:-1px}[aria-pressed=true].on,.views [aria-pressed=true],.rail [aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-#psh{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 58px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;color:#12304f;border-radius:10px;padding:5px 12px;font-size:19px;font-variant-numeric:tabular-nums;pointer-events:none}#psh[hidden]{display:none}#poff{color:#c5261b}#pdep{font-size:15px;font-weight:600}#ppos{text-align:right}
+#psh{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 58px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;color:#12304f;border-radius:10px;padding:1px 8px;font-size:19px;font-variant-numeric:tabular-nums;pointer-events:none}#psh[hidden]{display:none}#poff{color:#c5261b}#pdep{font-size:15px;font-weight:600}#ppos{text-align:right}
 #pinb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);min-width:66px;font-size:15px;padding:0 12px;font-weight:700}#slb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);width:46px;padding:0;display:flex;align-items:center;justify-content:center}#slb[hidden]{display:none}#slb svg{width:26px;height:26px}#slb[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}#slb:not([hidden])~*{}#pinb.mv{right:62px}#pinb[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-#pinp{position:absolute;left:8px;right:8px;top:8px;background:var(--sea);color:#fff;border-radius:12px;padding:8px 10px 10px;line-height:1.2}#pinp small{display:block;font-size:13px;color:#d3e8ea;margin:7px 0 4px}#pinp button{min-height:40px;padding:0 8px;font-size:15px;font-weight:600;background:#ffffff1c;border:1px solid #ffffff40;color:#fff}#pinp button[aria-pressed=true],#pdone{background:#fff!important;color:#0a3d4a!important}
-.pr{display:flex;align-items:center;gap:6px;margin-top:6px}.pr:first-child{margin-top:0}.pr.eq>*{flex:1}#pinp .pr>button[data-y],#pinp .pr>button[data-f]{width:40px;padding:0;font-size:22px;flex:none}#pd{width:74px;height:44px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:24px;font-weight:800}#pf{min-width:30px;text-align:center;font-size:19px}#pinp.near .fr{display:none}#pside{display:flex;flex:1}#pside button{flex:1;padding:0 2px;font-size:14px;white-space:nowrap}#pside button:first-child{border-radius:8px 0 0 8px}#pside button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+#pinp{background:var(--sea);color:#fff;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto}#pinp[hidden]{display:none}#pinp small{font-size:13px;line-height:1.15;color:#d3e8ea;margin-top:4px}#pinp small:first-child{margin-top:0}#pinp button{min-height:42px;padding:0 4px;font-size:15px;font-weight:600;background:#ffffff1c;border:1px solid #ffffff40;color:#fff;flex:none}#pinp button[aria-pressed=true],#pinp #pdone{background:#fff;color:#0a3d4a}#pinp>button[data-y],#pinp button[data-f]{font-size:22px}#pclr{margin-top:auto}#pinp #pdone{min-height:52px;font-size:17px}
+.pr{display:flex;align-items:center;gap:6px}.pr.eq>*{flex:1!important}#pd{width:100%;height:48px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:25px;font-weight:800;padding:0}#pf{flex:1;text-align:center;font-size:16px}#pinp .pr button[data-f]{width:34px}#pinp.near .fr{display:none}
+.pinning .rail{display:none!important}.pinning .field{grid-template-columns:minmax(0,1fr) 112px}
+#ped{position:absolute;left:8px;right:8px;top:8px;background:var(--sea);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.25}
+#zout{position:absolute;right:8px;top:50%;font-size:14px;font-weight:700;background:var(--sea);color:#fff;border-color:#fff}
+#puttb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 64px);min-width:88px;min-height:56px;font-size:20px;font-weight:800;background:var(--dirt);color:light-dark(#fff,#1b0a03);border:2px solid #fff}#puttb.up{bottom:calc(env(safe-area-inset-bottom) + 108px)}
+.placing header,.placing .rail,.placing #sugg,.reading .rail,.placing .views,.placing #slb,.placing #pinb,.reading .views,.reading #slb,.reading #pinb{display:none!important}.placing .field,.reading .field{grid-template-columns:minmax(0,1fr)}
+#ptop{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7px) 12px 7px;background:#0a3d4ae0;color:#fff;font-size:14px;text-align:center;pointer-events:none}
+#pbar{position:absolute;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:7px 10px calc(env(safe-area-inset-bottom) + 9px)}#pgps{margin:0 0 6px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}#pgps .dot{position:static;flex:none;border:1px solid #fff}
+.pbr{display:grid;grid-template-columns:1.7fr 1fr .9fr;gap:8px}.pbr button{min-height:56px;padding:4px 6px;font-weight:700;background:#ffffff1c;color:#fff;border-color:#ffffff59}.pbr b{display:block;font-size:24px;font-weight:800;line-height:1.1}.pbr small{color:#d3e8ea;font-size:12px;line-height:1.1;display:block;font-weight:400}.pbr #pdistb.on{background:#fff;color:#0a3d4a;border-color:#fff}.pbr #pdistb.on small{color:#3c5b64}.pbr i{display:inline-block;line-height:0}.pbr i[hidden]{display:none}.pbr svg{width:19px;height:19px}#pdistl{margin-left:7px;vertical-align:1px}#plock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}#pread{position:absolute;right:8px;bottom:calc(100% + 10px);min-height:56px;padding:0 18px;font-size:20px;font-weight:800;background:var(--dirt);color:light-dark(#fff,#1b0a03);border:2px solid #fff}
+#mini{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 62px);width:96px;height:108px;padding:1px;background:light-dark(#dfe9cb,#1a2c1e);border:2px solid #fff;box-shadow:0 0 0 1px #0b1f2655}#mini svg{width:100%;height:100%;display:block}
+#pvb{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;justify-content:space-between}#pvb[hidden]{display:none}#pvb button{font-weight:700}#pvdone{background:var(--sea);color:#fff;border-color:var(--sea);min-width:96px}
+#psh button{min-height:38px;border:0;background:none;color:inherit;font-weight:700;padding:0 4px;pointer-events:auto;text-decoration:underline dotted 1.5px;text-underline-offset:4px}#psh #poff{text-align:left;justify-self:start;min-width:44px}
+.padr{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:2px 0 10px}#padv{font-size:44px;font-weight:800;line-height:1.15;min-width:70px;min-height:51px;text-align:center;border-radius:8px;padding:0 10px;font-variant-numeric:tabular-nums}#padv.sel{background:light-dark(#b9d9f5,#275d86)}#padg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}#padg button{min-height:58px;font-size:25px;font-weight:700}#pads button[aria-pressed=true]{background:var(--sea);color:#fff}#dPad .big{margin:10px 0 0}
 #tst{font-size:16px;color:var(--dirt)}#bptr{position:fixed;display:none;left:50%;top:calc(env(safe-area-inset-top) + 2px);height:min(36dvh,260px);transform:translateX(-50%);pointer-events:none}#dBall.aiming #bptr{display:block}#dBall .big{min-height:84px}#bres{font-size:54px;font-weight:800;line-height:1.05}.bs{font-size:20px;font-weight:700;margin:14px 0 6px}#bturn{font-size:30px;font-weight:800}#bmsg{color:var(--dirt);font-weight:600;min-height:22px}
 #toast{z-index:1;position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 60px);background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:15px;padding:9px 12px;text-align:left;line-height:1.25}
 .rail{display:flex;flex-direction:column;gap:8px;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px)}.rail button{flex:0 1 74px;min-height:52px;padding:4px 0;font-size:13px;font-weight:600;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}.rail svg{width:27px;height:27px}
-#wbtn{flex:none;min-height:112px;gap:0;margin-bottom:auto}#wbtn svg{width:46px;height:46px}#wbtn b{font-size:19px;font-weight:800;font-stretch:85%;margin-top:3px}#wbtn small{font-size:13px}.rail{min-height:0}@media(max-height:620px){.rail{gap:5px;padding-top:6px}#wbtn{min-height:84px}#wbtn svg{width:32px;height:32px}.rail button{min-height:44px}#pinp .fr,#pinp #ped{display:none}.rail button:not(#wbtn) svg{width:22px;height:22px}}
+#wbtn{flex:none;min-height:112px;gap:0;margin-bottom:auto}#wbtn svg{width:46px;height:46px}#wbtn b{font-size:19px;font-weight:800;font-stretch:85%;margin-top:3px}#wbtn small{font-size:13px}.rail{min-height:0}@media(max-height:620px){.rail{gap:5px;padding-top:6px}#wbtn{min-height:84px}#wbtn svg{width:32px;height:32px}.rail button{min-height:44px}#pinp .fr{display:none}.rail button:not(#wbtn) svg{width:22px;height:22px}}
 .dot{position:absolute;right:7px;top:7px;width:12px;height:12px;border-radius:50%;background:#c5261b}.dot.y{background:#f0b400}.dot.g{background:#1f9d55}.rail .dot{border:1px solid #0003}
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:560px;margin:auto auto 0;border-radius:18px 18px 0 0;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain}dialog::backdrop{background:#0b1f2699}
 .sh{padding:0 16px calc(env(safe-area-inset-bottom) + 20px)}.sh>.hd{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px}.hd button{font-weight:700}
@@ -57,6 +69,11 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 #cst:empty{display:none}
 .crow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.crow b{display:block;font-size:17px}.crow small{display:block}.crow .cs{color:var(--ink)}
 .sw{appearance:none;-webkit-appearance:none;flex:none;width:58px;height:34px;margin:7px 0;border-radius:17px;background:var(--soft);border:1.5px solid var(--mute);position:relative;cursor:pointer;transition:background .15s}.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:var(--mute);transition:transform .15s}.sw:checked{background:light-dark(#0a3d4a,#2a8ea3);border-color:light-dark(#0a3d4a,#2a8ea3)}.sw:checked::after{transform:translateX(24px);background:#fff}.sw:disabled{opacity:.55}
+#notes summary small,#notes h3 small{font-weight:400;font-size:14px;opacity:.75;margin-left:6px}#notes ul{margin:4px 0 16px;padding-left:20px}#notes li{margin:0 0 6px;font-size:15px;line-height:1.35}
+.dot.o{background:none;border:2px solid currentColor!important}.dot.p{background:#f0b400;animation:gp 1s ease-in-out infinite alternate}@keyframes gp{to{opacity:.25}}@media (prefers-reduced-motion:reduce){.dot.p{animation:none}}
+#gtxt{font-size:12px;font-weight:600;line-height:1;opacity:.85;min-height:12px;white-space:nowrap}#usegps{gap:2px}
+#pinp .dot,.padr .dot{position:static;display:inline-block;margin-right:5px;flex:none;border:1px solid #fff8}.padr{align-items:center}.dot[hidden]{display:none}
+#pgps{border:0;background:none;color:#fff;width:100%;min-height:34px;padding:0;justify-content:flex-start;text-align:left}
 </style></head><body>
 <div id="start" hidden>
  <h1>Smart Caddie<small id="tst" hidden> test version</small></h1>
@@ -79,7 +96,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <div class="top"><button id="prev" aria-label="Previous hole">‹</button><button id="info" aria-label="Hole details. Tap to change tee"><b id="hn"></b><span id="hp"></span></button><button id="next" aria-label="Next hole">›</button>
  <button id="gear" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button></div>
  <div class="nums"><div><small id="dl">To target</small><b id="dist">–</b><small id="fb">&nbsp;</small><small id="cm">&nbsp;</small></div>
- <button id="plbox" aria-label="Plays like. Tap for wind, temperature and elevation"><small>Plays like</small><b id="pl">–</b><small id="plw">&nbsp;</small><svg viewBox="0 0 24 24" fill="none" stroke="#d3e8ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+ <button id="plbox" aria-label="Plays like. Tap for wind, temperature and elevation"><small>Plays like</small><b id="pl">–</b><small id="plw">&nbsp;</small><small id="cm2">&nbsp;</small><svg viewBox="0 0 24 24" fill="none" stroke="#d3e8ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </header>
 <div class="field">
 <div id="mapbox"><svg id="map" role="img" aria-label="Map of the hole. Drag the target, or tap to move it. Pinch to zoom."><g id="mapGround"></g><g id="mapRead"></g><g id="mapMarks"></g><g id="mapShot"></g></svg>
@@ -87,16 +104,22 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <div id="sugg"><div><small id="sl">Suggested club</small><b><span id="sg"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></b></div><div id="aimc"><small>Aim</small><span id="aim"></span><span id="fing"></span></div><small id="why"></small><small id="lie"></small><small id="dpt"></small><select id="club" aria-label="Choose a club"></select></div>
  <button id="toast" hidden></button>
  <div class="views" id="views" role="group" aria-label="Map view"><button data-v="hole">Hole</button><button data-v="green">Green</button></div><button id="pinb" hidden>Pin</button><button id="slb" hidden aria-label="Show all slopes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18L3 7z"/><path d="M12 5l7 4.700M19 5.500v4.200h-4.200"/></svg></button>
- <div id="psh" hidden><b id="poff" aria-label="Yards from the middle of the green"></b><b id="pdep"></b><b id="ppos" aria-label="Yards on, and yards from the nearer side"></b></div>
- <div id="pinp" hidden><div class="pr"><button data-y="-1" aria-label="One yard closer">−</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="1" aria-label="One yard farther">+</button><span>to flag</span></div>
-  <div class="pr eq"><button data-t=".17">Left</button><button data-t=".5">Middle</button><button data-t=".83">Right</button></div>
-  <small class="fr">Or count fingers in from the edge</small><div class="pr fr"><span id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></span><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
-  <small id="ped"></small><div class="pr eq"><button id="pclr">Remove pin</button><button id="pdone">Done</button></div></div></div>
+ <div id="psh" hidden><button id="poff" aria-label="Yards from the middle of the green. Tap to change"></button><b id="pdep"></b><b id="ppos"><button id="pon" aria-label="Yards on. Tap to change"></button><button id="plr" aria-label="Yards from the nearer side. Tap to change"></button></b></div>
+ <small id="ped" hidden></small>
+ <button id="zout" hidden>Zoom out</button><button id="puttb" hidden>Putt</button>
+ <div id="ptop" hidden>Slide to move the ball. Touch the flag to move the pin.</div>
+ <div id="pbar" hidden><button id="pgps" aria-live="polite"><i class="dot" id="pgdot"></i><span id="pgpst"></span></button><div class="pbr"><button id="pdistb"><b><span id="pdistv"></span><i id="pdistl" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i></b><small id="pdists"></small></button><button id="plock"><i id="plk1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i><i id="plk2" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V6.500a4 4 0 0 1 7.700-1.500"/></svg></i><span id="plockt">Lock</span></button><button id="pclose">Close</button></div><button id="pread">Read putt</button></div>
+ <button id="mini" hidden aria-label="Whole green. Tap to move the ball or pin"><svg id="minis" viewBox="0 0 92 104"></svg></button>
+ <div id="pvb" hidden><button id="pvback">Move ball or pin</button><button id="pvdone">Done</button></div></div>
+<div id="pinp" hidden><small><i class="dot" id="pinlt"></i>Yards to flag</small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="-1" aria-label="One yard closer">−</button>
+ <small>Across the green</small><div class="pr eq"><button data-t=".17" aria-label="Left">L</button><button data-t=".5" aria-label="Middle">M</button><button data-t=".83" aria-label="Right">R</button></div>
+ <small class="fr">Fingers in from</small><div class="pr eq fr" id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></div><div class="pr fr"><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
+ <button id="pclr">Remove</button><button id="pdone">Done</button></div>
 <div class="rail">
  <button id="wbtn" aria-label="Wind"><i class="dot" id="wdot"></i><svg viewBox="-22 -22 44 44"><path id="warr" d="M0 -19 L11 4 L3.5 1 L3.5 19 L-3.5 19 L-3.5 1 L-11 4 Z" fill="var(--dirt)"/></svg><b id="wspd"></b><small id="wtxt"></small></button>
  <button id="mT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Target</button>
  <button id="mM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4.5 21c0-4.5 3.2-7.5 7.500-7.5s7.500 3 7.500 7.500"/></svg>Me</button>
- <button id="usegps"><i class="dot" id="gdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.500 3.500 3.500 10.800l7.200 2.500 2.500 7.200z"/></svg>GPS</button>
+ <button id="usegps"><i class="dot" id="gdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.500 3.500 3.500 10.800l7.200 2.500 2.500 7.200z"/></svg>GPS<small id="gtxt"></small></button>
  <button id="mB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 18 5M4 20h13"/><circle cx="18.500" cy="4.500" r="1.800"/><circle cx="18.500" cy="20" r="1.800" fill="currentColor"/><path d="M10.500 20a7 7 0 0 0-1.800-4.700"/></svg>Ball</button>
  <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.600 10A8 8 0 1 1 4 13.500"/></svg>Reset</button>
 </div></div></div>
@@ -119,31 +142,35 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 <details><summary>My clubs</summary><p class="m">Carry on a calm day at your normal temperature. Changing one updates every recommendation.</p><div id="bag"></div><button id="add">Add a club</button>
  <h3>My putting standard</h3><div class="f"><label>Paces on a stimp 10 green<input id="toe" type="number" inputmode="decimal" min="6" max="20" step="0.5"></label></div><p class="m">How far the ball rolls on the level when the putter goes back to the tip of your right foot. One pace is 3 feet. Putts are shown in these paces, so that stroke is always the same number, whatever the green speed.</p>
  <h3>Wedge swings</h3><div id="wed"></div><p class="m">Yards for each swing length. Leave one blank to skip it.</p>
- <label class="chk"><input type="checkbox" id="bias"> Allow for my usual miss</label><p class="m">Adds your usual miss to the aim when your launch monitor shots clearly lean one way. Off means the aim is for wind only. Right now that is 5 wood, 7, 8 and 9 iron, all left.</p>
+ <label class="chk"><input type="checkbox" id="bias"> Allow for my usual miss</label><p class="m">Adds your usual miss to the aim when your launch monitor shots clearly lean one way. Off means the aim is for wind only. Right now that is 5 wood, 7, 8 and 9 iron, all left. The 5 wood and 8 iron ovals lean the way your other clubs do, because a few odd shots had turned them the wrong way.</p>
  <div class="f"><label>Normal temperature, °F<input id="bt" type="number" inputmode="numeric" min="30" max="110"></label><label>Normal altitude, feet<input id="ba" type="number" inputmode="numeric" min="-300" max="12000"></label></div></details>
 <details><summary>Finger aiming</summary>
  <p class="m">Close one eye and hold your arm straight out. Line up one edge of your fingers with the target, then aim at the other edge.</p>
  <div class="f"><label>One finger's width, inches<input id="fg" type="number" inputmode="decimal" step="0.05" min="0.3" max="1.5"></label><label>Eye to finger, inches<input id="fa" type="number" inputmode="decimal" step="0.5" min="12" max="40"></label></div>
  <p class="m" id="fline"></p></details>
 <details><summary>Tournament mode and map fixes</summary>
- <label class="chk"><input type="checkbox" id="arrows"> Show slope arrows</label><p class="m">Off the green, an arrow means the ground tilts 2° or more and a dot means nearly flat. On the green, a red line marks a false front, a dashed blue line the step between tiers, and a dotted blue line a crest that sends the ball a different way on each side. Purple spikes beside a green mark a drop-off of 4 feet or more within 10 yards of the edge, with its depth. On putts, a red dashed tail shows where the ball ends up if you hit it 2 paces too firm. Arrows point downhill, and a bigger, bolder arrow is a steeper slope. In the fairway they start at 3°, then step up at 5° and 8°. On the green they start at 1%, then step up at 2% and 4%. The slope button at the lower right of the map switches between every arrow and just those near your target: within 30 yards in Hole view and 10 yards in Green view, where the green is read every 2½ yards. A red line marks a false front: a ball that stops short of it rolls back off. Blue dashes mark the top of a step between tiers. Only courses with a detailed survey have these: right now, PGCC.</p>
+ <label class="chk"><input type="checkbox" id="arrows"> Show slope arrows</label><p class="m">Off the green, an arrow means the ground tilts 2° or more and a dot means nearly flat. On the green, a red line marks a false front, a dashed blue line the step between tiers, and a dotted blue line a crest that sends the ball a different way on each side. Purple spikes beside a green mark a drop-off of 4 feet or more within 10 yards of the edge, with its depth. On putts, a red dashed tail shows where the ball ends up if you hit it 2 paces too firm. Arrows point downhill, and a bigger, bolder arrow is a steeper slope. In the fairway they start at 2°, then step up at 5° and 8°. On the green they start at 1%, then step up at 2% and 4%. The slope button at the lower right of the map switches between every arrow and just those near your target: within 30 yards in Hole view and 10 yards in Green view, where the green is read every 2½ yards. A red line marks a false front: a ball that stops short of it rolls back off. Blue dashes mark the top of a step between tiers.</p>
  <label class="chk"><input type="checkbox" id="tm"> Tournament mode: distance only</label>
  <p class="m">The Rules of Golf don't allow a device to suggest a club or line for your position. Turn this on for competitions and any round you post for handicap.</p>
  <button id="fix">Save my spot as this green's middle</button> <button id="unfix">Undo</button>
  <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
+<details id="notes"><summary>Version 1.6 <small>Release notes</small></summary><h3>1.6 <small>Dec 30–31, 2026</small></h3><ul><li>Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.</li><li>Lock the paces to the hole: a padlock and a dashed ring show the distance is held, and Unlock lets the ball slide freely again.</li><li>Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.</li><li>Calls out double breaks, and putts that go uphill then downhill or the reverse.</li><li>Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.</li><li>Pin panel moved to the right side. Tap any of the three pin numbers to change it.</li><li>Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.</li><li>Cover and Max are shown both as actual yards and as they play.</li><li>The app has its own number pad, with the old number already selected.</li><li>Only the map zooms, with a Zoom out button.</li><li>The GPS light shows how fresh your numbers are: green is a recent, good reading, amber is over 20 seconds old or weak, red is none. Press GPS for a new reading.</li><li>GPS updates more often, and nearly all the time close to the green. In your iPhone’s Low Power Mode it reads when you open the app and then only when you press GPS.</li><li>The aim line and cross are white with a dark edge, so they stand out on every map.</li><li>5 wood and 8 iron ovals lean the same way as most of your other clubs.</li><li>Kiahuna: slopes and lies on every fairway.</li><li>A course map can be updated without changing the app.</li><li>These release notes.</li></ul><h3>1.5 <small>Dec 29, 2026, updated Dec 30</small></h3><ul><li>First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.</li><li>False fronts, tiers, split greens, and drop-offs beside the green.</li><li>Putting reads: aim, pace, and how far a long putt could run.</li><li>Green speed for each course, by stimp or by your own standard stroke.</li><li>Peninsula Golf &amp; Country Club added.</li><li>Princeville Makai added, then its fairway slopes and lies.</li><li>Manage courses: pick which courses are kept on the phone for use with no signal.</li><li>Faster on the course.</li><li>Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.</li><li>Fixed false slopes at Princeville caused by small gaps in the survey.</li></ul><h3>1.4 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>False fronts, tiers and split greens, found from a close-up survey of every green.</li><li>Slope arrows focused around your target.</li><li>Putting reads, with distances in paces and aim in finger widths.</li><li>Green speed for each course.</li><li>Drop-offs beside greens, and a warning when a long putt could run away.</li></ul><h3>1.3 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>First trial of Peninsula Golf &amp; Country Club, surveyed in detail.</li><li>Lies and slope arrows on all 18 of its holes.</li><li>Roll follows the slope where the ball lands.</li><li>Drag the flag freely. Practice pins last one day.</li><li>Tries again sooner when the weather can’t be reached.</li></ul><h3>1.2 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>Cover and Max: how far you must carry the ball, and how far is too far.</li><li>Club choice takes that window into account.</li></ul><h3>1.1 <small>Dec 28, 2026</small></h3><ul><li>Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.</li><li>Find my ball: the distance from your ball to the flag, measured from where you stand.</li><li>Green view with a 5-yard grid.</li><li>Par 3s open on the green.</li><li>Following shot: the club you would have left.</li><li>Distances shown on the map.</li><li>Kiahuna’s greens redrawn, with true middles.</li><li>3 wood removed from the suggestions.</li></ul><h3>1.0 <small>Dec 27, 2026</small></h3><ul><li>First version, with Kiahuna Golf Club.</li><li>GPS distance to the target and the green, and what it plays like with wind, temperature and hills.</li><li>Suggested club and where to aim, with live wind.</li><li>Your shot pattern for each club, from your launch monitor.</li><li>Aiming in finger widths.</li><li>Your clubs, wedge swings, and handicap strokes for each hole.</li><li>Tournament mode shows distance only.</li><li>Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim.</li></ul></details>
 <p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey. Greens checked against Esri World Imagery.</p>
-<p class="m" id="gpsline"></p><p class="m">Smart Caddie 1.5</p></div></dialog>
+<p class="m" id="gpsline"></p><p class="m" id="lpline"></p></div></dialog>
 <dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
  <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
-  <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one. Then step away from the cart and stand still.</p>
+  <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one.</p>
   <button class="big" id="bgo">Measure the angle</button><button id="bskip" style="width:100%">Place it on the map instead</button></div>
- <div id="b1" hidden><p class="bs">1. Point the orange arrow at the flag</p><p class="m">Hold it flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
+ <div id="b1" hidden><p class="bs">1. Point the orange arrow at the flag</p><p class="m">Step away from the cart and stand still. Hold the phone flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
  <div id="b2" hidden><p class="bs">2. Turn and point the arrow at your ball</p><p id="bturn"></p><button class="big" id="bb">On the ball</button></div>
  <div id="b3" hidden><div id="bres"></div><p id="bdet"></p><button class="big" id="bmap">Show it on the map</button><button id="bagain" style="width:100%">Point again</button></div>
  <p id="bmsg" role="status"></p></div></dialog>
 <dialog id="dCourses" aria-label="Manage courses"><div class="sh"><div class="hd"><h2>Manage courses</h2><button data-close>Done</button></div>
  <p class="m">Switch a course on to show it on the start page and keep its map on this phone, so it works with no signal. Switch it off to hide it and remove its map. Your tee, green speed and green fixes for it are kept.</p>
  <div id="clist"></div><p class="m" id="cuse"></p></div></dialog>
+<dialog id="dPad" aria-label="Enter a number"><div class="sh"><div class="hd"><h2 id="padt"></h2><button data-close>Cancel</button></div>
+ <div class="padr"><span id="padv"></span><i class="dot" id="paddot"></i><span id="padu" class="m"></span></div><div id="pads" class="pr eq"><button data-s="L">From the left</button><button data-s="R">From the right</button></div>
+ <div id="padg"></div><div class="pr eq"><button id="padm"></button><button id="padc"></button></div><button class="big" id="padd">Done</button></div></dialog>
 <dialog id="dTee" aria-label="Tee"><div class="sh"><div class="hd"><h2>Playing from</h2><button data-close>Done</button></div><div id="tees2"></div></div></dialog>
 </div>
 <script>
@@ -332,12 +359,12 @@ if (typeof module !== "undefined") module.exports = Flight;
 
 </script>
 <script type="application/json" id="player-data">{"index":10.0,"asOf":"2026-12-27"}</script>
-<script type="application/json" id="course-data">[{"id":"kiahuna","name":"Kiahuna Golf Club","place":"Poipu, Kauai","par":70,"tees":[{"name":"Ilima","color":"#1d1d1d","yards":[403,431,201,363,496,445,188,424,423,376,340,209,386,432,554,228,475,413],"rating":73.5,"slope":131},{"name":"Blue Ginger","color":"#2563c9","yards":[375,411,173,333,478,430,174,412,404,345,326,191,353,392,541,179,445,379],"rating":70.8,"slope":127},{"name":"White Hibiscus","color":"#ffffff","yards":[360,375,141,324,468,399,147,381,356,318,310,174,338,378,522,135,397,355],"rating":68.6,"slope":122},{"name":"Silver Palm","color":"#b4bcc2","yards":[311,338,134,290,437,380,138,360,339,303,282,138,300,330,499,125,346,328],"rating":65.9,"slope":116},{"name":"Ohia Lehua","color":"#d2391a","yards":[286,318,110,269,366,325,122,331,308,266,249,111,266,268,458,115,321,238],"rating":63.3,"slope":108}],"hcp":[11,1,17,13,5,3,15,7,9,16,14,12,6,10,8,18,2,4],"bytes":187702,"v":"659a7d5abe"},{"id":"pgcc","name":"Peninsula Golf & Country Club","place":"San Mateo, California","par":71,"tees":[{"name":"Black","color":"#1d1d1d","yards":[376,446,464,201,460,355,187,315,448,439,516,167,459,351,155,448,285,525],"rating":72.7,"slope":136},{"name":"Blue","color":"#2563c9","yards":[362,388,455,170,447,331,153,304,429,433,497,153,438,339,142,412,276,501],"rating":71.2,"slope":133},{"name":"White","color":"#ffffff","yards":[344,358,441,128,423,297,126,293,407,426,484,145,410,316,118,331,268,473],"rating":68.7,"slope":129},{"name":"Gold","color":"#d9a521","yards":[295,332,409,109,401,265,109,267,376,420,422,101,335,309,111,320,241,431],"rating":65.7,"slope":122}],"hcp":[5,7,13,11,1,15,17,9,3,2,8,14,4,6,18,10,16,12],"bytes":480078,"v":"3fe1714254"},{"id":"makai","name":"Princeville Makai Golf Club","place":"Princeville, Kauai","par":72,"tees":[{"name":"‘Āina","color":"#2e8b3d","yards":[464,611,181,385,540,446,213,359,403,399,520,450,255,338,414,202,476,567],"rating":75.5,"slope":135},{"name":"Koa","color":"#7a4a21","yards":[397,570,150,385,500,431,213,278,368,363,520,341,198,288,414,171,443,505],"rating":71.8,"slope":132},{"name":"Kai","color":"#1f4fa3","yards":[427,570,153,334,500,431,173,294,368,363,479,440,198,292,355,197,443,505],"rating":71.3,"slope":130},{"name":"Ahi","color":"#f2c81e","yards":[397,549,150,312,479,409,155,278,346,340,462,420,175,288,342,171,410,472],"rating":69.8,"slope":128},{"name":"Lani","color":"#6cc3ee","yards":[333,538,130,279,443,395,120,254,326,320,432,341,145,269,323,113,370,403],"rating":67.0,"slope":121},{"name":"Ka‘upu","color":"#f4f4f4","yards":[333,440,130,279,443,367,120,254,235,275,385,341,133,161,236,113,330,403],"rating":64.6,"slope":109}],"hcp":[13,9,15,1,11,3,7,17,5,6,14,4,8,18,16,12,2,10],"bytes":671043,"v":"c1efb6350c"}]</script>
+<script type="application/json" id="course-data" data-at="1798709282">[{"id":"kiahuna","name":"Kiahuna Golf Club","place":"Poipu, Kauai","par":70,"tees":[{"name":"Ilima","color":"#1d1d1d","yards":[403,431,201,363,496,445,188,424,423,376,340,209,386,432,554,228,475,413],"rating":73.5,"slope":131},{"name":"Blue Ginger","color":"#2563c9","yards":[375,411,173,333,478,430,174,412,404,345,326,191,353,392,541,179,445,379],"rating":70.8,"slope":127},{"name":"White Hibiscus","color":"#ffffff","yards":[360,375,141,324,468,399,147,381,356,318,310,174,338,378,522,135,397,355],"rating":68.6,"slope":122},{"name":"Silver Palm","color":"#b4bcc2","yards":[311,338,134,290,437,380,138,360,339,303,282,138,300,330,499,125,346,328],"rating":65.9,"slope":116},{"name":"Ohia Lehua","color":"#d2391a","yards":[286,318,110,269,366,325,122,331,308,266,249,111,266,268,458,115,321,238],"rating":63.3,"slope":108}],"hcp":[11,1,17,13,5,3,15,7,9,16,14,12,6,10,8,18,2,4],"bytes":561085,"v":"4d83b183d6"},{"id":"pgcc","name":"Peninsula Golf & Country Club","place":"San Mateo, California","par":71,"tees":[{"name":"Black","color":"#1d1d1d","yards":[376,446,464,201,460,355,187,315,448,439,516,167,459,351,155,448,285,525],"rating":72.7,"slope":136},{"name":"Blue","color":"#2563c9","yards":[362,388,455,170,447,331,153,304,429,433,497,153,438,339,142,412,276,501],"rating":71.2,"slope":133},{"name":"White","color":"#ffffff","yards":[344,358,441,128,423,297,126,293,407,426,484,145,410,316,118,331,268,473],"rating":68.7,"slope":129},{"name":"Gold","color":"#d9a521","yards":[295,332,409,109,401,265,109,267,376,420,422,101,335,309,111,320,241,431],"rating":65.7,"slope":122}],"hcp":[5,7,13,11,1,15,17,9,3,2,8,14,4,6,18,10,16,12],"bytes":480078,"v":"3fe1714254"},{"id":"makai","name":"Princeville Makai Golf Club","place":"Princeville, Kauai","par":72,"tees":[{"name":"‘Āina","color":"#2e8b3d","yards":[464,611,181,385,540,446,213,359,403,399,520,450,255,338,414,202,476,567],"rating":75.5,"slope":135},{"name":"Koa","color":"#7a4a21","yards":[397,570,150,385,500,431,213,278,368,363,520,341,198,288,414,171,443,505],"rating":71.8,"slope":132},{"name":"Kai","color":"#1f4fa3","yards":[427,570,153,334,500,431,173,294,368,363,479,440,198,292,355,197,443,505],"rating":71.3,"slope":130},{"name":"Ahi","color":"#f2c81e","yards":[397,549,150,312,479,409,155,278,346,340,462,420,175,288,342,171,410,472],"rating":69.8,"slope":128},{"name":"Lani","color":"#6cc3ee","yards":[333,538,130,279,443,395,120,254,326,320,432,341,145,269,323,113,370,403],"rating":67.0,"slope":121},{"name":"Ka‘upu","color":"#f4f4f4","yards":[333,440,130,279,443,367,120,254,235,275,385,341,133,161,236,113,330,403],"rating":64.6,"slope":109}],"hcp":[13,9,15,1,11,3,7,17,5,6,14,4,8,18,16,12,2,10],"bytes":671043,"v":"c1efb6350c"}]</script>
 <script>
 const PLAYER=JSON.parse(document.getElementById('player-data').textContent); // Handicap Index from GHIN
 const COURSES=JSON.parse(document.getElementById('course-data').textContent);
 // Launch monitor shots per club: [yards long(+)/short(-) of the club's average, yards right(+)/left(-)]
-const SHOTS={"version":"2026-12-27c","clubs":{"Driver":{"n":8,"avg":225,"pts":[[7.8,-20.6],[4.1,0.6],[3.9,-1.9],[1.9,-2.9],[5.0,21.7],[-5.5,1.8],[-7.9,-6.2],[-9.4,37.1]],"roll":10},"3 wood":{"n":6,"avg":220,"pts":[[7.4,3.2],[4.9,-8.6],[4.4,0.0],[-2.8,8.5],[-5.6,-37.8],[-8.4,26.1]]},"5 wood":{"n":5,"avg":205,"pts":[[7.2,-1.8],[5.9,-21.1],[2.4,-19.8],[-1.3,-8.0],[-14.2,-23.8]]},"7 wood":{"n":7,"avg":195,"pts":[[8.2,-33.4],[3.7,-41.4],[6.4,12.4],[-5.9,-11.0],[-4.8,10.2],[-7.5,3.0],[-0.1,-57.5]]},"5 iron":{"n":9,"avg":183,"pts":[[9.4,-3.0],[6.7,-27.6],[1.4,-28.2],[2.6,-6.0],[1.3,3.4],[-1.3,1.4],[-3.1,-5.5],[-7.3,13.4],[-9.7,9.5]]},"6 iron":{"n":11,"avg":168,"pts":[[4.4,-16.1],[4.4,-14.0],[5.7,-6.3],[5.8,-4.9],[1.2,-18.4],[1.7,-2.1],[-1.8,5.2],[-2.5,-3.9],[-2.1,-2.5],[-8.0,13.7],[-8.8,17.1]]},"7 iron":{"n":13,"avg":155,"pts":[[7.7,-19.3],[9.9,-11.5],[7.8,-9.8],[5.8,-10.6],[4.4,-7.6],[1.8,-13.7],[6.8,12.0],[-3.8,-17.4],[-4.5,-12.9],[-6.8,-26.6],[-8.2,-16.5],[-6.6,5.8],[-14.4,-1.7]]},"8 iron":{"n":10,"avg":138,"pts":[[12.0,-3.4],[3.3,-4.7],[1.5,-6.6],[0.4,9.6],[-0.8,-15.7],[-2.3,-7.7],[-1.5,-4.7],[-2.6,-2.7],[-2.8,1.8],[-7.2,-13.6]]},"9 iron":{"n":15,"avg":128,"pts":[[5.2,-1.8],[4.1,-7.6],[3.3,-10.6],[3.0,7.1],[2.2,-19.2],[2.0,-14.7],[0.9,-5.5],[0.0,-12.9],[-0.7,-9.7],[-1.4,-13.6],[-2.3,-4.6],[-3.8,-16.5],[-3.9,-7.1],[-7.7,2.1],[-0.9,-7.3]]}}};
+const SHOTS={"version":"2026-12-27c","clubs":{"Driver":{"n":8,"avg":225,"pts":[[7.8,-20.6],[4.1,0.6],[3.9,-1.9],[1.9,-2.9],[5.0,21.7],[-5.5,1.8],[-7.9,-6.2],[-9.4,37.1]],"roll":10},"3 wood":{"n":6,"avg":220,"pts":[[7.4,3.2],[4.9,-8.6],[4.4,0.0],[-2.8,8.5],[-5.6,-37.8],[-8.4,26.1]]},"5 wood":{"tilt":-0.48,"n":5,"avg":205,"pts":[[7.2,-1.8],[5.9,-21.1],[2.4,-19.8],[-1.3,-8.0],[-14.2,-23.8]]},"7 wood":{"n":7,"avg":195,"pts":[[8.2,-33.4],[3.7,-41.4],[6.4,12.4],[-5.9,-11.0],[-4.8,10.2],[-7.5,3.0],[-0.1,-57.5]]},"5 iron":{"n":9,"avg":183,"pts":[[9.4,-3.0],[6.7,-27.6],[1.4,-28.2],[2.6,-6.0],[1.3,3.4],[-1.3,1.4],[-3.1,-5.5],[-7.3,13.4],[-9.7,9.5]]},"6 iron":{"n":11,"avg":168,"pts":[[4.4,-16.1],[4.4,-14.0],[5.7,-6.3],[5.8,-4.9],[1.2,-18.4],[1.7,-2.1],[-1.8,5.2],[-2.5,-3.9],[-2.1,-2.5],[-8.0,13.7],[-8.8,17.1]]},"7 iron":{"n":13,"avg":155,"pts":[[7.7,-19.3],[9.9,-11.5],[7.8,-9.8],[5.8,-10.6],[4.4,-7.6],[1.8,-13.7],[6.8,12.0],[-3.8,-17.4],[-4.5,-12.9],[-6.8,-26.6],[-8.2,-16.5],[-6.6,5.8],[-14.4,-1.7]]},"8 iron":{"tilt":-0.3,"n":10,"avg":138,"pts":[[12.0,-3.4],[3.3,-4.7],[1.5,-6.6],[0.4,9.6],[-0.8,-15.7],[-2.3,-7.7],[-1.5,-4.7],[-2.6,-2.7],[-2.8,1.8],[-7.2,-13.6]]},"9 iron":{"n":15,"avg":128,"pts":[[5.2,-1.8],[4.1,-7.6],[3.3,-10.6],[3.0,7.1],[2.2,-19.2],[2.0,-14.7],[0.9,-5.5],[0.0,-12.9],[-0.7,-9.7],[-1.4,-13.6],[-2.3,-4.6],[-3.8,-16.5],[-3.9,-7.1],[-7.7,2.1],[-0.9,-7.3]]}}};
 </script>
 <script>
 {
@@ -358,11 +385,15 @@ const SIDE = 7, // yards either side of the line where sand and water count towa
     [205, 6],
     [230, 10],
   ],
-  PM = 5; // place the flag from crossed rangefinder readings only when they agree to about this many yards
+  PM = 5, // crossed rangefinder readings less certain than this many yards say what limits them
+  LINE_DEG = 25; // spots closer in angle than this, seen from the flag, count as nearly in line
 // Greens (read on a 1-yard grid, GN x GN, centred on the green's middle)
 const GN = 53,
   GH = 26,
   SPLIT = 4, // % of slope change across a crest before it is drawn as a split line
+  PAST_FT = 1, // feet past the hole a putt is paced to finish
+  FRINGE = 0.5, // the fringe is this fast compared with the green (his rule of thumb; no measured figure found)
+  LEAN = 1, // % of side or up-and-down slope a stretch of a putt needs before a change of direction is called out
   FIRM = 2, // paces too firm, for the "don't go long" putt warning
   DROP = 4, // feet the ground must fall within 10 yds of the green's edge to count as a drop-off
   BIG = 7; // feet at which a drop-off is drawn darker
@@ -377,8 +408,12 @@ const CORR = 41, // metres kept clear either side of the hole's line, for errant
 // Battery: GPS listens in short bursts, then rests
 const GPS_BURST_MS = 8000, // longest one burst listens
   GPS_GOOD_M = 6, // a fix this accurate ends the burst early
-  GPS_REST_MS = 15000, // rest between bursts while walking
-  GPS_REST_STILL_MS = 30000, // rest once you have stood still for three bursts
+  GPS_REST_MS = 8000, // rest between bursts
+  GPS_OLD_S = 20, // a reading older than this turns the GPS light amber
+  GPS_WEAK_M = 15, // so does one less certain than this
+  GPS_REST_NEAR_MS = 1000, // hardly any rest this close to the green, for chips and putts
+  PUTT_NEAR = 40, // yards from the middle of the green: the Putt button shows and GPS stays on
+  STAND_BACK = 2 / 3, // yards he stands behind the ball when he taps Putt
   STATUS_TICK_MS = 30000; // how often the wind's age and the dots are refreshed
 // Courses
 const USUAL_YARDS = 6300; // on a course with no Blue tee, start on the tee nearest this length
@@ -388,6 +423,7 @@ const DEFAULT_ON = ["kiahuna", "pgcc"], // shown on the start page until switche
   DOWNLOAD_FAILED = "Could not download. Check your signal and try again.",
   PAGE_KEY = "windcaddie1"; // localStorage key of the saved settings (the /test/ page adds "test")
 // =======================================================================================================
+const oldTests = () => /*OLD-TESTS*/ false; // true only in test.html unless a test turns it off: see build.py
 const $ = (i) => document.getElementById(i),
   DEG = Math.PI / 180,
   YD = 1.09361,
@@ -494,6 +530,7 @@ let COURSE,
   sel = null,
   zoom = "hole",
   drag = null,
+  putting = "", // "place" or "read" after the Putt button: see puttview.js
   last = null,
   zm = { f: 1, x: 0, y: 0 },
   shown = "",
@@ -614,9 +651,25 @@ const inside = (p, g) => {
 // CUR    = the selected course's entry. Always set, so the start page works before any map is in memory.
 // COURSE = the selected course's full data, or null until it is loaded. Only ever one course's map is held.
 // LOADED = that data when it came from a file rather than from the page.
+// The course index comes with the page, and also as courses/index.json, so a course can be re-mapped by publishing its file and
+// that index alone. The newer of the two wins; the last one fetched is kept on the phone for the next start.
+const INDEX_KEY = KEY + "-index";
+let indexAt = +document.getElementById("course-data").dataset.at || 0;
+function takeIndex(x) {
+  if (!x || !(x.at > indexAt) || !Array.isArray(x.courses) || !x.courses.length || COURSES.some((c) => Array.isArray(c.holes)))
+    return false;
+  if (!x.courses.every((c) => c && c.id && c.name && c.v && Array.isArray(c.tees) && c.tees.length)) return false;
+  COURSES.splice(0, COURSES.length, ...x.courses);
+  indexAt = x.at;
+  if (CUR) CUR = courseEntry(CUR.id) || COURSES[0];
+  return true;
+}
+try {
+  takeIndex(JSON.parse(localStorage.getItem(INDEX_KEY) || "null"));
+} catch (e) {}
 let FB = [];
 let started = false;
-let CUR = null,
+var CUR = null,
   LOADED = null;
 const hasData = (c) => !!c && Array.isArray(c.holes),
   courseReady = () => !!COURSE && COURSE.id === CUR.id,
@@ -914,6 +967,58 @@ async function syncCourses() {
   } catch (e) {}
   syncing = false;
 }
+// Ask for a newer course index, at start and whenever the phone wakes. If the course in play has changed, fetch it and offer it with one
+// tap, so nothing moves under you in the middle of a hole.
+let indexAsked = 0,
+  newMap = false;
+async function checkIndex() {
+  if (COURSES.some(hasData) || Date.now() - indexAsked < 60000) return;
+  indexAsked = Date.now();
+  try {
+    const stop = new AbortController(),
+      timer = setTimeout(() => stop.abort(), 8000),
+      res = await fetch("courses/index.json", { cache: "no-store", signal: stop.signal });
+    if (!res.ok) return;
+    const x = await res.json();
+    clearTimeout(timer);
+    const was = CUR.v,
+      id = CUR.id;
+    if (!takeIndex(x)) return;
+    try {
+      localStorage.setItem(INDEX_KEY, JSON.stringify(x));
+    } catch (e) {}
+    settleShown();
+    if (CUR.id !== id || CUR.v !== was) {
+      const data = await Store.download(CUR);
+      if (playing) {
+        newMap = data;
+        status();
+      } else {
+        unloadCourse();
+        LOADED = data;
+        loadCourse(CUR.id);
+      }
+    }
+    if (!playing) lobby();
+    syncCourses();
+  } catch (e) {} // no signal: what is on the phone still works
+}
+function useNewMap() {
+  const data = newMap;
+  newMap = false;
+  if (!data || data.id !== CUR.id) return;
+  const hole = S.hole;
+  unloadCourse();
+  LOADED = data;
+  loadCourse(data.id);
+  S.hole = hole;
+  view = null;
+  render();
+  say("The updated map is on.");
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && started) checkIndex();
+});
 // ===== terrain.js =====
 // terrain.js: ground height from the elevation grids, the lie under the ball, and how far a ball rolls after it lands.
 const inFine = (p, F) => p[0] < F.nw[0] && p[0] > F.se[0] && p[1] > F.nw[1] && p[1] < F.se[1];
@@ -1793,15 +1898,27 @@ function slopes(z, b, st) {
 }
 // ===== putt.js =====
 // putt.js: the line and pace of a putt, and what happens if it is hit too firm.
-// A putt, worked out backward from the hole: the ball drops with enough left to go 18 inches past, and every step back adds the friction and
+// A putt, worked out backward from the hole: the ball drops with enough left to go a foot past, and every step back adds the friction and
 // slope it fought. Turning the arrival direction until the path runs through the ball gives the start direction and speed.
+// Where the hole sits on a steep slope a ball that slow cannot hold its line, so the next firmer finish that works is used instead.
 function putt(p, h) {
+  const first = puttAt(p, h, PAST_FT);
+  if (!first.none) return first;
+  for (const ft of [1.5, 2.5, 4]) {
+    const q = puttAt(p, h, ft);
+    if (!q.none) return { ...q, firm: ft };
+  }
+  return first;
+}
+function puttAt(p, h, ft) {
   const g = 9.81,
     Y = 0.9144,
     mu = (1.829 * 1.829) / (2 * g * stimp() * 0.3048),
     D = dist(p, h) * Y,
     b0 = bear(h, p),
-    past = 0.4572,
+    past = ft * 0.3048,
+    edge = greenPoly(),
+    off = !!edge && !inside(p, edge), // putting from the fringe: longer grass slows the ball until it reaches the green
     ve = Math.sqrt(2 * mu * g * past),
     rise = elev(h) - elev(p),
     base = { ft: D / 0.3048, rise: rise * 39.37 };
@@ -1821,8 +1938,9 @@ function putt(p, h) {
         sy = G(move(q, b0, k, 0), move(q, b0, -k, 0)),
         v = Math.hypot(vx, vy);
       if (v < 0.08) return null;
-      vx += ((mu * g * vx) / v - ((g * 5) / 7) * sx) * dt;
-      vy += ((mu * g * vy) / v - ((g * 5) / 7) * sy) * dt;
+      const m = off && !inside(q, edge) ? mu / FRINGE : mu;
+      vx += ((m * g * vx) / v - ((g * 5) / 7) * sx) * dt;
+      vy += ((m * g * vy) / v - ((g * 5) / 7) * sy) * dt;
       const X = x + vx * dt,
         Q = y + vy * dt;
       if (Q >= D) {
@@ -1859,12 +1977,15 @@ function putt(p, h) {
   }
   if (!r) return { ...base, none: true };
   // the ball leaves along -v; seen from behind the ball looking at the hole, right is minus x
-  const off = D * (r.vx / r.vy),
-    plays = ((r.v * r.v) / (2 * mu * g) - past) / 0.3048;
+  const aside = D * (r.vx / r.vy),
+    plays = (r.v * r.v) / (2 * mu * g) / 0.3048 - PAST_FT; // as a stroke that rolls a foot past on the level
+  if (plays < 1) return { ...base, quick: true, none: true };
   return {
     ...base,
     plays,
-    off: off / 0.0254,
+    off: aside / 0.0254,
+    // how far, in inches, the ball swings past the straight line to the hole before it curls back: a simple break never does
+    swing: Math.max(0, ...r.P.map((q) => (aside > 0 ? q[0] : -q[0]))) / 0.0254,
     path: r.P.reverse()
       .filter((q, i, A) => i % 6 === 0 || i === A.length - 1)
       .map((q) => move(h, b0, q[1] / Y, q[0] / Y)),
@@ -1890,6 +2011,61 @@ function longSide(p, h, q) {
     past = dist(e, h);
   return past >= 5 || o >= 0 ? { path: o >= 0 ? t.slice(0, o + 3) : t, past, off: o >= 0 } : null;
 }
+// What to watch for along the way, read off the ball's own path: a double break (the ground tilts one way, then the other) and a
+// change between uphill and downhill. Each stretch must be at least a quarter of the putt and tilt LEAN percent or more; less than
+// that is beyond what the survey can be trusted for.
+function puttNotes(path, D) {
+  const N = Math.max(8, Math.round(D * 2)),
+    out = [];
+  if (D < 2.5 || path.length < 3) return out;
+  const L = [0];
+  for (let i = 1; i < path.length; i++) L.push(L[i - 1] + dist(path[i - 1], path[i]));
+  const at = (s) => {
+      let i = 1;
+      while (i < L.length - 1 && L[i] < s) i++;
+      const t = (s - L[i - 1]) / (L[i] - L[i - 1] || 1),
+        a = path[i - 1],
+        b = path[i];
+      return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    },
+    len = L[L.length - 1],
+    side = [],
+    up = [];
+  for (let i = 0; i <= N; i++) {
+    const s = (len * i) / N,
+      p = at(s),
+      b = bear(at(Math.max(0, s - 0.7)), at(Math.min(len, s + 0.7))),
+      tilt = (q, r) => ((elev(q) - elev(r)) / (2 / YD)) * 100;
+    side.push(tilt(move(p, b, 0, 1), move(p, b, 0, -1))); // + = higher on the right, so the ball goes left
+    up.push(tilt(move(p, b, 1, 0), move(p, b, -1, 0)));
+  }
+  const runs = (A) => {
+    const R = [];
+    A.forEach((v, i) => {
+      const s = v > LEAN ? 1 : v < -LEAN ? -1 : 0,
+        l = R[R.length - 1];
+      if (!s) return;
+      if (l && l.s === s) l.b = i;
+      else R.push({ s, a: i, b: i });
+    });
+    const big = R.filter((q) => q.b - q.a + 1 >= (N + 1) / 4),
+      M = [];
+    for (const q of big) if (!M.length || M[M.length - 1].s !== q.s) M.push(q);
+    return M;
+  };
+  const S1 = runs(side),
+    U = runs(up),
+    way = (s) => (s > 0 ? "left" : "right"),
+    hill = (s) => (s > 0 ? "uphill" : "downhill");
+  if (S1.length > 1) out.push(`Double break: ${S1.map((q) => way(q.s)).join(", then ")}`);
+  if (U.length > 1) {
+    const rest = 1 - (U[0].b + U[1].a) / 2 / N,
+      part = rest < 0.42 ? "the last third" : rest < 0.6 ? "the second half" : "the last two thirds",
+      t = `${hill(U[0].s)} first, then ${hill(U[1].s)} for ${part}`;
+    out.push(t[0].toUpperCase() + t.slice(1));
+  }
+  return out;
+}
 // ===== shot.js =====
 // shot.js: each club's pattern, the safe window at a green, and solve(): the club, aim and plays-like number for the shot.
 const norm = (c) => c.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -1901,7 +2077,7 @@ for (const [k, v] of Object.entries(SHOTS.clubs)) {
     q = v.pts.map((p) => [p[0], p[1] - m]);
   const vv = q.reduce((a, p) => a + p[0] * p[0], 0) / (N - 1),
     ss = q.reduce((a, p) => a + p[1] * p[1], 0) / (N - 1),
-    vs = q.reduce((a, p) => a + p[0] * p[1], 0) / (N - 1);
+    vs = v.tilt != null ? v.tilt * Math.sqrt(vv * ss) : q.reduce((a, p) => a + p[0] * p[1], 0) / (N - 1); // tilt: set by hand in shots.json where a few shots gave a misleading lean
   PAT[norm(k)] = {
     avg: v.avg,
     roll: v.roll || 0,
@@ -1938,6 +2114,11 @@ const sim = (c, cd) => {
   return { s, k, flat, roll, fin: s.carry + roll };
 }; // fin: where a full swing finishes
 
+// What a ball carrying y yards along the line from o toward t plays like, for the adjusted cover and max
+const playsAt = (o, t, y) => {
+  const b = bear(o, t);
+  return Flight.playsLike(Math.max(y, 5), cond(b, o, move(o, b, y, 0)), S.base);
+};
 // Cover and max: the safe window for a shot at the green, in yards from o along the line to t. Sand and water within SIDE yards of that
 // line count. Trouble centered before the middle of the green sets cover (its far edge); trouble beyond it sets max (its near edge).
 // With no trouble on a side, that number is just the green's edge and doesn't steer the club. lo/hi = the window after a cushion.
@@ -2085,7 +2266,9 @@ function solve(noPick, quick) {
     c = cond(b, p, t);
   {
     const G = greenPoly();
-    if (G && inside(p, G) && !S.tour) {
+    const on = G && inside(p, G);
+    if (on && !putting && !S.tour && !oldTests()) return { p, g, dg, t, D, b, kind, close: true, green: true };
+    if ((on || putting) && !S.tour) {
       const h = flag();
       return {
         p,
@@ -2097,9 +2280,12 @@ function solve(noPick, quick) {
         kind: "green",
         close: true,
         putt: ((q) => {
-          if (q && !q.none && q.path && dist(p, h) > 0.7) q.long = longSide(p, h, q);
+          if (q && !q.none && q.path && dist(p, h) > 0.7) {
+            q.long = longSide(p, h, q);
+            q.notes = puttNotes(q.path, dist(p, h));
+          }
           return q;
-        })(patch() ? putt(p, h) : null),
+        })(patch() && putting !== "place" ? putt(p, h) : null),
         ong: true,
       };
     }
@@ -2188,6 +2374,112 @@ function solve(noPick, quick) {
     over: fin - D,
   };
 }
+// ===== pad.js =====
+// pad.js: the app's own number pad. Used instead of the phone's keyboard for every number, for two reasons: the number that is
+// already there starts selected, so the first key replaces it; and the phone never records typing, so shaking it in a pocket
+// does not bring up "Undo Typing".
+let padNow = null;
+// o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, ok: the wording on the big button, gps: show the GPS light, clear: a label
+//       for a button that returns null, done: (number or null, side) => {} }
+function pad(o) {
+  padNow = { ...o, buf: o.val == null || o.val === "" ? "" : String(o.val), fresh: true };
+  $("padt").textContent = o.title;
+  $("padu").textContent = o.unit || "";
+  $("paddot").hidden = !o.gps;
+  $("pads").hidden = !o.side;
+  $("padc").hidden = !o.clear;
+  $("padc").textContent = o.clear || "";
+  $("padd").textContent = o.ok || "Done";
+  $("padg").innerHTML = ["7", "8", "9", "4", "5", "6", "1", "2", "3", ".", "0", "⌫"]
+    .map((k) => `<button data-k="${k}"${k === "⌫" ? ' aria-label="Delete"' : ""}>${k}</button>`)
+    .join("");
+  $("padm").hidden = !o.sign;
+  $("padm").textContent = o.sign === "+" ? "+" : "+ / −";
+  padShow();
+  if (!$("dPad").open) $("dPad").showModal();
+}
+function padShow() {
+  const p = padNow;
+  $("padv").textContent = p.buf.replace("-", "−") || " ";
+  $("padv").classList.toggle("sel", p.fresh && !!p.buf);
+  $("pads")
+    .querySelectorAll("button")
+    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === p.side));
+}
+function padKey(k) {
+  const p = padNow,
+    sign = /^[+-]/.test(p.buf) ? p.buf[0] : "";
+  if (k === "⌫") p.buf = p.fresh ? "" : p.buf.slice(0, -1);
+  else if (k === "sign") {
+    const body = p.buf.replace(/^[+-]/, "");
+    p.buf = sign ? body : p.sign + body;
+  } else {
+    if (p.fresh) p.buf = "";
+    if ((k === "." && p.buf.includes(".")) || p.buf.length > 6) return;
+    p.buf += k;
+  }
+  p.fresh = false;
+  padShow();
+}
+function padDone(cleared) {
+  const p = padNow,
+    v = parseFloat(p.buf);
+  if (!cleared && !Number.isFinite(v)) return;
+  padNow = null;
+  $("dPad").close();
+  p.done(cleared ? null : v, p.side, p.buf);
+}
+$("padg").onclick = (e) => {
+  const k = e.target.closest("button");
+  if (k) padKey(k.dataset.k);
+};
+$("padm").onclick = () => padKey("sign");
+$("pads").onclick = (e) => {
+  const k = e.target.closest("button");
+  if (!k) return;
+  padNow.side = k.dataset.s;
+  padShow();
+};
+$("padd").onclick = () => padDone(false);
+$("padc").onclick = () => padDone(true);
+addEventListener("keydown", (e) => {
+  // a real keyboard, when the page is open on a computer
+  if (!padNow || !$("dPad").open) return;
+  if (/^[\d.]$/.test(e.key)) padKey(e.key);
+  else if (e.key === "Backspace") padKey("⌫");
+  else if (e.key === "-" && padNow.sign) padKey("sign");
+  else if (e.key === "Enter") padDone(false);
+  else return;
+  e.preventDefault();
+});
+// Every number box opens the pad. Read-only keeps the phone's own keyboard away.
+const NUMS = "input[type=number],#hi",
+  numBoxes = () =>
+    document.querySelectorAll(NUMS).forEach((i) => {
+      i.readOnly = true;
+      i.inputMode = "none";
+    });
+if (!oldTests()) {
+  numBoxes();
+  const seen = new MutationObserver(numBoxes);
+  for (const id of ["sheets", "start"]) seen.observe($(id), { childList: true, subtree: true });
+  document.addEventListener("click", (e) => {
+    const i = e.target.closest && e.target.closest(NUMS);
+    if (!i || i.disabled) return;
+    const l = i.closest("label");
+    pad({
+      title: (l ? l.firstChild.textContent : i.getAttribute("aria-label") || "Number").trim(),
+      val: i.value,
+      sign: i.id === "hi" ? "+" : +i.min < 0 ? "-" : "",
+      done: (v, s, text) => {
+        i.value = i.id === "hi" ? text : v;
+        i.dispatchEvent(new Event("input", { bubbles: true }));
+        document.activeElement === i ? i.blur() : i.dispatchEvent(new Event("blur"));
+        i.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+    });
+  });
+}
 // ===== pins.js =====
 // pins.js: placing the flag from rangefinder readings, pin sheets (links), and the Pin panel.
 // Put the flag D yards away. The flag must be on the green, so if GPS disagrees by a little, your spot moves instead of the flag.
@@ -2225,18 +2517,35 @@ function reading(D) {
   let c = null;
   if (L.length) {
     c = cross(A);
-    if (c && c.pm <= PM && c.fit < 2.2) {
+    // use the best spot whatever its accuracy, and say how good it is and what limits it
+    if (c && c.fit < 2.2) {
       const y = setPin(D, bear(pos(), c.p));
       if (y) {
         c.used = true;
         A[A.length - 1].pm = c.pm;
+        A[A.length - 1].res = c.pm <= PM ? "" : spread(A, c.p) < LINE_DEG ? "line" : "gps";
       }
     } else if (c && c.fit >= 2.2) c.bad = true;
     if (!(c && c.used)) A[A.length - 1].res = c && c.bad ? "bad" : "line";
+    if (c) c.res = A[A.length - 1].res;
   }
   save();
   return { ...x, c };
 }
+// The widest angle at the flag between any two of the spots you shot it from. Opposite sides of the flag (180°) are in line too.
+const spread = (R, p) => {
+  let w = 0;
+  for (const a of R)
+    for (const b of R) {
+      const t = Math.abs(turn(bear(p, a.o), bear(p, b.o)));
+      w = Math.max(w, Math.min(t, 180 - t));
+    }
+  return w;
+};
+const LIMIT = {
+  line: " Your spots were nearly in line, so left and right are the least sure.",
+  gps: " GPS is weak here, which limits it.",
+};
 // ---- where the flag must be, given every rangefinder reading on this hole. Each spot on the green is weighed by how well it fits
 // all the distances, allowing for GPS error. Returns the best spot and how far off it could be in its least certain direction.
 function cross(R) {
@@ -2491,7 +2800,7 @@ const pinAt = (D, b, typed) => {
   if (!x) say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);
   else if (x.c && x.c.used) {
     say(
-      `Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2, Math.ceil(x.c.pm))} yds. Slide it if you see better.`,
+      `Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2, Math.ceil(x.c.pm))} yds.${LIMIT[x.c.res] || ""} Slide it if you see better.`,
     );
   } else if (x.c && x.c.bad)
     say("These distances don't agree with each other. Check the numbers, or remove the pin and start again.");
@@ -2525,7 +2834,7 @@ function pinUI() {
     : z.pm
       ? z.slid
         ? `Placed from ${R.length} readings, then moved by you.`
-        : `Placed from ${R.length} readings, good to about ${Math.max(2, Math.ceil(z.pm))} yds.`
+        : `Placed from ${R.length} readings, good to about ${Math.max(2, Math.ceil(z.pm))} yds.${LIMIT[z.res] || ""}`
       : z.res === "bad"
         ? "Your distances don't agree. Check the numbers, or remove the pin and start again."
         : z.res === "line"
@@ -2593,9 +2902,71 @@ const pdTake = () => {
   if (!pdTyped) return;
   pdTyped = false;
   const v = parseFloat($("pd").value);
-  if (Number.isFinite(v)) pinAt(v, null, true);
-  render();
+  if (!Number.isFinite(v)) return render();
+  // where you stand matters as much as the distance, so take a careful fix first rather than use one that may be half a minute old
+  if (me || !here() || oldTests()) {
+    pinAt(v, null, true);
+    return render();
+  }
+  const hole = S.hole;
+  $("ped").textContent = "Checking where you stand. Hold still…";
+  gpsFix(6000).then((f) => {
+    if (f === undefined || S.hole !== hole || mode !== "pin") return;
+    pinAt(v, null, true);
+    render();
+  });
 };
+// The three numbers under the green, as on the pro shop's pin sheet: yards from the middle, yards on, yards from the nearer side.
+function pinByNumbers(on, u, sd) {
+  const x = fromSheet(on, 0, Math.max(0, u), sd);
+  if (!x) return say("That spot could not be found on this green.");
+  S.pins = { ...S.pins, [S.hole]: x.p };
+  S.reads = { ...S.reads, [S.hole]: [] };
+  lock = null;
+  target = null;
+  mid = false;
+  sel = null;
+  save();
+  render();
+  if (x.off) say("The green is not that wide there, so the pin went to the edge.");
+}
+function askPin(what) {
+  const s = sheet(flag());
+  if (!s) return;
+  const set = !!S.pins[S.hole],
+    sd = s.left <= s.right ? "L" : "R",
+    u = n(Math.min(s.left, s.right)),
+    on = n(s.on),
+    deep = n(s.depth);
+  if (what === "off")
+    pad({
+      title: "Yards from the middle",
+      unit: "− is short of the middle",
+      val: set ? n(s.off) : "",
+      sign: "-",
+      done: (v) => pinByNumbers(v + s.depth / 2, u, sd),
+    });
+  else if (what === "on" || !set)
+    pad({
+      title: "Yards on from the front",
+      unit: `of ${deep}`,
+      val: set ? on : "",
+      done: (v) => {
+        pinByNumbers(v, set ? u : 0, set ? sd : "C");
+        if (!set) askPin("side");
+      },
+    });
+  else
+    pad({
+      title: "Yards from the side",
+      val: u,
+      side: sd,
+      done: (v, side) => pinByNumbers(s.on, v, side),
+    });
+}
+$("poff").onclick = () => askPin("off");
+$("pon").onclick = () => askPin("on");
+$("plr").onclick = () => askPin("side");
 $("pd").addEventListener("blur", pdTake);
 $("pd").addEventListener("keydown", (e) => {
   if (e.key === "Enter") $("pd").blur();
@@ -2679,11 +3050,12 @@ function greenFitPoints() {
 }
 function fitGreen(r, W, Q, TOP, BOT, pt) {
   const keep = mode === "me" && !pt && view && view.z === "green" && view.hole === S.hole && !!view.pt === !!pt,
-    v = { b: keep ? view.v.b : pt ? r.b : bear(r.p, green()), o: xy(green()) },
+    place = putting === "place",
+    v = { b: place ? pv.b : keep ? view.v.b : pt ? r.b : bear(r.p, green()), o: xy(green()) },
     AV = Math.max(150, Q - TOP - BOT),
     fit0 = greenFitPoints(),
     GP = fit0.GP,
-    G = (r.t && !pt && GP.some((g) => dist(g, r.t) < 25) ? [...fit0.pts, r.t] : fit0.pts).map((p) => wrap(p, v));
+    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : r.t && !pt && GP.some((g) => dist(g, r.t) < 25) ? [...fit0.pts, r.t] : fit0.pts).map((p) => wrap(p, v));
   let l = Infinity,
     e = -Infinity,
     t = Infinity,
@@ -2757,13 +3129,15 @@ function draw(r) {
     z = zoom,
     TOP =
       mode === "pin"
-        ? $("pinp").offsetHeight + 34
+        ? $("ped").offsetHeight + 50
+        : putting === "place"
+          ? $("ptop").offsetHeight + 34
         : S.tour
           ? 16
           : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
-    BOT = z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
+    BOT = putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
   press("views", z);
-  const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin",
+  const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin" && putting !== "place",
     sz = z + (pt ? "p" : "");
   if (sz !== shown) {
     if (pt || shown === "greenp") view = null;
@@ -2780,6 +3154,7 @@ function draw(r) {
     view.z = z;
     view.hole = S.hole;
   }
+  setHidden($("zout"), zm.f === 1 && !zm.x && !zm.y);
   const { v, k } = view,
     ca = Math.cos(v.b * DEG),
     sa = Math.sin(v.b * DEG);
@@ -2867,13 +3242,13 @@ function draw(r) {
       far = (q) => !pp.some((b) => dist(b, q) < 2.3 * Math.max(1, 13 / ppy)),
       L = pp
         ? [...(S.full ? slopes(z, v.b, st).filter((q) => far(q[0])) : []), ...pathSlopes(pp, ppy)]
-        : S.full
+        : S.full || putting === "place"
           ? slopes(z, v.b, st)
           : r.t
             ? nearSlopes(z, r.t, v.b, ppy)
             : [],
-      small = pp ? 6.2 : !S.full && z === "green" ? fineStep(ppy) * ppy * 0.42 : 99,
-      fine = !S.full && !pp && sh && r.t,
+      small = pp ? 6.2 : !S.full && putting !== "place" && z === "green" ? fineStep(ppy) * ppy * 0.42 : 99,
+      fine = !S.full && !pp && sh && r.t && putting !== "place",
       dz = S.tour ? [] : drops();
     // pp ? a new list every time : the same list while nothing moved
     o = layer("mapRead", [frame, small, fine ? r.t : ""].join(), [COURSE, L, pp, dz, sh && greenPoly()], () => {
@@ -2982,6 +3357,10 @@ function draw(r) {
       R = ball.d / YD / k;
     o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0a3d4a" stroke-width="2.5" stroke-dasharray="3 6"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
   }
+  if (putting === "place" && pv.lock) {
+    const R = dist(r.p, flag()) / k;
+    o += `<circle cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><circle id="lring" cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
+  }
   if (!(sh && set)) o += `<path d="M${gx} ${gy}v-26l14 5-14 6" fill="#d2391a" stroke="#0b1f26" stroke-width="1.5"/>`;
   let hc = null,
     ha = null,
@@ -3011,8 +3390,8 @@ function draw(r) {
       E.push(J(P(move(r.p, r.b, r.fin + L11 * u * r.k, (L21 * u + L22 * w) * r.k))));
     }
     o += `<path d="M${E.join("L")}Z" fill="#d2391a" fill-opacity=".2" stroke="#d2391a" stroke-width="2.5"${f.n ? "" : ' stroke-dasharray="7 5"'}/>`;
-    o += `<line x1="${mx}" y1="${my}" x2="${ax}" y2="${ay}" stroke="#0b1f26" stroke-width="2" stroke-dasharray="6 6"/><path d="M${mx} ${my}Q${qx} ${qy} ${cx} ${cy}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
-    o += `<path d="M${ax - 9} ${ay}h18M${ax} ${ay - 9}v18" stroke="#fff" stroke-width="6"/><path d="M${ax - 8} ${ay}h16M${ax} ${ay - 8}v16" stroke="#0b1f26" stroke-width="3"/>`;
+    o += `${aimLine(mx, my, ax, ay)}<path d="M${mx} ${my}Q${qx} ${qy} ${cx} ${cy}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+    o += aimCross(ax, ay, 10);
   } else if (r.putt && r.putt.path && mode !== "pin") {
     const q = r.putt.path.map((p) => J(P(p))).join("L"),
       [ax, ay] = P(move(r.p, r.b, r.D, r.putt.off / 36));
@@ -3021,7 +3400,7 @@ function draw(r) {
         e = P(l[l.length - 1]);
       o += `<path class="lng" d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#fff" stroke-width="6" stroke-opacity=".7" stroke-linecap="round"/><path d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#e0101f" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#fff" stroke="#e0101f" stroke-width="2.5"/>`;
     }
-    o += `<line x1="${mx}" y1="${my}" x2="${ax}" y2="${ay}" stroke="#0b1f26" stroke-width="2" stroke-dasharray="5 5"/><path d="M${q}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M${ax - 7} ${ay}h14M${ax} ${ay - 7}v14" stroke="#fff" stroke-width="5"/><path d="M${ax - 6} ${ay}h12M${ax} ${ay - 6}v12" stroke="#0b1f26" stroke-width="2.5"/>`;
+    o += `${aimLine(mx, my, ax, ay)}<path d="M${q}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${aimCross(ax, ay, 8)}`;
   } else if (T) {
     o += `<line x1="${mx}" y1="${my}" x2="${T[0]}" y2="${T[1]}" stroke="#fff" stroke-width="3"/>`;
     hc = r.close ? null : T;
@@ -3058,7 +3437,7 @@ function draw(r) {
       : `<circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="7.5" fill="#d2391a" stroke="#fff" stroke-width="2.5"/>`;
   if (sh && set)
     o += `<ellipse id="hole" cx="${gx}" cy="${gy}" rx="5" ry="3.6" fill="#000" stroke="#fff" stroke-width="1"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#0b1f26" stroke-width="2"/><path d="M${gx} ${gy - 38}l22 7.500-22 7.500z" fill="#d2391a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
-  if (mode === "me" || mode === "ball")
+  if (mode === "me" || mode === "ball" || putting === "place")
     o += `<circle cx="${mx}" cy="${my}" r="22" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
   o += ball
     ? `<circle id="mdot" cx="${mx}" cy="${my}" r="8" fill="#fff" stroke="#0b1f26" stroke-width="2.5"/>`
@@ -3070,7 +3449,8 @@ function draw(r) {
     $("pdep").textContent = `Depth: ${n(sh.depth)}`;
     const f = n(sh.off);
     $("poff").textContent = set ? (f > 0 ? "+" : "") + f : "";
-    $("ppos").textContent = set ? `${n(sh.on)},${n(u)}${sh.left <= sh.right ? "L" : "R"}` : "";
+    $("pon").textContent = set ? `${n(sh.on)},` : "";
+    $("plr").textContent = set ? `${n(u)}${sh.left <= sh.right ? "L" : "R"}` : "Set pin";
   }
   const vb = `0 0 ${W} ${Q}`;
   if (painted.viewBox !== vb) box.setAttribute("viewBox", (painted.viewBox = vb));
@@ -3084,6 +3464,11 @@ function draw(r) {
   put("hA", ha, !!ha && mode === "target" && (drag === "hA" || Math.hypot(ha[0] - hc[0], ha[1] - hc[1]) > 26));
   setAttr($("warr"), "transform", `rotate(${wx.from + 180 - v.b})`);
 }
+// Where to aim: white dashes and a white cross, each on a dark edge, so they show on dark and light maps and over the slope arrows.
+const aimLine = (x, y, X, Y) =>
+    `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#0b1f26" stroke-width="5" stroke-opacity=".8" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#fff" stroke-width="2.6" stroke-dasharray="8 6"/>`,
+  aimCross = (x, y, a) =>
+    `<path d="M${x - a} ${y}h${2 * a}M${x} ${y - a}v${2 * a}" stroke="#0b1f26" stroke-width="8" stroke-linecap="round"/><path d="M${x - a} ${y}h${2 * a}M${x} ${y - a}v${2 * a}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
 // ===== cards.js =====
 // cards.js: render() fills the header, the suggestion card and the Plays like sheet, then draws the map. status() is the cheap part.
 // The club for the following shot. Between two clubs, the longer one. No driver, so the longest fairway wood is the limit.
@@ -3138,8 +3523,10 @@ function render() {
     $("pinb").classList.toggle("mv", on);
   }
   setHidden($("pinb"), zoom !== "green");
+  $("app").classList.toggle("pinning", mode === "pin");
   setAttr($("pinb"), "aria-pressed", mode === "pin");
   setHidden($("pinp"), mode !== "pin");
+  setHidden($("ped"), mode !== "pin");
   if (mode === "pin") pinUI();
   setText("dist", n(r.D ?? r.dg));
   const nearG = r.t && dist(r.t, r.g) < 30,
@@ -3158,8 +3545,13 @@ function render() {
       ? `Cover ${n(w.cover)} · Max ${n(w.max)}`
       : "No trouble in line"
     : "\u00a0");
+  // the same two numbers as they play, beside the plays-like distance
+  const adj = w && r.c && r.PL ? [n(playsAt(r.p, r.t, w.cover)), n(playsAt(r.p, r.t, w.max))] : null;
+  setText("cm2", adj ? (w.short || w.long ? `Cover ${adj[0]} · Max ${adj[1]}` : `Front ${adj[0]} · Back ${adj[1]}`) : "\u00a0");
+  const both = (x, i) => (adj && adj[i] !== n(x) ? `${n(x)}, plays ${adj[i]}` : n(x));
   sheetHTML("win", w
     ? "<h3>Safe window</h3>" +
+      (adj ? row("Total adjustment to your target", sg(n(r.PL) - n(r.D))) : "") +
       row(
         w.short === "false front"
           ? "Cover: carry past the false front"
@@ -3168,7 +3560,7 @@ function render() {
             : w.short
               ? `Cover: carry the ${w.short} short`
               : "Cover: front of the green",
-        n(w.cover),
+        both(w.cover, 0),
       ) +
       row(
         w.long === "tier step"
@@ -3176,7 +3568,7 @@ function render() {
           : w.long
             ? `Max: stop before the ${w.long} long`
             : "Max: back of the green",
-        n(w.max),
+        both(w.max, 1),
       ) +
       `<p class="m">${w.tight ? "Too tight to fit a club safely, so the suggestion is for the target only." : `The suggested club keeps ${PAD} yards clear of trouble where it can.`} Counts mapped sand and water within ${SIDE} yards of your line, plus false fronts and tier steps on greens with a close-up survey. Tiers count once the pin is set. Check a close carry with your rangefinder.</p>`
     : "");
@@ -3201,8 +3593,8 @@ function render() {
     sheetHTML("brk", "");
     sheetHTML("aimb", "");
     sheetHTML("alts", "");
-    setText("sl", "Suggested club");
-    setText("sg", r.close ? "Short game" : "–");
+    setText("sl", r.green ? "On the green" : "Suggested club");
+    setText("sg", r.green ? "Tap Putt" : r.close ? "Short game" : "–");
     setText("aim", "–");
     setText("fing", "");
     setText("why", "\u00a0");
@@ -3346,13 +3738,14 @@ function render() {
     setText("dpt", L.length ? "Drop-off: " + L.map((x) => `${x[0]} ${x[1]} ft`).join(", ") : "");
   }
   puttCard(r);
+  puttUI(r);
   flushText(); // before draw() measures the card
   draw(r);
   status();
 }
 function puttCard(r) {
   const on = !!r.ong;
-  setText("dl", on ? "To hole" : "To target");
+  setText("dl", on ? (putting && pv.lock ? "To hole, locked" : "To hole") : "To target");
   setHidden($("gsgo"), !on);
   if (!on) return;
   const q = r.putt,
@@ -3369,12 +3762,13 @@ function puttCard(r) {
           ? `${Math.round(a / 3) * 3} in`
           : `${(Math.round(a / 6) / 2).toString().replace(".5", "½").replace(/^0½/, "½")} ft`;
     };
-  setHTML("dist", big(hp(r.D * 3)));
+  const held = putting && pv.lock ? +r1(pv.lock) : 0; // locked paces are shown exactly
+  setHTML("dist", big(held || hp(r.D * 3)));
   setText("fb", S.pins[S.hole]
     ? ft(r.D * 3) +
       (q ? (Math.abs(q.rise) < 1 ? ", about level" : `, ${inch(q.rise)} ${q.rise > 0 ? "uphill" : "downhill"}`) : "")
     : "Pin not set: using middle");
-  setText("sl", "On the green");
+  setText("sl", putting && !inside(r.p, greenPoly() || []) ? "From the fringe" : "On the green");
   setText("sg", "Putter");
   $("why").style.display = "";
   if (!q || q.none) {
@@ -3391,7 +3785,7 @@ function puttCard(r) {
     return;
   }
   const st = stimp(),
-    A = hp(q.ft),
+    A = held || hp(q.ft),
     L = hp(q.plays),
     Z = hp((q.plays * 10) / st),
     d = Z - A,
@@ -3406,13 +3800,13 @@ function puttCard(r) {
   const hf = Math.round((Math.atan(a / 36 / (r.D + 2)) / Math.atan(S.finger / S.arm)) * 2) / 2,
     fw = hf < 0.5 ? "under ½ finger" : `${pt(hf)} finger${hf > 1 ? "s" : ""}`;
   setText("fing", a < 1 ? "" : cups < 1 ? "Inside the cup" : `${fw[0].toUpperCase() + fw.slice(1)}`);
-  setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}. Hit it ${pc(Z)}`);
+  setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}${q.swing >= 1 ? `, then back ${side} at the hole` : ""}. Hit it ${pc(Z)}`);
   setText("lie", q.long
     ? `Don't go long: ${q.long.off ? "it runs off the green" : `it runs ${n(q.long.past)} paces past`}`
-    : me || lock
+    : (me || lock) && !(putting && pv.state === "weak")
       ? ""
       : gps
-        ? `GPS is only good to ${Math.max(1, n(gps.acc))} yds: tap Me, slide to ball`
+        ? `GPS is only good to ${Math.max(1, n(gps.acc))} yds: ${putting ? "check the ball" : "tap Me, slide to ball"}`
         : "");
   sheetHTML("brk", row(
       Math.abs(q.rise) < 1 ? "About level" : `${inch(q.rise)} ${q.rise > 0 ? "uphill" : "downhill"}`,
@@ -3421,7 +3815,9 @@ function puttCard(r) {
     row(`Green speed, stimp ${r1(st)}`, dd(Z - L, "longer", "shorter")) +
     row("My toe stroke", pc(S.toe)));
   sheetHTML("aimb", row("Slope breaks it", a < 1 ? "none" : `${inch(a)} ${q.off > 0 ? "left" : "right"}`) +
-    `<div class="sum">${row("So aim", a < 1 ? "at the hole" : `${inch(a)} ${side}`)}</div>${a < 1 ? "" : row("In cups", cups < 1 ? "inside the cup" : String(cups)) + row("In fingers, from 2 paces behind the ball", fw)}<p class="m">A general read only. It is paced to finish about 18 inches past, and small breaks near the hole won't show.</p>`);
+    `<div class="sum">${row("So aim", a < 1 ? "at the hole" : `${inch(a)} ${side}`)}</div>${a < 1 ? "" : row("In cups", cups < 1 ? "inside the cup" : String(cups)) + row("In fingers, from 2 paces behind the ball", fw)}<p class="m">A general read only. It is paced to finish about ${n((q.firm || PAST_FT) * 12)} inches past, and small breaks near the hole won't show.</p>`);
+  const watch = [...(q.notes || []), ...(q.firm ? [`Steep at the hole: this read runs it ${pt(q.firm)} ft past`] : [])];
+  if (watch.length) setText("dpt", watch.join(". "));
   sheetHTML("alts", "");
   sheetHTML("win", "");
 }
@@ -3446,7 +3842,8 @@ function status() {
         : "No wind info yet, so shots are worked out for calm air.");
   const far = gps && !atCourse(gps.p),
     off = offHole();
-  $("gdot").className = "dot" + (gps && !far ? (gps.acc <= 15 && !off ? " g" : " y") : gpsErr || far ? "" : " y");
+  gpsLight();
+  setText("lpline", lowPower ? "Low Power Mode: on. GPS reads when the app opens and when you press GPS." : "Low Power Mode: off, or this phone doesn't show it. GPS updates by itself.");
   setText("gpsline", ball
     ? "Position: your ball. Tap GPS to go back to where you are."
     : me
@@ -3456,7 +3853,7 @@ function status() {
         : off
           ? "GPS: you are not on this hole, so shots start from the tee."
           : gps
-            ? `GPS: accurate to about ${n(gps.acc * YD)} yds.`
+            ? `GPS: accurate to about ${n(gps.acc * YD)} yds, read ${ago(gps.at || Date.now())} ago.`
             : gpsErr || "GPS: looking. Shots start from the tee until it finds you.");
   let m = "";
   toastAct = null;
@@ -3484,6 +3881,10 @@ function status() {
   if (ball) {
     m = `${n(dist(me || pos(), flag()))} yds from your ball to the ${S.pins[S.hole] ? "flag" : "middle of the green"}. Tap here to go back to GPS.`;
     toastAct = () => $("usegps").click();
+  }
+  if (newMap && !m) {
+    m = "This course's map was updated. Tap to use it now.";
+    toastAct = useNewMap;
   }
   if (say.until > Date.now()) {
     m = say.text;
@@ -3552,12 +3953,13 @@ async function weather() {
   }
 }
 
-/* Battery: nothing runs while the phone is locked or another app is up. GPS runs in short bursts, 15 s apart while
-   walking and 30 s when still, instead of all the time. The screen redraws only when something changed. */
+/* Battery: nothing runs while the phone is locked or another app is up. GPS runs in short bursts, 8 s apart, and nearly
+   all the time close to the green. In Low Power Mode it reads once when the app opens and then only when GPS is pressed.
+   The screen redraws only when something changed. */
 let watch = null,
   nextGps = 0,
   stopT = 0,
-  still = 0,
+  gpsAsked = 0, // when he pressed GPS and the reading is still coming, else 0
   tick = 0;
 const active = () => playing && !document.hidden;
 function gpsOff() {
@@ -3579,17 +3981,21 @@ function gpsBurst() {
   const done = () => {
     gpsOff();
     if (best) {
-      const mv = !gps || dist(gps.p, best.p) > 3;
-      still = mv ? 0 : still + 1;
+      const mv = !gps || dist(gps.p, best.p) > (nearGreen() ? 1 : 3);
       const first = !gps;
       gpsErr = "";
       if (mv || Math.abs(gps.acc - best.acc) > 8) {
         gps = best;
+        gps.at = Date.now();
         if (!drag) render();
-      } else gps.acc = best.acc;
+      } else {
+        gps.acc = best.acc;
+        gps.at = Date.now();
+      }
       if (first) status();
     } else status();
-    nextGps = setTimeout(gpsBurst, still > 2 ? GPS_REST_STILL_MS : GPS_REST_MS);
+    gpsRest();
+    gpsLight();
   };
   watch = navigator.geolocation.watchPosition(
     (p) => {
@@ -3597,6 +4003,7 @@ function gpsBurst() {
       if (!best || q.acc <= best.acc + 3) best = q;
       if (!gps) {
         gps = q;
+        gps.at = Date.now();
         gpsErr = "";
         if (!drag) render();
       }
@@ -3616,14 +4023,173 @@ function gpsBurst() {
   );
   stopT = setTimeout(done, GPS_BURST_MS);
 }
+// When to read next: soon near the green, a little later elsewhere, and not until he asks in Low Power Mode.
+function gpsRest() {
+  clearTimeout(nextGps);
+  if (me || lowPower) return;
+  nextGps = setTimeout(gpsBurst, nearGreen() ? GPS_REST_NEAR_MS : GPS_REST_MS);
+}
+// The GPS button: a careful reading now, whatever the schedule.
+async function gpsAsk() {
+  const mine = (gpsAsked = Date.now()),
+    was = gps && gps.at,
+    f = await gpsFix(8000, () => {
+      if (gpsAsked === mine && !drag && !me) render();
+    });
+  if (gpsAsked !== mine) return;
+  gpsAsked = 0;
+  if (f === undefined) return gpsLight(); // something else, such as Putt, took over the reading
+  if (me) return gpsLight();
+  if (!drag) render();
+  if (!f)
+    say(gpsErr || (was ? `No new GPS reading. Still using the one from ${ago(was)} ago.` : "No GPS reading yet. Shots start from the tee."));
+  else if (!atCourse(f.p)) say("You are not at the course, so shots start from the tee.");
+  else if (offHole()) say("You are not on this hole, so shots start from the tee.");
+  else say(`GPS updated, good to about ${Math.max(1, n(f.acc * YD))} yds.`);
+}
+const ago = (t) => {
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  return s < 60 ? `${Math.floor(s / 5) * 5}s` : `${Math.floor(s / 60)} min`;
+};
+// What the light says: the color and a word or two. It shows how old the reading behind the numbers is, and whether it was a good one.
+function gpsState() {
+  if (me || ball) return ["o", "Placed"];
+  if (gpsAsked || (!gps && !gpsErr)) return ["p", "Reading"];
+  if (!gps) return ["", "No GPS"];
+  if (!atCourse(gps.p) || offHole()) return ["y", "From tee"];
+  if (gps.acc > GPS_WEAK_M) return ["y", `±${n(gps.acc * YD)} yds`];
+  const s = (Date.now() - (gps.at || 0)) / 1000;
+  return [s > GPS_OLD_S ? "y" : "g", s < 5 ? "Now" : ago(gps.at)];
+}
+let lightT = 0;
+function gpsLight() {
+  const [c, t] = gpsState();
+  for (const id of ["gdot", "pinlt", "paddot"]) {
+    const k = "dot" + (c ? " " + c : "");
+    if ($(id).className !== k) $(id).className = k;
+  }
+  setText("gtxt", t);
+  flushText();
+}
+/* Low Power Mode. A web page is not told about it, but iPhones draw pages at 30 frames a second instead of 60 while it is on, so the app
+   times a few frames. If a phone stops doing that, nothing is found and GPS simply keeps its normal schedule. */
+let lowPower = false,
+  powerT = 0;
+const frameMs = () =>
+  new Promise((ok) => {
+    const L = [];
+    let last = 0;
+    const f = (t) => {
+      if (document.hidden) return ok(0);
+      if (last) L.push(t - last);
+      last = t;
+      if (L.length < 20) requestAnimationFrame(f);
+      else ok(L.sort((a, b) => a - b)[10]);
+    };
+    requestAnimationFrame(f);
+  });
+async function checkPower() {
+  if (!active() || drag || oldTests()) return;
+  const slow = (ms) => ms > 27 && ms < 45;
+  let on = slow(await frameMs());
+  if (on !== lowPower && active()) {
+    await new Promise((ok) => setTimeout(ok, 700));
+    if (slow(await frameMs()) !== on || !active()) return; // a busy moment, not the mode
+    lowPower = on;
+    if (on) {
+      clearTimeout(nextGps);
+      say("Low Power Mode is on, so GPS reads only when you press GPS.");
+    } else {
+      say("Low Power Mode is off, so GPS updates by itself again.");
+      gpsBurst();
+    }
+  }
+}
+// One careful fix: listen for up to ms and average what comes in, trusting the sharper readings more. Used when a spot matters:
+// placing a putt, or standing somewhere to shoot the flag. each(best so far) runs as it settles. Returns null if nothing came. Only one
+// runs at a time: a new one ends the last, which returns undefined and changes nothing.
+let dropFix = null;
+function gpsFix(ms, each) {
+  return new Promise((ok) => {
+    if (!navigator.geolocation || !active()) return ok(null);
+    if (dropFix) dropFix();
+    gpsOff();
+    clearTimeout(nextGps);
+    const L = [],
+      t0 = Date.now();
+    let id = null,
+      timer = 0,
+      over = false;
+    const mean = () => {
+        const top = Math.min(...L.map((q) => q.acc)),
+          K = L.filter((q) => q.acc <= top * 1.6);
+        let w = 0,
+          a = 0,
+          b = 0;
+        for (const q of K) {
+          const k = 1 / q.acc ** 2;
+          w += k;
+          a += k * q.p[0];
+          b += k * q.p[1];
+        }
+        return { p: [a / w, b / w], acc: top }; // GPS errors drift slowly, so averaging is not claimed to sharpen acc
+      },
+      done = () => {
+        if (over) return;
+        over = true;
+        dropFix = null;
+        clearTimeout(timer);
+        navigator.geolocation.clearWatch(id);
+        const m = L.length ? mean() : null;
+        if (m) {
+          gps = m;
+          gps.at = Date.now();
+          gpsErr = "";
+        }
+        gpsRest();
+        gpsLight();
+        ok(m);
+      };
+    dropFix = () => {
+      over = true;
+      dropFix = null;
+      clearTimeout(timer);
+      navigator.geolocation.clearWatch(id);
+      ok(undefined);
+    };
+    id = navigator.geolocation.watchPosition(
+      (p) => {
+        if (over) return;
+        L.push({ p: [p.coords.latitude, p.coords.longitude], acc: Math.max(1, p.coords.accuracy) });
+        const m = mean();
+        gps = m;
+        gps.at = Date.now();
+        gpsErr = "";
+        if (each) each(m);
+        if (L.length >= 4 && m.acc <= GPS_GOOD_M && Date.now() - t0 > 2500) done();
+      },
+      (e) => {
+        if (e.code === 1) done();
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
+    );
+    timer = setTimeout(done, ms);
+  });
+}
 function wake() {
   clearInterval(tick);
   seen.k = "";
+  clearInterval(lightT);
+  clearInterval(powerT);
   if (!active()) {
     gpsOff();
     clearTimeout(nextGps);
+    gpsAsked = 0;
     return;
   }
+  lightT = setInterval(gpsLight, 2500);
+  powerT = setInterval(checkPower, 30000);
+  setTimeout(checkPower, 1200);
   const w = () => {
     if ((wx.src !== "manual" && age() > 8 && Date.now() - tried > 12e4) || (wx.src === "manual" && age() > 180))
       weather();
@@ -3642,6 +4208,8 @@ addEventListener("pagehide", () => {
 // ===== input.js =====
 // input.js: hole buttons, pinch-zoom, and dragging the target, aim, yourself, the pin and the ball.
 const clearShot = () => {
+  putting = "";
+  pv.run++;
   target = me = sel = ball = lock = null;
   mid = false;
 };
@@ -3674,17 +4242,8 @@ $("usegps").onclick = () => {
   me = ball = null;
   if (mode === "me" || mode === "ball") mode = "target";
   render();
-  gpsBurst();
-  say(
-    gpsErr ||
-      (gps && !atCourse(gps.p)
-        ? "You are not at the course, so shots start from the tee."
-        : offHole()
-          ? "You are not on this hole, so shots start from the tee."
-          : gps
-            ? "Using your GPS position."
-            : "Looking for GPS…"),
-  );
+  gpsAsk();
+  gpsLight();
 };
 $("reset").onclick = () => {
   const had = S.pins[S.hole];
@@ -3695,6 +4254,21 @@ $("reset").onclick = () => {
   if (mode === "pin") mode = "target";
   render();
   if (had) say(mid ? "Target is the middle of the green. Tap Reset again for the pin." : "Target is the pin.");
+};
+// Only the map zooms. Safari ignores the page's own zoom settings, so pinches anywhere else are stopped here; without this a pinch that
+// starts on the buttons enlarges the whole page, and the map then swallows the pinch that would undo it.
+for (const t of ["gesturestart", "gesturechange"])
+  document.addEventListener(t, (e) => e.preventDefault(), { passive: false });
+document.addEventListener(
+  "touchmove",
+  (e) => {
+    if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+  },
+  { passive: false },
+);
+$("zout").onclick = () => {
+  shown = "";
+  render();
 };
 $("views").onclick = (e) => {
   const v = e.target.dataset.v;
@@ -4049,7 +4623,7 @@ $("mB").onclick = () => {
   render();
   bf = {};
   $("bfl").value = n(dist(pos(), flag()));
-  $("bbl").value = "";
+  $("bbl").value = 60; // his usual distance to the ball when he finds it this way
   $("bfn").textContent = S.pins[S.hole]
     ? "From your pin. Type over it if you shoot it again."
     : "GPS to the middle of the green. Type over it if you shoot the flag.";
@@ -4058,7 +4632,46 @@ $("mB").onclick = () => {
   bf.exact = dist(pos(), flag());
   $("dBall").showModal();
   document.activeElement.blur();
+  if (!oldTests()) askFlag();
 };
+// The usual way through: flag distance, Enter, ball distance, Enter, then straight to pointing the phone. Each number starts selected, so
+// Enter alone accepts it. Cancel leaves both numbers on the screen behind, to change either one or to place the ball on the map instead.
+function askFlag() {
+  const mine = bf;
+  pad({
+    title: "You to flag, yards",
+    unit: S.pins[S.hole] ? "from your pin" : "GPS, middle of green",
+    val: $("bfl").value,
+    ok: "Enter",
+    gps: true,
+    done: (v) => {
+      $("bfl").value = v;
+      askBall();
+    },
+  });
+  const mineOpen = padNow;
+  // the last GPS fix can be half a minute old, so take a new one while he looks at the number
+  gpsFix(5000, () => {
+    if (bf !== mine || padNow !== mineOpen || !padNow.fresh || !$("dPad").open) return;
+    bf.exact = dist(pos(), flag());
+    bf.pre = n(bf.exact);
+    $("bfl").value = bf.pre;
+    padNow.buf = String(bf.pre);
+    padShow();
+  });
+}
+function askBall() {
+  pad({
+    title: "You to ball, yards",
+    val: $("bbl").value,
+    ok: "Enter",
+    clear: "Place on map instead",
+    done: (v, side, text) => {
+      $("bbl").value = parseFloat(text) || "";
+      $(v == null ? "bskip" : "bgo").onclick(); // still inside the tap, which the iPhone needs before it shares the motion sensor
+    },
+  });
+}
 $("bgo").onclick = async () => {
   if (!bNums()) return;
   try {
@@ -4160,6 +4773,258 @@ document.addEventListener("visibilitychange", () => {
     bStep(1, "Point at the flag again.");
   }
 });
+// ===== puttview.js =====
+// puttview.js: the Putt button and its two steps.
+// "place": the whole green on the whole screen. GPS puts the ball down, and you may pace it, slide it, or slide the flag.
+// "read":  the close view of the putt, with a small map of the green in the corner that goes back to "place".
+// putting (config.js) says which step is on, or "" when neither is. While it is on, the ball is `me`, so GPS leaves it alone.
+let pv = { run: 0, state: "", acc: 0, lock: null, b: null, fit: null };
+// He stands about 2 feet behind the ball when he taps Putt, so the ball is that much nearer the flag than the phone.
+const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_BACK, 0) : p),
+  // half paces up to 10, whole ones beyond; a locked distance is shown exactly as it is held
+  roundPaces = (y) => (y < 9.75 ? Math.round(y * 2) / 2 : n(y)),
+  paces = (y, exact) => {
+    const v = exact ? r1(y) : roundPaces(y);
+    return `${String(v).replace(".5", "½").replace(/^0½/, "½")} pace${v > 1 ? "s" : ""}`;
+  },
+  nearGreen = () => {
+    const p = me || here();
+    return !!p && dist(p, green()) < PUTT_NEAR;
+  };
+function startPutt() {
+  pv = { run: pv.run + 1, state: "reading", acc: 0, lock: null, b: axis(), fit: null };
+  target = sel = ball = lock = null;
+  mid = false;
+  putting = "place";
+  mode = "putt";
+  zoom = "green";
+  shown = "";
+  view = null;
+  const o = me || here();
+  me = o && dist(o, green()) < 80 ? ballFrom(o) : move(flag(), axis() + 180, 8, 0);
+  pv.fit = me;
+  render();
+  locateBall();
+}
+async function locateBall() {
+  const run = pv.run,
+    // a paced distance beats GPS: then GPS only gives the direction from the flag
+    put = (p) => {
+      const q = ballFrom(p);
+      me = pv.lock ? move(flag(), bear(flag(), q), pv.lock, 0) : q;
+    },
+    f = await gpsFix(8000, (q) => {
+      if (run !== pv.run || drag || !(dist(q.p, green()) < 80)) return;
+      pv.acc = q.acc * YD;
+      put(q.p);
+      render();
+    });
+  if (run !== pv.run) return;
+  if (f && dist(f.p, green()) < 80) {
+    pv.acc = f.acc * YD;
+    put(f.p);
+    pv.state = pv.acc <= 5 ? "good" : "weak";
+    // now that the spot is known, turn the map so the putt runs up the screen, and leave it so while things are adjusted
+    if (putting === "place") {
+      if (dist(me, flag()) > 1) pv.b = bear(me, flag());
+      pv.fit = me;
+      shown = "";
+    }
+  } else pv.state = "none";
+  render();
+}
+function endPutt() {
+  if (!putting) return;
+  pv.run++;
+  putting = "";
+  mode = "target";
+  me = null;
+  shown = "";
+  view = null;
+  render();
+  if (lowPower) gpsRest();
+  else gpsBurst();
+}
+function askPaces() {
+  pad({
+    title: "Paces from the pin to your ball",
+    unit: "paces of 3 feet",
+    val: pv.lock || Math.round(dist(pos(), flag()) * 2) / 2,
+    done: (v) => {
+      if (v < 0.5 || v > 60) return say("Enter from ½ to 60 paces.");
+      lockPaces(v);
+      pv.fit = me;
+      shown = "";
+      render();
+    },
+  });
+}
+// Locked: the ball stays this many paces from the pin, whatever GPS says and wherever it is slid. Shown the same way everywhere: a
+// padlock beside the distance, and the dashed ring that Ball also uses for a fixed distance.
+function lockPaces(v) {
+  pv.lock = v;
+  me = move(flag(), bear(flag(), pos()), v, 0);
+}
+function toggleLock() {
+  if (pv.lock) {
+    // the ball stays where it is, free to slide. A GPS reading still under way must not pull it off
+    pv.lock = null;
+    pv.run++;
+    pv.state = "moved";
+  } else lockPaces(Math.max(0.5, roundPaces(dist(pos(), flag()))));
+  render();
+}
+// Everything on the screen that belongs to the two steps. Called by render() with the shot it worked out.
+function puttUI(r) {
+  const place = putting === "place",
+    read = putting === "read",
+    c = $("app").classList;
+  c.toggle("placing", place);
+  c.toggle("reading", read);
+  setHidden($("puttb"), !!putting || S.tour || mode === "pin" || mode === "ball" || !nearGreen());
+  $("puttb").classList.toggle("up", zoom === "green");
+  setHidden($("ptop"), !place);
+  setHidden($("pbar"), !place);
+  setHidden($("pvb"), !read);
+  setHidden($("mini"), !read);
+  if (!putting) return;
+  setText("pdistv", pv.lock ? paces(pv.lock, true) : paces(dist(pos(), flag())));
+  setText("pdists", pv.lock ? "Locked. Tap to change" : "To hole. Tap to enter paces");
+  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : "Slide to move the ball. Touch the flag to move the pin.");
+  $("pdistb").classList.toggle("on", !!pv.lock);
+  setHidden($("pdistl"), !pv.lock);
+  setHidden($("plk1"), !!pv.lock);
+  setHidden($("plk2"), !pv.lock);
+  setText("plockt", pv.lock ? "Unlock" : "Lock");
+  const a = Math.max(1, n(pv.acc)),
+    [dot, t] =
+      pv.state === "reading"
+        ? [" y", pv.acc ? `GPS settling, good to ${a} yds…` : "Reading GPS…"]
+        : pv.state === "good"
+          ? [" g", `GPS is good, to about ${a} yds`]
+          : pv.state === "weak"
+            ? ["", `GPS is weak, about ${a} yds. ${pv.lock ? "Slide" : "Pace it or slide"} the ball`]
+            : pv.state === "moved"
+              ? [" o", pv.lock ? "Ball moved, still at your distance" : "Ball placed by you"]
+              : ["", "No GPS here. Slide the ball to its spot"];
+  $("pgdot").className = "dot" + dot;
+  setText("pgpst", t);
+  if (read) miniMap(r);
+}
+function miniMap(r) {
+  const G = greenPoly();
+  if (!G) return setHidden($("mini"), true);
+  // turned like the main picture: the ball at the bottom, the pin straight above it
+  const v = { b: bear(r.p, flag()), o: xy(green()) },
+    W = 92,
+    Q = 104,
+    pts = [...G, r.p, flag()].map((p) => wrap(p, v)),
+    X = pts.map((a) => a[0]),
+    Y = pts.map((a) => a[1]),
+    x0 = Math.min(...X) - 3,
+    y0 = Math.min(...Y) - 3,
+    k = Math.max((Math.max(...X) + 3 - x0) / W, (Math.max(...Y) + 3 - y0) / Q),
+    ox = (W - (Math.max(...X) + 3 - x0) / k) / 2,
+    oy = (Q - (Math.max(...Y) + 3 - y0) / k) / 2,
+    P = (p) => {
+      const a = wrap(p, v);
+      return [(a[0] - x0) / k + ox, (a[1] - y0) / k + oy];
+    },
+    ring = (q, f) => `<path d="M${q.map((p) => J(P(p))).join("L")}Z" fill="${f}"/>`,
+    near = COURSE.feat.bunker.filter((b) => b.some((p) => dist(p, green()) < 40)),
+    a = P(r.p),
+    h = P(flag()),
+    line = r.putt && r.putt.path ? r.putt.path.map((p) => J(P(p))).join("L") : `${J(a)}L${J(h)}`;
+  const m =
+    near.map((b) => ring(b, FILL.bunker)).join("") +
+    ring(G, "#79c41f") +
+    `<path d="M${line}" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="${h[0]}" cy="${h[1]}" r="4" fill="#d2391a" stroke="#fff" stroke-width="1.5"/><circle cx="${a[0]}" cy="${a[1]}" r="4.500" fill="#0a3d4a" stroke="#fff" stroke-width="1.5"/>`;
+  if (miniMap.m !== m) $("minis").innerHTML = miniMap.m = m;
+}
+$("puttb").onclick = startPutt;
+$("pclose").onclick = $("pvdone").onclick = endPutt;
+$("pdistb").onclick = askPaces;
+$("plock").onclick = toggleLock;
+$("pgps").onclick = () => {
+  // read again from where he stands now; a paced distance is kept
+  pv.run++;
+  pv.state = "reading";
+  pv.acc = 0;
+  render();
+  locateBall();
+};
+$("pread").onclick = () => {
+  putting = "read";
+  shown = "";
+  view = null;
+  render();
+};
+$("mini").onclick = $("pvback").onclick = () => {
+  putting = "place";
+  pv.fit = pos();
+  shown = "";
+  view = null;
+  render();
+};
+// Place: press anywhere and slide to move the ball; start on the flag to move the flag. A paced ball stays at its paces.
+{
+  const el = $("map");
+  let k = null,
+    wait = 0;
+  const px = (p) => {
+      const a = wrap(p, view.v);
+      return [(a[0] - view.x0) / view.k, (a[1] - view.y0) / view.k];
+    },
+    step = (e) => {
+      if (!k.pin) pv.run++; // a hand on the ball ends the GPS reading
+      const P = xy(k.p),
+        A = xy(k.a),
+        B = xy(at(e)),
+        q = ll([P[0] + B[0] - A[0], P[1] + B[1] - A[1]]);
+      if (k.pin) {
+        S.pins = { ...S.pins, [S.hole]: onGreen(q) };
+        S.reads = { ...S.reads, [S.hole]: [] };
+        if (pv.lock) me = move(flag(), k.from, pv.lock, 0);
+      } else {
+        me = pv.lock ? move(flag(), bear(flag(), q), pv.lock, 0) : q;
+        pv.state = "moved";
+      }
+      render();
+    };
+  el.addEventListener("pointerdown", (e) => {
+    if (putting !== "place" || !e.isPrimary || e.button || !view) return;
+    const b = el.getBoundingClientRect(),
+      c = [e.clientX - b.left, e.clientY - b.top],
+      f = px(flag()),
+      m = px(pos()),
+      df = Math.min(Math.hypot(c[0] - f[0], c[1] - f[1]), Math.hypot(c[0] - f[0] - 8, c[1] - f[1] + 28)),
+      pin = df < 30 && df < Math.hypot(c[0] - m[0], c[1] - m[1]),
+      was = [me, S.pins, pv.state];
+    k = { pin, p: pin ? flag() : pos(), a: at(e), from: bear(flag(), pos()) };
+    drag = "putt";
+    held = () => {
+      [me, S.pins, pv.state] = was;
+      k = null;
+    };
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (!k || drag !== "putt" || !e.isPrimary || wait) return;
+    wait = requestAnimationFrame(() => {
+      wait = 0;
+      if (k && drag === "putt") step(e);
+    });
+  });
+  const end = (e) => {
+    if (drag !== "putt" || !e.isPrimary) return;
+    k = null;
+    drag = null;
+    save();
+    render();
+  };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+}
 // ===== settings.js =====
 // settings.js: the menu sheets: clubs, wedges, handicap, finger aiming, green speed, tournament mode, green fixes.
 function fields() {
@@ -4426,6 +5291,7 @@ $("unfix").onclick = () => {
 // ===== start.js =====
 // ---- Start page: pick a course and tee, then play
 function lobby() {
+  putting = "";
   playing = false;
   wake();
   $("app").hidden = true;
@@ -4655,7 +5521,10 @@ else if (midRound) {
   warm();
 }
 hashPins();
-setTimeout(syncCourses, 3000);
+setTimeout(() => {
+  checkIndex();
+  syncCourses();
+}, 1500);
 
 // Offline copy of the page itself. Not in the test build, and only where the browser allows it (https or localhost).
 if ("serviceWorker" in navigator && window.isSecureContext && !window.__t)
