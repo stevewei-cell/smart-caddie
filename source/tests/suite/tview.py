@@ -7,7 +7,7 @@ def ok(n,v,x=''):
   print('ok ' if v else 'BAD',n,x)
 async def main(b):
   c=await b.new_context(viewport={'width':393,'height':714},device_scale_factor=2,geolocation={'latitude':21.89,'longitude':-159.46,'accuracy':5},permissions=['geolocation'],has_touch=True,is_mobile=True)
-  await c.add_init_script("window.__old=false")
+  await c.add_init_script("window.__old=false;DeviceOrientationEvent.requestPermission=async()=>navigator.userActivation.isActive?'granted':'denied'")
   pg=await c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
   await pg.route('**/api.open-meteo.com/**',lambda r:r.fulfill(json=WX,headers={'Access-Control-Allow-Origin':'*'}))
   await pg.route('**/index.html',lambda r:r.fulfill(path='dist/test.html',content_type='text/html'))
@@ -64,7 +64,17 @@ async def main(b):
     dd=await J("Math.round(dist(move(green(),axis()+%d,100,0),__f))"%a);await pg.click('#pd');await keys(str(dd));await pg.click('#padd');await pg.wait_for_timeout(6600)
   e=await J("dist(flag(),__f)");ok('two readings place the pin at 8 m GPS',e<3,(round(e,1),await pg.inner_text('#ped')));await pg.click('#pdone')
   # ball
-  await pg.click('#mB');ok('ball 60 and flag filled in',await pg.input_value('#bbl')=='60' and float(await pg.input_value('#bfl'))>50);await pg.click('#bbl');ok('selected',await pg.eval_on_selector('#padv',"e=>e.classList.contains('sel')&&e.textContent==='60'"));await pg.click('#dPad [data-close]');await pg.click('#dBall [data-close]')
+  sel="e=>e.classList.contains('sel')&&e.textContent"
+  aim=lambda a:pg.evaluate("a=>new Promise(r=>{let k=0;const t=setInterval(()=>{dispatchEvent(new DeviceOrientationEvent('deviceorientation',{alpha:360-a,beta:0,gamma:0}));if(++k>14){clearInterval(t);r()}},50)})",a)
+  await J("mode='target';me=null;ball=null;S.pins={};S.reads={};render()")
+  await geo("move(green(),axis()+180,140,0)");await pg.click('#mB');await pg.wait_for_timeout(700)
+  want=await J("n(dist(gps.p,flag()))");ok('flag number first, selected, from fresh GPS',await pg.eval_on_selector('#padv',sel)==str(want) and abs(want-140)<2,(await pg.inner_text('#padt'),want));await shot('b1')
+  await pg.click('#padd');await pg.wait_for_timeout(100);ok('then 60, selected',await pg.eval_on_selector('#padv',sel)=='60',await pg.inner_text('#padt'));await shot('b2')
+  await pg.click('#padd');await aim(10);ok('then straight to pointing',await pg.is_visible('#b1') and not await pg.is_visible('#dPad'));await shot('b3')
+  await pg.click('#bf');await aim(50);await pg.click('#bb');await pg.wait_for_timeout(100);print('   ',await pg.inner_text('#bres'),(await pg.inner_text('#bdet'))[:80]);await pg.click('#bmap');await pg.wait_for_timeout(200);ok('ball on the map 60 from me',abs(await J("ball.d")-60)<.01 and await J("mode")=='ball')
+  await J("$('usegps').onclick()");await pg.click('#mB');await pg.wait_for_timeout(300);await keys('133');await pg.wait_for_timeout(1200);ok('GPS leaves a typed number alone',await pg.inner_text('#padv')=='133');await pg.click('#padd');await keys('45');await pg.click('#padd');await aim(0);ok('both changed',await J("bf.fd")==133 and await J("bf.bd")==45)
+  await pg.click('#dBall [data-close]');await pg.click('#mB');await pg.click('#padd');await pg.click('#padc');await pg.wait_for_timeout(200);ok('place on map instead',await J("mode")=='ball' and await J("ball.d")==60);await J("$('usegps').onclick()")
+  await pg.click('#mB');await pg.click('#dPad [data-close]');ok('cancel shows both numbers',await pg.is_visible('#bfl') and await pg.is_visible('#bbl') and await pg.is_visible('#bskip'));await pg.click('#dBall [data-close]')
   # zoom lock: a two-finger move outside the map is refused
   z=await pg.evaluate("""()=>{const e=document.querySelector('header'),T=(i,x)=>new Touch({identifier:i,target:e,clientX:x,clientY:30}),v=new TouchEvent('touchmove',{touches:[T(1,50),T(2,150)],cancelable:true,bubbles:true});e.dispatchEvent(v);const g=new Event('gesturestart',{cancelable:true,bubbles:true});e.dispatchEvent(g);return [v.defaultPrevented,g.defaultPrevented]}""");ok('page zoom refused',all(z),z)
   await J("zm={f:3,x:20,y:20};view=null;render()");ok('Zoom out shows',await pg.is_visible('#zout'));await pg.click('#zout');ok('Zoom out works',await J("zm.f")==1)

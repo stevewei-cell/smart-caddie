@@ -83,7 +83,45 @@ $("mB").onclick = () => {
   bf.exact = dist(pos(), flag());
   $("dBall").showModal();
   document.activeElement.blur();
+  if (!oldTests()) askFlag();
 };
+// The usual way through: flag distance, Enter, ball distance, Enter, then straight to pointing the phone. Each number starts selected, so
+// Enter alone accepts it. Cancel leaves both numbers on the screen behind, to change either one or to place the ball on the map instead.
+function askFlag() {
+  const mine = bf;
+  pad({
+    title: "You to flag, yards",
+    unit: S.pins[S.hole] ? "from your pin" : "GPS, middle of green",
+    val: $("bfl").value,
+    ok: "Enter",
+    done: (v) => {
+      $("bfl").value = v;
+      askBall();
+    },
+  });
+  const mineOpen = padNow;
+  // the last GPS fix can be half a minute old, so take a new one while he looks at the number
+  gpsFix(5000, () => {
+    if (bf !== mine || padNow !== mineOpen || !padNow.fresh || !$("dPad").open) return;
+    bf.exact = dist(pos(), flag());
+    bf.pre = n(bf.exact);
+    $("bfl").value = bf.pre;
+    padNow.buf = String(bf.pre);
+    padShow();
+  });
+}
+function askBall() {
+  pad({
+    title: "You to ball, yards",
+    val: $("bbl").value,
+    ok: "Enter",
+    clear: "Place on map instead",
+    done: (v, side, text) => {
+      $("bbl").value = parseFloat(text) || "";
+      $(v == null ? "bskip" : "bgo").onclick(); // still inside the tap, which the iPhone needs before it shares the motion sensor
+    },
+  });
+}
 $("bgo").onclick = async () => {
   if (!bNums()) return;
   try {

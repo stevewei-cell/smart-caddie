@@ -159,6 +159,8 @@ function gpsFix(ms, each) {
         if (over) return;
         L.push({ p: [p.coords.latitude, p.coords.longitude], acc: Math.max(1, p.coords.accuracy) });
         const m = mean();
+        gps = m;
+        gpsErr = "";
         if (each) each(m);
         if (L.length >= 4 && m.acc <= GPS_GOOD_M && Date.now() - t0 > 2500) done();
       },

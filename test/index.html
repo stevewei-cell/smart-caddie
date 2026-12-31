@@ -153,9 +153,9 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 <p class="m" id="gpsline"></p><p class="m">Smart Caddie 1.6 test</p></div></dialog>
 <dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
  <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
-  <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one. Then step away from the cart and stand still.</p>
+  <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one.</p>
   <button class="big" id="bgo">Measure the angle</button><button id="bskip" style="width:100%">Place it on the map instead</button></div>
- <div id="b1" hidden><p class="bs">1. Point the orange arrow at the flag</p><p class="m">Hold it flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
+ <div id="b1" hidden><p class="bs">1. Point the orange arrow at the flag</p><p class="m">Step away from the cart and stand still. Hold the phone flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
  <div id="b2" hidden><p class="bs">2. Turn and point the arrow at your ball</p><p id="bturn"></p><button class="big" id="bb">On the ball</button></div>
  <div id="b3" hidden><div id="bres"></div><p id="bdet"></p><button class="big" id="bmap">Show it on the map</button><button id="bagain" style="width:100%">Point again</button></div>
  <p id="bmsg" role="status"></p></div></dialog>
@@ -2370,7 +2370,7 @@ function solve(noPick, quick) {
 // already there starts selected, so the first key replaces it; and the phone never records typing, so shaking it in a pocket
 // does not bring up "Undo Typing".
 let padNow = null;
-// o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, clear: a label
+// o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, ok: the wording on the big button, clear: a label
 //       for a button that returns null, done: (number or null, side) => {} }
 function pad(o) {
   padNow = { ...o, buf: o.val == null || o.val === "" ? "" : String(o.val), fresh: true };
@@ -2379,6 +2379,7 @@ function pad(o) {
   $("pads").hidden = !o.side;
   $("padc").hidden = !o.clear;
   $("padc").textContent = o.clear || "";
+  $("padd").textContent = o.ok || "Done";
   $("padg").innerHTML = ["7", "8", "9", "4", "5", "6", "1", "2", "3", ".", "0", "⌫"]
     .map((k) => `<button data-k="${k}"${k === "⌫" ? ' aria-label="Delete"' : ""}>${k}</button>`)
     .join("");
@@ -4042,6 +4043,8 @@ function gpsFix(ms, each) {
         if (over) return;
         L.push({ p: [p.coords.latitude, p.coords.longitude], acc: Math.max(1, p.coords.accuracy) });
         const m = mean();
+        gps = m;
+        gpsErr = "";
         if (each) each(m);
         if (L.length >= 4 && m.acc <= GPS_GOOD_M && Date.now() - t0 > 2500) done();
       },
@@ -4512,7 +4515,45 @@ $("mB").onclick = () => {
   bf.exact = dist(pos(), flag());
   $("dBall").showModal();
   document.activeElement.blur();
+  if (!oldTests()) askFlag();
 };
+// The usual way through: flag distance, Enter, ball distance, Enter, then straight to pointing the phone. Each number starts selected, so
+// Enter alone accepts it. Cancel leaves both numbers on the screen behind, to change either one or to place the ball on the map instead.
+function askFlag() {
+  const mine = bf;
+  pad({
+    title: "You to flag, yards",
+    unit: S.pins[S.hole] ? "from your pin" : "GPS, middle of green",
+    val: $("bfl").value,
+    ok: "Enter",
+    done: (v) => {
+      $("bfl").value = v;
+      askBall();
+    },
+  });
+  const mineOpen = padNow;
+  // the last GPS fix can be half a minute old, so take a new one while he looks at the number
+  gpsFix(5000, () => {
+    if (bf !== mine || padNow !== mineOpen || !padNow.fresh || !$("dPad").open) return;
+    bf.exact = dist(pos(), flag());
+    bf.pre = n(bf.exact);
+    $("bfl").value = bf.pre;
+    padNow.buf = String(bf.pre);
+    padShow();
+  });
+}
+function askBall() {
+  pad({
+    title: "You to ball, yards",
+    val: $("bbl").value,
+    ok: "Enter",
+    clear: "Place on map instead",
+    done: (v, side, text) => {
+      $("bbl").value = parseFloat(text) || "";
+      $(v == null ? "bskip" : "bgo").onclick(); // still inside the tap, which the iPhone needs before it shares the motion sensor
+    },
+  });
+}
 $("bgo").onclick = async () => {
   if (!bNums()) return;
   try {
