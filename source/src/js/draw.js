@@ -395,8 +395,8 @@ function draw(r) {
       E.push(J(P(move(r.p, r.b, r.fin + L11 * u * r.k, (L21 * u + L22 * w) * r.k))));
     }
     o += `<path d="M${E.join("L")}Z" fill="#d2391a" fill-opacity=".2" stroke="#d2391a" stroke-width="2.5"${f.n ? "" : ' stroke-dasharray="7 5"'}/>`;
-    o += `<line x1="${mx}" y1="${my}" x2="${ax}" y2="${ay}" stroke="#0b1f26" stroke-width="2" stroke-dasharray="6 6"/><path d="M${mx} ${my}Q${qx} ${qy} ${cx} ${cy}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
-    o += `<path d="M${ax - 9} ${ay}h18M${ax} ${ay - 9}v18" stroke="#fff" stroke-width="6"/><path d="M${ax - 8} ${ay}h16M${ax} ${ay - 8}v16" stroke="#0b1f26" stroke-width="3"/>`;
+    o += `${aimLine(mx, my, ax, ay)}<path d="M${mx} ${my}Q${qx} ${qy} ${cx} ${cy}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+    o += aimCross(ax, ay, 10);
   } else if (r.putt && r.putt.path && mode !== "pin") {
     const q = r.putt.path.map((p) => J(P(p))).join("L"),
       [ax, ay] = P(move(r.p, r.b, r.D, r.putt.off / 36));
@@ -405,7 +405,7 @@ function draw(r) {
         e = P(l[l.length - 1]);
       o += `<path class="lng" d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#fff" stroke-width="6" stroke-opacity=".7" stroke-linecap="round"/><path d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#e0101f" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#fff" stroke="#e0101f" stroke-width="2.5"/>`;
     }
-    o += `<line x1="${mx}" y1="${my}" x2="${ax}" y2="${ay}" stroke="#0b1f26" stroke-width="2" stroke-dasharray="5 5"/><path d="M${q}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M${ax - 7} ${ay}h14M${ax} ${ay - 7}v14" stroke="#fff" stroke-width="5"/><path d="M${ax - 6} ${ay}h12M${ax} ${ay - 6}v12" stroke="#0b1f26" stroke-width="2.5"/>`;
+    o += `${aimLine(mx, my, ax, ay)}<path d="M${q}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${aimCross(ax, ay, 8)}`;
   } else if (T) {
     o += `<line x1="${mx}" y1="${my}" x2="${T[0]}" y2="${T[1]}" stroke="#fff" stroke-width="3"/>`;
     hc = r.close ? null : T;
@@ -469,3 +469,8 @@ function draw(r) {
   put("hA", ha, !!ha && mode === "target" && (drag === "hA" || Math.hypot(ha[0] - hc[0], ha[1] - hc[1]) > 26));
   setAttr($("warr"), "transform", `rotate(${wx.from + 180 - v.b})`);
 }
+// Where to aim: white dashes and a white cross, each on a dark edge, so they show on dark and light maps and over the slope arrows.
+const aimLine = (x, y, X, Y) =>
+    `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#0b1f26" stroke-width="5" stroke-opacity=".8" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#fff" stroke-width="2.6" stroke-dasharray="8 6"/>`,
+  aimCross = (x, y, a) =>
+    `<path d="M${x - a} ${y}h${2 * a}M${x} ${y - a}v${2 * a}" stroke="#0b1f26" stroke-width="8" stroke-linecap="round"/><path d="M${x - a} ${y}h${2 * a}M${x} ${y - a}v${2 * a}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;

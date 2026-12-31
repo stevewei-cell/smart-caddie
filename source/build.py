@@ -29,7 +29,11 @@ for c in courses:
                 'hcp':[h['hcp'] for h in c['holes']],'bytes':len(raw),'v':hashlib.sha256(raw).hexdigest()[:10]})
 app=''.join(f'// ===== {n}.js =====\n'+R(f'src/js/{n}.js') for n in JS)
 assert app.count(HOOK)==1,'test hook marker'
-page=R('src/app.html').replace('/*VERSION*/',VERSION+('' if LIVE else ' test')).replace('/*CSS*/',R('src/style.css')).replace('/*ENGINE*/',R('src/engine.js')).replace('/*SHOTS*/',R('src/shots.json'))
+# release notes: src/notes.json, newest first. The build stops if the version being built has none.
+NOTES=json.loads(R('src/notes.json'));assert NOTES[0]['v']==VERSION,'write the release notes for '+VERSION+' in src/notes.json'
+esc=lambda t:t.replace('&','&amp;').replace('<','&lt;')
+notes=''.join(f"<h3>{esc(n['v'])} <small>{esc(n['when'])}</small></h3><ul>"+''.join(f'<li>{esc(x)}</li>' for x in n['notes'])+'</ul>' for n in NOTES)
+page=R('src/app.html').replace('/*NOTES*/',notes).replace('/*VERSION*/',VERSION+('' if LIVE else ' test')).replace('/*CSS*/',R('src/style.css')).replace('/*ENGINE*/',R('src/engine.js')).replace('/*SHOTS*/',R('src/shots.json'))
 def make(course_block,hook):
   return page.replace('/*APP*/',(app.replace(HOOK,'window.__t=f=>eval(f);').replace('/*OLD-TESTS*/ false','window.__old!==false') if hook else app.replace(HOOK,''))).replace('/*COURSES*/',course_block)
 # when the newest course file was changed: lets a phone tell a newer index from an older one
