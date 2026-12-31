@@ -124,7 +124,8 @@ function puttUI(r) {
 function miniMap(r) {
   const G = greenPoly();
   if (!G) return setHidden($("mini"), true);
-  const v = { b: pv.b, o: xy(green()) },
+  // turned like the main picture: the ball at the bottom, the pin straight above it
+  const v = { b: bear(r.p, flag()), o: xy(green()) },
     W = 92,
     Q = 104,
     pts = [...G, r.p, flag()].map((p) => wrap(p, v)),

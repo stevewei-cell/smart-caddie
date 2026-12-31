@@ -44,6 +44,9 @@ async def main(b):
   b0=await J("bear(flag(),me)");v0=await J("view.k");await drag('me',60,-20);ok('slides round the pin at 9.5',abs(await J("dist(me,flag())")-9.5)<.01 and abs(await J("bear(flag(),me)")-b0)>5);ok('map holds still',abs(await J("view.k")-v0)<1e-9)
   f0=await J("JSON.stringify(flag())");await drag('flag()',-30,10);ok('flag moves',await J("JSON.stringify(flag())")!=f0);ok('ball keeps its paces',abs(await J("dist(me,flag())")-9.5)<.01);await shot('v4')
   await pg.click('#pread');await pg.wait_for_timeout(200);ok('reading',await J("last.ong&&!!last.putt")==True,await pg.inner_text('#sugg'));await shot('v5')
+  for t in range(0,360,40):
+    await J("me=move(flag(),%d,5,0);render()"%t);z=await pg.evaluate("[...document.querySelectorAll('#minis circle')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')])");bx=await pg.evaluate("(()=>{const b=[...document.querySelectorAll('#minis path')].at(-2).getBBox();return[b.x,b.y,b.x+b.width,b.y+b.height]})()")
+    ok('corner map: ball under the pin, green fits, from %d'%t,abs(z[0][0]-z[1][0])<.3 and z[1][1]>z[0][1]+5 and min(bx)>=0 and bx[2]<=92 and bx[3]<=104)
   await pg.click('#mini');ok('corner map goes back',await J("putting")=='place');await pg.click('#pread');await pg.click('#pvdone');ok('done',await J("putting")=='' and await J("me")is None);ok('rail back',await pg.is_visible('.rail'))
   # weak GPS, and putting from the fringe
   await geo("move(green(),axis()+180,22,0)",16);await J("gps=null");await pg.click('#usegps');await pg.wait_for_timeout(300);await pg.click('#puttb');await pg.wait_for_timeout(8600);ok('weak GPS is said',await J("pv.state")=='weak',await pg.inner_text('#pgps'))

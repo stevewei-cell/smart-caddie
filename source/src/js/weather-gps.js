@@ -133,6 +133,7 @@ async function gpsAsk() {
     });
   if (gpsAsked !== mine) return;
   gpsAsked = 0;
+  if (f === undefined) return gpsLight(); // something else, such as Putt, took over the reading
   if (me) return gpsLight();
   if (!drag) render();
   if (!f)
@@ -200,10 +201,13 @@ async function checkPower() {
   }
 }
 // One careful fix: listen for up to ms and average what comes in, trusting the sharper readings more. Used when a spot matters:
-// placing a putt, or standing somewhere to shoot the flag. each(best so far) runs as it settles. Returns null if nothing came.
+// placing a putt, or standing somewhere to shoot the flag. each(best so far) runs as it settles. Returns null if nothing came. Only one
+// runs at a time: a new one ends the last, which returns undefined and changes nothing.
+let dropFix = null;
 function gpsFix(ms, each) {
   return new Promise((ok) => {
     if (!navigator.geolocation || !active()) return ok(null);
+    if (dropFix) dropFix();
     gpsOff();
     clearTimeout(nextGps);
     const L = [],
@@ -228,6 +232,7 @@ function gpsFix(ms, each) {
       done = () => {
         if (over) return;
         over = true;
+        dropFix = null;
         clearTimeout(timer);
         navigator.geolocation.clearWatch(id);
         const m = L.length ? mean() : null;
@@ -240,6 +245,13 @@ function gpsFix(ms, each) {
         gpsLight();
         ok(m);
       };
+    dropFix = () => {
+      over = true;
+      dropFix = null;
+      clearTimeout(timer);
+      navigator.geolocation.clearWatch(id);
+      ok(undefined);
+    };
     id = navigator.geolocation.watchPosition(
       (p) => {
         if (over) return;

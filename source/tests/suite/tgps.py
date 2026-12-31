@@ -38,5 +38,7 @@ async def main(b):
   # the light in the pin panel, the Ball pad and the Putt step
   await pg.click('#views [data-v=green]');await pg.click('#pinb');ok('light in pin panel',await pg.is_visible('#pinlt'));await shot('g5');await pg.click('#pdone');await pg.click('#mB');ok('light on ball pad',await pg.is_visible('#paddot'));await shot('g6');await pg.click('#dPad [data-close]');await pg.click('#dBall [data-close]')
   await geo("move(green(),axis()+180,12,0)");await pg.click('#usegps');await pg.wait_for_timeout(4500);await pg.click('#puttb');await pg.wait_for_timeout(4500);await geo("move(green(),axis()+180,8,0)");await pg.click('#pgps');await pg.wait_for_timeout(4500);ok('tap the light to read again when putting',abs(await J("dist(me,flag())")-(8-2/3))<1,await pg.inner_text('#pgps'));await shot('g7')
+  # GPS, then Putt straight after: one reading at a time, and the light does not stay on Reading
+  await pg.click('#pclose');await pg.wait_for_timeout(4500);await pg.click('#usegps');await pg.wait_for_timeout(300);await pg.click('#puttb');await pg.wait_for_timeout(300);ok('Putt takes over the reading',await pg.evaluate("__on()")==1 and await J("gpsAsked")==0,await pg.evaluate("__on()"));await pg.wait_for_timeout(4500);ok('and it settles',await J("pv.state")=='good');await pg.click('#pclose')
   ok('page errors',not errs,errs);print('FAILED' if bad else 'errs []',bad)
 run(main)

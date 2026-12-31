@@ -427,8 +427,8 @@ const pdTake = () => {
   }
   const hole = S.hole;
   $("ped").textContent = "Checking where you stand. Hold still…";
-  gpsFix(6000).then(() => {
-    if (S.hole !== hole || mode !== "pin") return;
+  gpsFix(6000).then((f) => {
+    if (f === undefined || S.hole !== hole || mode !== "pin") return;
     pinAt(v, null, true);
     render();
   });
