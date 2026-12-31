@@ -41,10 +41,10 @@
  <small id="ped" hidden></small>
  <button id="zout" hidden>Zoom out</button><button id="puttb" hidden>Putt</button>
  <div id="ptop" hidden>Slide to move the ball. Touch the flag to move the pin.</div>
- <div id="pbar" hidden><p id="pgps" role="status"><i class="dot" id="pgdot"></i><span id="pgpst"></span></p><div class="pbr"><button id="pdistb"><b id="pdistv"></b><small id="pdists"></small></button><button id="pclose">Close</button><button id="pread">Read putt</button></div></div>
+ <div id="pbar" hidden><button id="pgps" aria-live="polite"><i class="dot" id="pgdot"></i><span id="pgpst"></span></button><div class="pbr"><button id="pdistb"><b id="pdistv"></b><small id="pdists"></small></button><button id="pclose">Close</button><button id="pread">Read putt</button></div></div>
  <button id="mini" hidden aria-label="Whole green. Tap to move the ball or pin"><svg id="minis" viewBox="0 0 92 104"></svg></button>
  <div id="pvb" hidden><button id="pvback">Move ball or pin</button><button id="pvdone">Done</button></div></div>
-<div id="pinp" hidden><small>Yards to flag</small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="-1" aria-label="One yard closer">−</button>
+<div id="pinp" hidden><small><i class="dot" id="pinlt"></i>Yards to flag</small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="-1" aria-label="One yard closer">−</button>
  <small>Across the green</small><div class="pr eq"><button data-t=".17" aria-label="Left">L</button><button data-t=".5" aria-label="Middle">M</button><button data-t=".83" aria-label="Right">R</button></div>
  <small class="fr">Fingers in from</small><div class="pr eq fr" id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></div><div class="pr fr"><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
  <button id="pclr">Remove</button><button id="pdone">Done</button></div>
@@ -52,7 +52,7 @@
  <button id="wbtn" aria-label="Wind"><i class="dot" id="wdot"></i><svg viewBox="-22 -22 44 44"><path id="warr" d="M0 -19 L11 4 L3.5 1 L3.5 19 L-3.5 19 L-3.5 1 L-11 4 Z" fill="var(--dirt)"/></svg><b id="wspd"></b><small id="wtxt"></small></button>
  <button id="mT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Target</button>
  <button id="mM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4.5 21c0-4.5 3.2-7.5 7.500-7.5s7.500 3 7.500 7.500"/></svg>Me</button>
- <button id="usegps"><i class="dot" id="gdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.500 3.500 3.500 10.800l7.200 2.500 2.500 7.200z"/></svg>GPS</button>
+ <button id="usegps"><i class="dot" id="gdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.500 3.500 3.500 10.800l7.200 2.500 2.500 7.200z"/></svg>GPS<small id="gtxt"></small></button>
  <button id="mB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 18 5M4 20h13"/><circle cx="18.500" cy="4.500" r="1.800"/><circle cx="18.500" cy="20" r="1.800" fill="currentColor"/><path d="M10.500 20a7 7 0 0 0-1.800-4.700"/></svg>Ball</button>
  <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.600 10A8 8 0 1 1 4 13.500"/></svg>Reset</button>
 </div></div></div>
@@ -89,7 +89,7 @@
  <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
 <details id="notes"><summary>Version /*VERSION*/ <small>Release notes</small></summary>/*NOTES*/</details>
 <p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey. Greens checked against Esri World Imagery.</p>
-<p class="m" id="gpsline"></p></div></dialog>
+<p class="m" id="gpsline"></p><p class="m" id="lpline"></p></div></dialog>
 <dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
  <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
   <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one.</p>
@@ -102,7 +102,7 @@
  <p class="m">Switch a course on to show it on the start page and keep its map on this phone, so it works with no signal. Switch it off to hide it and remove its map. Your tee, green speed and green fixes for it are kept.</p>
  <div id="clist"></div><p class="m" id="cuse"></p></div></dialog>
 <dialog id="dPad" aria-label="Enter a number"><div class="sh"><div class="hd"><h2 id="padt"></h2><button data-close>Cancel</button></div>
- <div class="padr"><span id="padv"></span><span id="padu" class="m"></span></div><div id="pads" class="pr eq"><button data-s="L">From the left</button><button data-s="R">From the right</button></div>
+ <div class="padr"><span id="padv"></span><i class="dot" id="paddot"></i><span id="padu" class="m"></span></div><div id="pads" class="pr eq"><button data-s="L">From the left</button><button data-s="R">From the right</button></div>
  <div id="padg"></div><div class="pr eq"><button id="padm"></button><button id="padc"></button></div><button class="big" id="padd">Done</button></div></dialog>
 <dialog id="dTee" aria-label="Tee"><div class="sh"><div class="hd"><h2>Playing from</h2><button data-close>Done</button></div><div id="tees2"></div></div></dialog>
 </div>

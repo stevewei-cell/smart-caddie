@@ -40,7 +40,7 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 #psh{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 58px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;color:#12304f;border-radius:10px;padding:1px 8px;font-size:19px;font-variant-numeric:tabular-nums;pointer-events:none}#psh[hidden]{display:none}#poff{color:#c5261b}#pdep{font-size:15px;font-weight:600}#ppos{text-align:right}
 #pinb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);min-width:66px;font-size:15px;padding:0 12px;font-weight:700}#slb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);width:46px;padding:0;display:flex;align-items:center;justify-content:center}#slb[hidden]{display:none}#slb svg{width:26px;height:26px}#slb[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}#slb:not([hidden])~*{}#pinb.mv{right:62px}#pinb[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 #pinp{background:var(--sea);color:#fff;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto}#pinp[hidden]{display:none}#pinp small{font-size:13px;line-height:1.15;color:#d3e8ea;margin-top:4px}#pinp small:first-child{margin-top:0}#pinp button{min-height:42px;padding:0 4px;font-size:15px;font-weight:600;background:#ffffff1c;border:1px solid #ffffff40;color:#fff;flex:none}#pinp button[aria-pressed=true],#pinp #pdone{background:#fff;color:#0a3d4a}#pinp>button[data-y],#pinp button[data-f]{font-size:22px}#pclr{margin-top:auto}#pinp #pdone{min-height:52px;font-size:17px}
-.pr{display:flex;align-items:center;gap:6px}.pr.eq>*{flex:1!important}#pd{width:100%;height:48px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:25px;font-weight:800;padding:0}#pf{flex:1;text-align:center;font-size:19px}#pinp .pr button[data-f]{width:34px}#pinp.near .fr{display:none}
+.pr{display:flex;align-items:center;gap:6px}.pr.eq>*{flex:1!important}#pd{width:100%;height:48px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:25px;font-weight:800;padding:0}#pf{flex:1;text-align:center;font-size:16px}#pinp .pr button[data-f]{width:34px}#pinp.near .fr{display:none}
 .pinning .rail{display:none!important}.pinning .field{grid-template-columns:minmax(0,1fr) 112px}
 #ped{position:absolute;left:8px;right:8px;top:8px;background:var(--sea);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.25}
 #zout{position:absolute;right:8px;top:50%;font-size:14px;font-weight:700;background:var(--sea);color:#fff;border-color:#fff}
@@ -70,6 +70,10 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 .crow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.crow b{display:block;font-size:17px}.crow small{display:block}.crow .cs{color:var(--ink)}
 .sw{appearance:none;-webkit-appearance:none;flex:none;width:58px;height:34px;margin:7px 0;border-radius:17px;background:var(--soft);border:1.5px solid var(--mute);position:relative;cursor:pointer;transition:background .15s}.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:var(--mute);transition:transform .15s}.sw:checked{background:light-dark(#0a3d4a,#2a8ea3);border-color:light-dark(#0a3d4a,#2a8ea3)}.sw:checked::after{transform:translateX(24px);background:#fff}.sw:disabled{opacity:.55}
 #notes summary small,#notes h3 small{font-weight:400;font-size:14px;opacity:.75;margin-left:6px}#notes ul{margin:4px 0 16px;padding-left:20px}#notes li{margin:0 0 6px;font-size:15px;line-height:1.35}
+.dot.o{background:none;border:2px solid currentColor!important}.dot.p{background:#f0b400;animation:gp 1s ease-in-out infinite alternate}@keyframes gp{to{opacity:.25}}@media (prefers-reduced-motion:reduce){.dot.p{animation:none}}
+#gtxt{font-size:12px;font-weight:600;line-height:1;opacity:.85;min-height:12px;white-space:nowrap}#usegps{gap:2px}
+#pinp .dot,.padr .dot{position:static;display:inline-block;margin-right:5px;flex:none;border:1px solid #fff8}.padr{align-items:center}.dot[hidden]{display:none}
+#pgps{border:0;background:none;color:#fff;width:100%;min-height:34px;padding:0;justify-content:flex-start;text-align:left}
 </style></head><body>
 <div id="start" hidden>
  <h1>Smart Caddie<small id="tst" hidden> test version</small></h1>
@@ -104,10 +108,10 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <small id="ped" hidden></small>
  <button id="zout" hidden>Zoom out</button><button id="puttb" hidden>Putt</button>
  <div id="ptop" hidden>Slide to move the ball. Touch the flag to move the pin.</div>
- <div id="pbar" hidden><p id="pgps" role="status"><i class="dot" id="pgdot"></i><span id="pgpst"></span></p><div class="pbr"><button id="pdistb"><b id="pdistv"></b><small id="pdists"></small></button><button id="pclose">Close</button><button id="pread">Read putt</button></div></div>
+ <div id="pbar" hidden><button id="pgps" aria-live="polite"><i class="dot" id="pgdot"></i><span id="pgpst"></span></button><div class="pbr"><button id="pdistb"><b id="pdistv"></b><small id="pdists"></small></button><button id="pclose">Close</button><button id="pread">Read putt</button></div></div>
  <button id="mini" hidden aria-label="Whole green. Tap to move the ball or pin"><svg id="minis" viewBox="0 0 92 104"></svg></button>
  <div id="pvb" hidden><button id="pvback">Move ball or pin</button><button id="pvdone">Done</button></div></div>
-<div id="pinp" hidden><small>Yards to flag</small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="-1" aria-label="One yard closer">−</button>
+<div id="pinp" hidden><small><i class="dot" id="pinlt"></i>Yards to flag</small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="-1" aria-label="One yard closer">−</button>
  <small>Across the green</small><div class="pr eq"><button data-t=".17" aria-label="Left">L</button><button data-t=".5" aria-label="Middle">M</button><button data-t=".83" aria-label="Right">R</button></div>
  <small class="fr">Fingers in from</small><div class="pr eq fr" id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></div><div class="pr fr"><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
  <button id="pclr">Remove</button><button id="pdone">Done</button></div>
@@ -115,7 +119,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <button id="wbtn" aria-label="Wind"><i class="dot" id="wdot"></i><svg viewBox="-22 -22 44 44"><path id="warr" d="M0 -19 L11 4 L3.5 1 L3.5 19 L-3.5 19 L-3.5 1 L-11 4 Z" fill="var(--dirt)"/></svg><b id="wspd"></b><small id="wtxt"></small></button>
  <button id="mT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Target</button>
  <button id="mM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4.5 21c0-4.5 3.2-7.5 7.500-7.5s7.500 3 7.500 7.500"/></svg>Me</button>
- <button id="usegps"><i class="dot" id="gdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.500 3.500 3.500 10.800l7.200 2.500 2.500 7.200z"/></svg>GPS</button>
+ <button id="usegps"><i class="dot" id="gdot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.500 3.500 3.500 10.800l7.200 2.500 2.500 7.200z"/></svg>GPS<small id="gtxt"></small></button>
  <button id="mB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 18 5M4 20h13"/><circle cx="18.500" cy="4.500" r="1.800"/><circle cx="18.500" cy="20" r="1.800" fill="currentColor"/><path d="M10.500 20a7 7 0 0 0-1.800-4.700"/></svg>Ball</button>
  <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.600 10A8 8 0 1 1 4 13.500"/></svg>Reset</button>
 </div></div></div>
@@ -150,9 +154,9 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <p class="m">The Rules of Golf don't allow a device to suggest a club or line for your position. Turn this on for competitions and any round you post for handicap.</p>
  <button id="fix">Save my spot as this green's middle</button> <button id="unfix">Undo</button>
  <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
-<details id="notes"><summary>Version 1.6 test <small>Release notes</small></summary><h3>1.6 <small>Dec 30–31, 2026</small></h3><ul><li>Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.</li><li>Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.</li><li>Calls out double breaks, and putts that go uphill then downhill or the reverse.</li><li>Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.</li><li>Pin panel moved to the right side. Tap any of the three pin numbers to change it.</li><li>Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.</li><li>Cover and Max are shown both as actual yards and as they play.</li><li>The app has its own number pad, with the old number already selected.</li><li>Only the map zooms, with a Zoom out button.</li><li>GPS stays on close to the green.</li><li>The aim line and cross are white with a dark edge, so they stand out on every map.</li><li>5 wood and 8 iron ovals lean the same way as most of your other clubs.</li><li>Kiahuna: slopes and lies on every fairway.</li><li>A course map can be updated without changing the app.</li><li>These release notes.</li></ul><h3>1.5 <small>Dec 29, 2026, updated Dec 30</small></h3><ul><li>First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.</li><li>False fronts, tiers, split greens, and drop-offs beside the green.</li><li>Putting reads: aim, pace, and how far a long putt could run.</li><li>Green speed for each course, by stimp or by your own standard stroke.</li><li>Peninsula Golf &amp; Country Club added.</li><li>Princeville Makai added, then its fairway slopes and lies.</li><li>Manage courses: pick which courses are kept on the phone for use with no signal.</li><li>Faster on the course.</li><li>Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.</li><li>Fixed false slopes at Princeville caused by small gaps in the survey.</li></ul><h3>1.4 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>False fronts, tiers and split greens, found from a close-up survey of every green.</li><li>Slope arrows focused around your target.</li><li>Putting reads, with distances in paces and aim in finger widths.</li><li>Green speed for each course.</li><li>Drop-offs beside greens, and a warning when a long putt could run away.</li></ul><h3>1.3 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>First trial of Peninsula Golf &amp; Country Club, surveyed in detail.</li><li>Lies and slope arrows on all 18 of its holes.</li><li>Roll follows the slope where the ball lands.</li><li>Drag the flag freely. Practice pins last one day.</li><li>Tries again sooner when the weather can’t be reached.</li></ul><h3>1.2 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>Cover and Max: how far you must carry the ball, and how far is too far.</li><li>Club choice takes that window into account.</li></ul><h3>1.1 <small>Dec 28, 2026</small></h3><ul><li>Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.</li><li>Find my ball: the distance from your ball to the flag, measured from where you stand.</li><li>Green view with a 5-yard grid.</li><li>Par 3s open on the green.</li><li>Following shot: the club you would have left.</li><li>Distances shown on the map.</li><li>Kiahuna’s greens redrawn, with true middles.</li><li>3 wood removed from the suggestions.</li></ul><h3>1.0 <small>Dec 27, 2026</small></h3><ul><li>First version, with Kiahuna Golf Club.</li><li>GPS distance to the target and the green, and what it plays like with wind, temperature and hills.</li><li>Suggested club and where to aim, with live wind.</li><li>Your shot pattern for each club, from your launch monitor.</li><li>Aiming in finger widths.</li><li>Your clubs, wedge swings, and handicap strokes for each hole.</li><li>Tournament mode shows distance only.</li><li>Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim.</li></ul></details>
+<details id="notes"><summary>Version 1.6 test <small>Release notes</small></summary><h3>1.6 <small>Dec 30–31, 2026</small></h3><ul><li>Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.</li><li>Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.</li><li>Calls out double breaks, and putts that go uphill then downhill or the reverse.</li><li>Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.</li><li>Pin panel moved to the right side. Tap any of the three pin numbers to change it.</li><li>Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.</li><li>Cover and Max are shown both as actual yards and as they play.</li><li>The app has its own number pad, with the old number already selected.</li><li>Only the map zooms, with a Zoom out button.</li><li>The GPS light shows how fresh your numbers are: green is a recent, good reading, amber is over 20 seconds old or weak, red is none. Press GPS for a new reading.</li><li>GPS updates more often, and nearly all the time close to the green. In your iPhone’s Low Power Mode it reads when you open the app and then only when you press GPS.</li><li>The aim line and cross are white with a dark edge, so they stand out on every map.</li><li>5 wood and 8 iron ovals lean the same way as most of your other clubs.</li><li>Kiahuna: slopes and lies on every fairway.</li><li>A course map can be updated without changing the app.</li><li>These release notes.</li></ul><h3>1.5 <small>Dec 29, 2026, updated Dec 30</small></h3><ul><li>First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.</li><li>False fronts, tiers, split greens, and drop-offs beside the green.</li><li>Putting reads: aim, pace, and how far a long putt could run.</li><li>Green speed for each course, by stimp or by your own standard stroke.</li><li>Peninsula Golf &amp; Country Club added.</li><li>Princeville Makai added, then its fairway slopes and lies.</li><li>Manage courses: pick which courses are kept on the phone for use with no signal.</li><li>Faster on the course.</li><li>Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.</li><li>Fixed false slopes at Princeville caused by small gaps in the survey.</li></ul><h3>1.4 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>False fronts, tiers and split greens, found from a close-up survey of every green.</li><li>Slope arrows focused around your target.</li><li>Putting reads, with distances in paces and aim in finger widths.</li><li>Green speed for each course.</li><li>Drop-offs beside greens, and a warning when a long putt could run away.</li></ul><h3>1.3 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>First trial of Peninsula Golf &amp; Country Club, surveyed in detail.</li><li>Lies and slope arrows on all 18 of its holes.</li><li>Roll follows the slope where the ball lands.</li><li>Drag the flag freely. Practice pins last one day.</li><li>Tries again sooner when the weather can’t be reached.</li></ul><h3>1.2 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>Cover and Max: how far you must carry the ball, and how far is too far.</li><li>Club choice takes that window into account.</li></ul><h3>1.1 <small>Dec 28, 2026</small></h3><ul><li>Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.</li><li>Find my ball: the distance from your ball to the flag, measured from where you stand.</li><li>Green view with a 5-yard grid.</li><li>Par 3s open on the green.</li><li>Following shot: the club you would have left.</li><li>Distances shown on the map.</li><li>Kiahuna’s greens redrawn, with true middles.</li><li>3 wood removed from the suggestions.</li></ul><h3>1.0 <small>Dec 27, 2026</small></h3><ul><li>First version, with Kiahuna Golf Club.</li><li>GPS distance to the target and the green, and what it plays like with wind, temperature and hills.</li><li>Suggested club and where to aim, with live wind.</li><li>Your shot pattern for each club, from your launch monitor.</li><li>Aiming in finger widths.</li><li>Your clubs, wedge swings, and handicap strokes for each hole.</li><li>Tournament mode shows distance only.</li><li>Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim.</li></ul></details>
 <p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey. Greens checked against Esri World Imagery.</p>
-<p class="m" id="gpsline"></p></div></dialog>
+<p class="m" id="gpsline"></p><p class="m" id="lpline"></p></div></dialog>
 <dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
  <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
   <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one.</p>
@@ -165,7 +169,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <p class="m">Switch a course on to show it on the start page and keep its map on this phone, so it works with no signal. Switch it off to hide it and remove its map. Your tee, green speed and green fixes for it are kept.</p>
  <div id="clist"></div><p class="m" id="cuse"></p></div></dialog>
 <dialog id="dPad" aria-label="Enter a number"><div class="sh"><div class="hd"><h2 id="padt"></h2><button data-close>Cancel</button></div>
- <div class="padr"><span id="padv"></span><span id="padu" class="m"></span></div><div id="pads" class="pr eq"><button data-s="L">From the left</button><button data-s="R">From the right</button></div>
+ <div class="padr"><span id="padv"></span><i class="dot" id="paddot"></i><span id="padu" class="m"></span></div><div id="pads" class="pr eq"><button data-s="L">From the left</button><button data-s="R">From the right</button></div>
  <div id="padg"></div><div class="pr eq"><button id="padm"></button><button id="padc"></button></div><button class="big" id="padd">Done</button></div></dialog>
 <dialog id="dTee" aria-label="Tee"><div class="sh"><div class="hd"><h2>Playing from</h2><button data-close>Done</button></div><div id="tees2"></div></div></dialog>
 </div>
@@ -404,8 +408,9 @@ const CORR = 41, // metres kept clear either side of the hole's line, for errant
 // Battery: GPS listens in short bursts, then rests
 const GPS_BURST_MS = 8000, // longest one burst listens
   GPS_GOOD_M = 6, // a fix this accurate ends the burst early
-  GPS_REST_MS = 15000, // rest between bursts while walking
-  GPS_REST_STILL_MS = 30000, // rest once you have stood still for three bursts
+  GPS_REST_MS = 8000, // rest between bursts
+  GPS_OLD_S = 20, // a reading older than this turns the GPS light amber
+  GPS_WEAK_M = 15, // so does one less certain than this
   GPS_REST_NEAR_MS = 1000, // hardly any rest this close to the green, for chips and putts
   PUTT_NEAR = 40, // yards from the middle of the green: the Putt button shows and GPS stays on
   STAND_BACK = 2 / 3, // yards he stands behind the ball when he taps Putt
@@ -2372,12 +2377,13 @@ function solve(noPick, quick) {
 // already there starts selected, so the first key replaces it; and the phone never records typing, so shaking it in a pocket
 // does not bring up "Undo Typing".
 let padNow = null;
-// o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, ok: the wording on the big button, clear: a label
+// o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, ok: the wording on the big button, gps: show the GPS light, clear: a label
 //       for a button that returns null, done: (number or null, side) => {} }
 function pad(o) {
   padNow = { ...o, buf: o.val == null || o.val === "" ? "" : String(o.val), fresh: true };
   $("padt").textContent = o.title;
   $("padu").textContent = o.unit || "";
+  $("paddot").hidden = !o.gps;
   $("pads").hidden = !o.side;
   $("padc").hidden = !o.clear;
   $("padc").textContent = o.clear || "";
@@ -3829,7 +3835,8 @@ function status() {
         : "No wind info yet, so shots are worked out for calm air.");
   const far = gps && !atCourse(gps.p),
     off = offHole();
-  $("gdot").className = "dot" + (gps && !far ? (gps.acc <= 15 && !off ? " g" : " y") : gpsErr || far ? "" : " y");
+  gpsLight();
+  setText("lpline", lowPower ? "Low Power Mode: on. GPS reads when the app opens and when you press GPS." : "Low Power Mode: off, or this phone doesn't show it. GPS updates by itself.");
   setText("gpsline", ball
     ? "Position: your ball. Tap GPS to go back to where you are."
     : me
@@ -3839,7 +3846,7 @@ function status() {
         : off
           ? "GPS: you are not on this hole, so shots start from the tee."
           : gps
-            ? `GPS: accurate to about ${n(gps.acc * YD)} yds.`
+            ? `GPS: accurate to about ${n(gps.acc * YD)} yds, read ${ago(gps.at || Date.now())} ago.`
             : gpsErr || "GPS: looking. Shots start from the tee until it finds you.");
   let m = "";
   toastAct = null;
@@ -3939,12 +3946,13 @@ async function weather() {
   }
 }
 
-/* Battery: nothing runs while the phone is locked or another app is up. GPS runs in short bursts, 15 s apart while
-   walking and 30 s when still, instead of all the time. The screen redraws only when something changed. */
+/* Battery: nothing runs while the phone is locked or another app is up. GPS runs in short bursts, 8 s apart, and nearly
+   all the time close to the green. In Low Power Mode it reads once when the app opens and then only when GPS is pressed.
+   The screen redraws only when something changed. */
 let watch = null,
   nextGps = 0,
   stopT = 0,
-  still = 0,
+  gpsAsked = 0, // when he pressed GPS and the reading is still coming, else 0
   tick = 0;
 const active = () => playing && !document.hidden;
 function gpsOff() {
@@ -3967,19 +3975,20 @@ function gpsBurst() {
     gpsOff();
     if (best) {
       const mv = !gps || dist(gps.p, best.p) > (nearGreen() ? 1 : 3);
-      still = mv ? 0 : still + 1;
       const first = !gps;
       gpsErr = "";
       if (mv || Math.abs(gps.acc - best.acc) > 8) {
         gps = best;
+        gps.at = Date.now();
         if (!drag) render();
-      } else gps.acc = best.acc;
+      } else {
+        gps.acc = best.acc;
+        gps.at = Date.now();
+      }
       if (first) status();
     } else status();
-    nextGps = setTimeout(
-      gpsBurst,
-      nearGreen() ? GPS_REST_NEAR_MS : still > 2 ? GPS_REST_STILL_MS : GPS_REST_MS,
-    );
+    gpsRest();
+    gpsLight();
   };
   watch = navigator.geolocation.watchPosition(
     (p) => {
@@ -3987,6 +3996,7 @@ function gpsBurst() {
       if (!best || q.acc <= best.acc + 3) best = q;
       if (!gps) {
         gps = q;
+        gps.at = Date.now();
         gpsErr = "";
         if (!drag) render();
       }
@@ -4005,6 +4015,87 @@ function gpsBurst() {
     { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
   );
   stopT = setTimeout(done, GPS_BURST_MS);
+}
+// When to read next: soon near the green, a little later elsewhere, and not until he asks in Low Power Mode.
+function gpsRest() {
+  clearTimeout(nextGps);
+  if (me || lowPower) return;
+  nextGps = setTimeout(gpsBurst, nearGreen() ? GPS_REST_NEAR_MS : GPS_REST_MS);
+}
+// The GPS button: a careful reading now, whatever the schedule.
+async function gpsAsk() {
+  const mine = (gpsAsked = Date.now()),
+    was = gps && gps.at,
+    f = await gpsFix(8000, () => {
+      if (gpsAsked === mine && !drag && !me) render();
+    });
+  if (gpsAsked !== mine) return;
+  gpsAsked = 0;
+  if (me) return gpsLight();
+  if (!drag) render();
+  if (!f)
+    say(gpsErr || (was ? `No new GPS reading. Still using the one from ${ago(was)} ago.` : "No GPS reading yet. Shots start from the tee."));
+  else if (!atCourse(f.p)) say("You are not at the course, so shots start from the tee.");
+  else if (offHole()) say("You are not on this hole, so shots start from the tee.");
+  else say(`GPS updated, good to about ${Math.max(1, n(f.acc * YD))} yds.`);
+}
+const ago = (t) => {
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  return s < 60 ? `${Math.floor(s / 5) * 5}s` : `${Math.floor(s / 60)} min`;
+};
+// What the light says: the color and a word or two. It shows how old the reading behind the numbers is, and whether it was a good one.
+function gpsState() {
+  if (me || ball) return ["o", "Placed"];
+  if (gpsAsked || (!gps && !gpsErr)) return ["p", "Reading"];
+  if (!gps) return ["", "No GPS"];
+  if (!atCourse(gps.p) || offHole()) return ["y", "From tee"];
+  if (gps.acc > GPS_WEAK_M) return ["y", `±${n(gps.acc * YD)} yds`];
+  const s = (Date.now() - (gps.at || 0)) / 1000;
+  return [s > GPS_OLD_S ? "y" : "g", s < 5 ? "Now" : ago(gps.at)];
+}
+let lightT = 0;
+function gpsLight() {
+  const [c, t] = gpsState();
+  for (const id of ["gdot", "pinlt", "paddot"]) {
+    const k = "dot" + (c ? " " + c : "");
+    if ($(id).className !== k) $(id).className = k;
+  }
+  setText("gtxt", t);
+  flushText();
+}
+/* Low Power Mode. A web page is not told about it, but iPhones draw pages at 30 frames a second instead of 60 while it is on, so the app
+   times a few frames. If a phone stops doing that, nothing is found and GPS simply keeps its normal schedule. */
+let lowPower = false,
+  powerT = 0;
+const frameMs = () =>
+  new Promise((ok) => {
+    const L = [];
+    let last = 0;
+    const f = (t) => {
+      if (document.hidden) return ok(0);
+      if (last) L.push(t - last);
+      last = t;
+      if (L.length < 20) requestAnimationFrame(f);
+      else ok(L.sort((a, b) => a - b)[10]);
+    };
+    requestAnimationFrame(f);
+  });
+async function checkPower() {
+  if (!active() || drag || oldTests()) return;
+  const slow = (ms) => ms > 27 && ms < 45;
+  let on = slow(await frameMs());
+  if (on !== lowPower && active()) {
+    await new Promise((ok) => setTimeout(ok, 700));
+    if (slow(await frameMs()) !== on || !active()) return; // a busy moment, not the mode
+    lowPower = on;
+    if (on) {
+      clearTimeout(nextGps);
+      say("Low Power Mode is on, so GPS reads only when you press GPS.");
+    } else {
+      say("Low Power Mode is off, so GPS updates by itself again.");
+      gpsBurst();
+    }
+  }
 }
 // One careful fix: listen for up to ms and average what comes in, trusting the sharper readings more. Used when a spot matters:
 // placing a putt, or standing somewhere to shoot the flag. each(best so far) runs as it settles. Returns null if nothing came.
@@ -4040,9 +4131,11 @@ function gpsFix(ms, each) {
         const m = L.length ? mean() : null;
         if (m) {
           gps = m;
+          gps.at = Date.now();
           gpsErr = "";
         }
-        if (!me) nextGps = setTimeout(gpsBurst, GPS_REST_NEAR_MS);
+        gpsRest();
+        gpsLight();
         ok(m);
       };
     id = navigator.geolocation.watchPosition(
@@ -4051,6 +4144,7 @@ function gpsFix(ms, each) {
         L.push({ p: [p.coords.latitude, p.coords.longitude], acc: Math.max(1, p.coords.accuracy) });
         const m = mean();
         gps = m;
+        gps.at = Date.now();
         gpsErr = "";
         if (each) each(m);
         if (L.length >= 4 && m.acc <= GPS_GOOD_M && Date.now() - t0 > 2500) done();
@@ -4066,11 +4160,17 @@ function gpsFix(ms, each) {
 function wake() {
   clearInterval(tick);
   seen.k = "";
+  clearInterval(lightT);
+  clearInterval(powerT);
   if (!active()) {
     gpsOff();
     clearTimeout(nextGps);
+    gpsAsked = 0;
     return;
   }
+  lightT = setInterval(gpsLight, 2500);
+  powerT = setInterval(checkPower, 30000);
+  setTimeout(checkPower, 1200);
   const w = () => {
     if ((wx.src !== "manual" && age() > 8 && Date.now() - tried > 12e4) || (wx.src === "manual" && age() > 180))
       weather();
@@ -4123,17 +4223,8 @@ $("usegps").onclick = () => {
   me = ball = null;
   if (mode === "me" || mode === "ball") mode = "target";
   render();
-  gpsBurst();
-  say(
-    gpsErr ||
-      (gps && !atCourse(gps.p)
-        ? "You are not at the course, so shots start from the tee."
-        : offHole()
-          ? "You are not on this hole, so shots start from the tee."
-          : gps
-            ? "Using your GPS position."
-            : "Looking for GPS…"),
-  );
+  gpsAsk();
+  gpsLight();
 };
 $("reset").onclick = () => {
   const had = S.pins[S.hole];
@@ -4533,6 +4624,7 @@ function askFlag() {
     unit: S.pins[S.hole] ? "from your pin" : "GPS, middle of green",
     val: $("bfl").value,
     ok: "Enter",
+    gps: true,
     done: (v) => {
       $("bfl").value = v;
       askBall();
@@ -4729,7 +4821,8 @@ function endPutt() {
   shown = "";
   view = null;
   render();
-  gpsBurst();
+  if (lowPower) gpsRest();
+  else gpsBurst();
 }
 function askPaces() {
   pad({
@@ -4817,6 +4910,14 @@ function miniMap(r) {
 $("puttb").onclick = startPutt;
 $("pclose").onclick = $("pvdone").onclick = endPutt;
 $("pdistb").onclick = askPaces;
+$("pgps").onclick = () => {
+  // read again from where he stands now; a paced distance is kept
+  pv.run++;
+  pv.state = "reading";
+  pv.acc = 0;
+  render();
+  locateBall();
+};
 $("pread").onclick = () => {
   putting = "read";
   shown = "";

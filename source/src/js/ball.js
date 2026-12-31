@@ -94,6 +94,7 @@ function askFlag() {
     unit: S.pins[S.hole] ? "from your pin" : "GPS, middle of green",
     val: $("bfl").value,
     ok: "Enter",
+    gps: true,
     done: (v) => {
       $("bfl").value = v;
       askBall();

@@ -2,12 +2,13 @@
 // already there starts selected, so the first key replaces it; and the phone never records typing, so shaking it in a pocket
 // does not bring up "Undo Typing".
 let padNow = null;
-// o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, ok: the wording on the big button, clear: a label
+// o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, ok: the wording on the big button, gps: show the GPS light, clear: a label
 //       for a button that returns null, done: (number or null, side) => {} }
 function pad(o) {
   padNow = { ...o, buf: o.val == null || o.val === "" ? "" : String(o.val), fresh: true };
   $("padt").textContent = o.title;
   $("padu").textContent = o.unit || "";
+  $("paddot").hidden = !o.gps;
   $("pads").hidden = !o.side;
   $("padc").hidden = !o.clear;
   $("padc").textContent = o.clear || "";

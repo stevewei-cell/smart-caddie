@@ -48,12 +48,13 @@ async function weather() {
   }
 }
 
-/* Battery: nothing runs while the phone is locked or another app is up. GPS runs in short bursts, 15 s apart while
-   walking and 30 s when still, instead of all the time. The screen redraws only when something changed. */
+/* Battery: nothing runs while the phone is locked or another app is up. GPS runs in short bursts, 8 s apart, and nearly
+   all the time close to the green. In Low Power Mode it reads once when the app opens and then only when GPS is pressed.
+   The screen redraws only when something changed. */
 let watch = null,
   nextGps = 0,
   stopT = 0,
-  still = 0,
+  gpsAsked = 0, // when he pressed GPS and the reading is still coming, else 0
   tick = 0;
 const active = () => playing && !document.hidden;
 function gpsOff() {
@@ -76,19 +77,20 @@ function gpsBurst() {
     gpsOff();
     if (best) {
       const mv = !gps || dist(gps.p, best.p) > (nearGreen() ? 1 : 3);
-      still = mv ? 0 : still + 1;
       const first = !gps;
       gpsErr = "";
       if (mv || Math.abs(gps.acc - best.acc) > 8) {
         gps = best;
+        gps.at = Date.now();
         if (!drag) render();
-      } else gps.acc = best.acc;
+      } else {
+        gps.acc = best.acc;
+        gps.at = Date.now();
+      }
       if (first) status();
     } else status();
-    nextGps = setTimeout(
-      gpsBurst,
-      nearGreen() ? GPS_REST_NEAR_MS : still > 2 ? GPS_REST_STILL_MS : GPS_REST_MS,
-    );
+    gpsRest();
+    gpsLight();
   };
   watch = navigator.geolocation.watchPosition(
     (p) => {
@@ -96,6 +98,7 @@ function gpsBurst() {
       if (!best || q.acc <= best.acc + 3) best = q;
       if (!gps) {
         gps = q;
+        gps.at = Date.now();
         gpsErr = "";
         if (!drag) render();
       }
@@ -114,6 +117,87 @@ function gpsBurst() {
     { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
   );
   stopT = setTimeout(done, GPS_BURST_MS);
+}
+// When to read next: soon near the green, a little later elsewhere, and not until he asks in Low Power Mode.
+function gpsRest() {
+  clearTimeout(nextGps);
+  if (me || lowPower) return;
+  nextGps = setTimeout(gpsBurst, nearGreen() ? GPS_REST_NEAR_MS : GPS_REST_MS);
+}
+// The GPS button: a careful reading now, whatever the schedule.
+async function gpsAsk() {
+  const mine = (gpsAsked = Date.now()),
+    was = gps && gps.at,
+    f = await gpsFix(8000, () => {
+      if (gpsAsked === mine && !drag && !me) render();
+    });
+  if (gpsAsked !== mine) return;
+  gpsAsked = 0;
+  if (me) return gpsLight();
+  if (!drag) render();
+  if (!f)
+    say(gpsErr || (was ? `No new GPS reading. Still using the one from ${ago(was)} ago.` : "No GPS reading yet. Shots start from the tee."));
+  else if (!atCourse(f.p)) say("You are not at the course, so shots start from the tee.");
+  else if (offHole()) say("You are not on this hole, so shots start from the tee.");
+  else say(`GPS updated, good to about ${Math.max(1, n(f.acc * YD))} yds.`);
+}
+const ago = (t) => {
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  return s < 60 ? `${Math.floor(s / 5) * 5}s` : `${Math.floor(s / 60)} min`;
+};
+// What the light says: the color and a word or two. It shows how old the reading behind the numbers is, and whether it was a good one.
+function gpsState() {
+  if (me || ball) return ["o", "Placed"];
+  if (gpsAsked || (!gps && !gpsErr)) return ["p", "Reading"];
+  if (!gps) return ["", "No GPS"];
+  if (!atCourse(gps.p) || offHole()) return ["y", "From tee"];
+  if (gps.acc > GPS_WEAK_M) return ["y", `±${n(gps.acc * YD)} yds`];
+  const s = (Date.now() - (gps.at || 0)) / 1000;
+  return [s > GPS_OLD_S ? "y" : "g", s < 5 ? "Now" : ago(gps.at)];
+}
+let lightT = 0;
+function gpsLight() {
+  const [c, t] = gpsState();
+  for (const id of ["gdot", "pinlt", "paddot"]) {
+    const k = "dot" + (c ? " " + c : "");
+    if ($(id).className !== k) $(id).className = k;
+  }
+  setText("gtxt", t);
+  flushText();
+}
+/* Low Power Mode. A web page is not told about it, but iPhones draw pages at 30 frames a second instead of 60 while it is on, so the app
+   times a few frames. If a phone stops doing that, nothing is found and GPS simply keeps its normal schedule. */
+let lowPower = false,
+  powerT = 0;
+const frameMs = () =>
+  new Promise((ok) => {
+    const L = [];
+    let last = 0;
+    const f = (t) => {
+      if (document.hidden) return ok(0);
+      if (last) L.push(t - last);
+      last = t;
+      if (L.length < 20) requestAnimationFrame(f);
+      else ok(L.sort((a, b) => a - b)[10]);
+    };
+    requestAnimationFrame(f);
+  });
+async function checkPower() {
+  if (!active() || drag || oldTests()) return;
+  const slow = (ms) => ms > 27 && ms < 45;
+  let on = slow(await frameMs());
+  if (on !== lowPower && active()) {
+    await new Promise((ok) => setTimeout(ok, 700));
+    if (slow(await frameMs()) !== on || !active()) return; // a busy moment, not the mode
+    lowPower = on;
+    if (on) {
+      clearTimeout(nextGps);
+      say("Low Power Mode is on, so GPS reads only when you press GPS.");
+    } else {
+      say("Low Power Mode is off, so GPS updates by itself again.");
+      gpsBurst();
+    }
+  }
 }
 // One careful fix: listen for up to ms and average what comes in, trusting the sharper readings more. Used when a spot matters:
 // placing a putt, or standing somewhere to shoot the flag. each(best so far) runs as it settles. Returns null if nothing came.
@@ -149,9 +233,11 @@ function gpsFix(ms, each) {
         const m = L.length ? mean() : null;
         if (m) {
           gps = m;
+          gps.at = Date.now();
           gpsErr = "";
         }
-        if (!me) nextGps = setTimeout(gpsBurst, GPS_REST_NEAR_MS);
+        gpsRest();
+        gpsLight();
         ok(m);
       };
     id = navigator.geolocation.watchPosition(
@@ -160,6 +246,7 @@ function gpsFix(ms, each) {
         L.push({ p: [p.coords.latitude, p.coords.longitude], acc: Math.max(1, p.coords.accuracy) });
         const m = mean();
         gps = m;
+        gps.at = Date.now();
         gpsErr = "";
         if (each) each(m);
         if (L.length >= 4 && m.acc <= GPS_GOOD_M && Date.now() - t0 > 2500) done();
@@ -175,11 +262,17 @@ function gpsFix(ms, each) {
 function wake() {
   clearInterval(tick);
   seen.k = "";
+  clearInterval(lightT);
+  clearInterval(powerT);
   if (!active()) {
     gpsOff();
     clearTimeout(nextGps);
+    gpsAsked = 0;
     return;
   }
+  lightT = setInterval(gpsLight, 2500);
+  powerT = setInterval(checkPower, 30000);
+  setTimeout(checkPower, 1200);
   const w = () => {
     if ((wx.src !== "manual" && age() > 8 && Date.now() - tried > 12e4) || (wx.src === "manual" && age() > 180))
       weather();

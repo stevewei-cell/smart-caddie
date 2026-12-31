@@ -369,7 +369,8 @@ function status() {
         : "No wind info yet, so shots are worked out for calm air.");
   const far = gps && !atCourse(gps.p),
     off = offHole();
-  $("gdot").className = "dot" + (gps && !far ? (gps.acc <= 15 && !off ? " g" : " y") : gpsErr || far ? "" : " y");
+  gpsLight();
+  setText("lpline", lowPower ? "Low Power Mode: on. GPS reads when the app opens and when you press GPS." : "Low Power Mode: off, or this phone doesn't show it. GPS updates by itself.");
   setText("gpsline", ball
     ? "Position: your ball. Tap GPS to go back to where you are."
     : me
@@ -379,7 +380,7 @@ function status() {
         : off
           ? "GPS: you are not on this hole, so shots start from the tee."
           : gps
-            ? `GPS: accurate to about ${n(gps.acc * YD)} yds.`
+            ? `GPS: accurate to about ${n(gps.acc * YD)} yds, read ${ago(gps.at || Date.now())} ago.`
             : gpsErr || "GPS: looking. Shots start from the tee until it finds you.");
   let m = "";
   toastAct = null;

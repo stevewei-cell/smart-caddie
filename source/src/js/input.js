@@ -34,17 +34,8 @@ $("usegps").onclick = () => {
   me = ball = null;
   if (mode === "me" || mode === "ball") mode = "target";
   render();
-  gpsBurst();
-  say(
-    gpsErr ||
-      (gps && !atCourse(gps.p)
-        ? "You are not at the course, so shots start from the tee."
-        : offHole()
-          ? "You are not on this hole, so shots start from the tee."
-          : gps
-            ? "Using your GPS position."
-            : "Looking for GPS…"),
-  );
+  gpsAsk();
+  gpsLight();
 };
 $("reset").onclick = () => {
   const had = S.pins[S.hole];

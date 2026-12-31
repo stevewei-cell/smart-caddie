@@ -37,8 +37,9 @@ const CORR = 41, // metres kept clear either side of the hole's line, for errant
 // Battery: GPS listens in short bursts, then rests
 const GPS_BURST_MS = 8000, // longest one burst listens
   GPS_GOOD_M = 6, // a fix this accurate ends the burst early
-  GPS_REST_MS = 15000, // rest between bursts while walking
-  GPS_REST_STILL_MS = 30000, // rest once you have stood still for three bursts
+  GPS_REST_MS = 8000, // rest between bursts
+  GPS_OLD_S = 20, // a reading older than this turns the GPS light amber
+  GPS_WEAK_M = 15, // so does one less certain than this
   GPS_REST_NEAR_MS = 1000, // hardly any rest this close to the green, for chips and putts
   PUTT_NEAR = 40, // yards from the middle of the green: the Putt button shows and GPS stays on
   STAND_BACK = 2 / 3, // yards he stands behind the ball when he taps Putt

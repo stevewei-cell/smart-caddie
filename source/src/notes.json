@@ -1,69 +1,98 @@
 [
- {"v": "1.6", "when": "Dec 30–31, 2026", "notes": [
-  "Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.",
-  "Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.",
-  "Calls out double breaks, and putts that go uphill then downhill or the reverse.",
-  "Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.",
-  "Pin panel moved to the right side. Tap any of the three pin numbers to change it.",
-  "Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.",
-  "Cover and Max are shown both as actual yards and as they play.",
-  "The app has its own number pad, with the old number already selected.",
-  "Only the map zooms, with a Zoom out button.",
-  "GPS stays on close to the green.",
-  "The aim line and cross are white with a dark edge, so they stand out on every map.",
-  "5 wood and 8 iron ovals lean the same way as most of your other clubs.",
-  "Kiahuna: slopes and lies on every fairway.",
-  "A course map can be updated without changing the app.",
-  "These release notes."
- ]},
- {"v": "1.5", "when": "Dec 29, 2026, updated Dec 30", "notes": [
-  "First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.",
-  "False fronts, tiers, split greens, and drop-offs beside the green.",
-  "Putting reads: aim, pace, and how far a long putt could run.",
-  "Green speed for each course, by stimp or by your own standard stroke.",
-  "Peninsula Golf & Country Club added.",
-  "Princeville Makai added, then its fairway slopes and lies.",
-  "Manage courses: pick which courses are kept on the phone for use with no signal.",
-  "Faster on the course.",
-  "Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.",
-  "Fixed false slopes at Princeville caused by small gaps in the survey."
- ]},
- {"v": "1.4", "when": "Dec 29, 2026, test page only, released in 1.5", "notes": [
-  "False fronts, tiers and split greens, found from a close-up survey of every green.",
-  "Slope arrows focused around your target.",
-  "Putting reads, with distances in paces and aim in finger widths.",
-  "Green speed for each course.",
-  "Drop-offs beside greens, and a warning when a long putt could run away."
- ]},
- {"v": "1.3", "when": "Dec 29, 2026, test page only, released in 1.5", "notes": [
-  "First trial of Peninsula Golf & Country Club, surveyed in detail.",
-  "Lies and slope arrows on all 18 of its holes.",
-  "Roll follows the slope where the ball lands.",
-  "Drag the flag freely. Practice pins last one day.",
-  "Tries again sooner when the weather can’t be reached."
- ]},
- {"v": "1.2", "when": "Dec 29, 2026, test page only, released in 1.5", "notes": [
-  "Cover and Max: how far you must carry the ball, and how far is too far.",
-  "Club choice takes that window into account."
- ]},
- {"v": "1.1", "when": "Dec 28, 2026", "notes": [
-  "Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.",
-  "Find my ball: the distance from your ball to the flag, measured from where you stand.",
-  "Green view with a 5-yard grid.",
-  "Par 3s open on the green.",
-  "Following shot: the club you would have left.",
-  "Distances shown on the map.",
-  "Kiahuna’s greens redrawn, with true middles.",
-  "3 wood removed from the suggestions."
- ]},
- {"v": "1.0", "when": "Dec 27, 2026", "notes": [
-  "First version, with Kiahuna Golf Club.",
-  "GPS distance to the target and the green, and what it plays like with wind, temperature and hills.",
-  "Suggested club and where to aim, with live wind.",
-  "Your shot pattern for each club, from your launch monitor.",
-  "Aiming in finger widths.",
-  "Your clubs, wedge swings, and handicap strokes for each hole.",
-  "Tournament mode shows distance only.",
-  "Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim."
- ]}
+ {
+  "v": "1.6",
+  "when": "Dec 30–31, 2026",
+  "notes": [
+   "Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.",
+   "Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.",
+   "Calls out double breaks, and putts that go uphill then downhill or the reverse.",
+   "Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.",
+   "Pin panel moved to the right side. Tap any of the three pin numbers to change it.",
+   "Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.",
+   "Cover and Max are shown both as actual yards and as they play.",
+   "The app has its own number pad, with the old number already selected.",
+   "Only the map zooms, with a Zoom out button.",
+   "The GPS light shows how fresh your numbers are: green is a recent, good reading, amber is over 20 seconds old or weak, red is none. Press GPS for a new reading.",
+   "GPS updates more often, and nearly all the time close to the green. In your iPhone’s Low Power Mode it reads when you open the app and then only when you press GPS.",
+   "The aim line and cross are white with a dark edge, so they stand out on every map.",
+   "5 wood and 8 iron ovals lean the same way as most of your other clubs.",
+   "Kiahuna: slopes and lies on every fairway.",
+   "A course map can be updated without changing the app.",
+   "These release notes."
+  ]
+ },
+ {
+  "v": "1.5",
+  "when": "Dec 29, 2026, updated Dec 30",
+  "notes": [
+   "First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.",
+   "False fronts, tiers, split greens, and drop-offs beside the green.",
+   "Putting reads: aim, pace, and how far a long putt could run.",
+   "Green speed for each course, by stimp or by your own standard stroke.",
+   "Peninsula Golf & Country Club added.",
+   "Princeville Makai added, then its fairway slopes and lies.",
+   "Manage courses: pick which courses are kept on the phone for use with no signal.",
+   "Faster on the course.",
+   "Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.",
+   "Fixed false slopes at Princeville caused by small gaps in the survey."
+  ]
+ },
+ {
+  "v": "1.4",
+  "when": "Dec 29, 2026, test page only, released in 1.5",
+  "notes": [
+   "False fronts, tiers and split greens, found from a close-up survey of every green.",
+   "Slope arrows focused around your target.",
+   "Putting reads, with distances in paces and aim in finger widths.",
+   "Green speed for each course.",
+   "Drop-offs beside greens, and a warning when a long putt could run away."
+  ]
+ },
+ {
+  "v": "1.3",
+  "when": "Dec 29, 2026, test page only, released in 1.5",
+  "notes": [
+   "First trial of Peninsula Golf & Country Club, surveyed in detail.",
+   "Lies and slope arrows on all 18 of its holes.",
+   "Roll follows the slope where the ball lands.",
+   "Drag the flag freely. Practice pins last one day.",
+   "Tries again sooner when the weather can’t be reached."
+  ]
+ },
+ {
+  "v": "1.2",
+  "when": "Dec 29, 2026, test page only, released in 1.5",
+  "notes": [
+   "Cover and Max: how far you must carry the ball, and how far is too far.",
+   "Club choice takes that window into account."
+  ]
+ },
+ {
+  "v": "1.1",
+  "when": "Dec 28, 2026",
+  "notes": [
+   "Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.",
+   "Find my ball: the distance from your ball to the flag, measured from where you stand.",
+   "Green view with a 5-yard grid.",
+   "Par 3s open on the green.",
+   "Following shot: the club you would have left.",
+   "Distances shown on the map.",
+   "Kiahuna’s greens redrawn, with true middles.",
+   "3 wood removed from the suggestions."
+  ]
+ },
+ {
+  "v": "1.0",
+  "when": "Dec 27, 2026",
+  "notes": [
+   "First version, with Kiahuna Golf Club.",
+   "GPS distance to the target and the green, and what it plays like with wind, temperature and hills.",
+   "Suggested club and where to aim, with live wind.",
+   "Your shot pattern for each club, from your launch monitor.",
+   "Aiming in finger widths.",
+   "Your clubs, wedge swings, and handicap strokes for each hole.",
+   "Tournament mode shows distance only.",
+   "Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim."
+  ]
+ }
 ]

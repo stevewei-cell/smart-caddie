@@ -64,7 +64,8 @@ function endPutt() {
   shown = "";
   view = null;
   render();
-  gpsBurst();
+  if (lowPower) gpsRest();
+  else gpsBurst();
 }
 function askPaces() {
   pad({
@@ -152,6 +153,14 @@ function miniMap(r) {
 $("puttb").onclick = startPutt;
 $("pclose").onclick = $("pvdone").onclick = endPutt;
 $("pdistb").onclick = askPaces;
+$("pgps").onclick = () => {
+  // read again from where he stands now; a paced distance is kept
+  pv.run++;
+  pv.state = "reading";
+  pv.acc = 0;
+  render();
+  locateBall();
+};
 $("pread").onclick = () => {
   putting = "read";
   shown = "";
