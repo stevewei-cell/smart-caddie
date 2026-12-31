@@ -49,7 +49,7 @@ async def main():
     await pg.click('#views [data-v=green]');await pg.click('#mT');await pg.wait_for_timeout(80);await show('green view');await pg.screenshot(path='out/i3.png')
     await pg.mouse.click(120,430);await show('tap in green view')
     await pg.click('#plbox');await pg.wait_for_timeout(150);await pg.screenshot(path='out/i4.png');print('SHEET',(await pg.inner_text('#dPL')).replace('\n',' ')[:620])
-    await pg.click('#dPL [data-close]');await pg.click('#gear');await pg.wait_for_timeout(100);await pg.screenshot(path='out/i5.png');await pg.click('#dMenu summary >> nth=1');await pg.fill('#cy0','231');await pg.press('#cy0','Tab');await pg.click('#dMenu summary >> nth=3');await pg.click('#tm');await pg.click('#dMenu [data-close]');await pg.wait_for_timeout(80);await show('tournament');await pg.screenshot(path='out/i6.png')
+    await pg.click('#dPL [data-close]');await pg.click('#gear');await pg.wait_for_timeout(100);await pg.screenshot(path='out/i5.png');await pg.click('#dMenu summary >> nth=1');await pg.click('#cy0');[await pg.click(f'#padg [data-k="{k}"]') for k in '231'];await pg.click('#padd');await pg.click('#dMenu summary >> nth=3');await pg.click('#tm');await pg.click('#dMenu [data-close]');await pg.wait_for_timeout(80);await show('tournament');await pg.screenshot(path='out/i6.png')
     await pg.click('#gear');await pg.click('#tm');await pg.click('#dMenu [data-close]')
     await pg.click('#info');await pg.click('#tees2 .tee >> nth=2');await pg.wait_for_timeout(100);await show('white tee')
     await pg.reload();await pg.wait_for_timeout(500);await show('after reload, still in round')

@@ -1,5 +1,7 @@
 // input.js: hole buttons, pinch-zoom, and dragging the target, aim, yourself, the pin and the ball.
 const clearShot = () => {
+  putting = "";
+  pv.run++;
   target = me = sel = ball = lock = null;
   mid = false;
 };
@@ -53,6 +55,21 @@ $("reset").onclick = () => {
   if (mode === "pin") mode = "target";
   render();
   if (had) say(mid ? "Target is the middle of the green. Tap Reset again for the pin." : "Target is the pin.");
+};
+// Only the map zooms. Safari ignores the page's own zoom settings, so pinches anywhere else are stopped here; without this a pinch that
+// starts on the buttons enlarges the whole page, and the map then swallows the pinch that would undo it.
+for (const t of ["gesturestart", "gesturechange"])
+  document.addEventListener(t, (e) => e.preventDefault(), { passive: false });
+document.addEventListener(
+  "touchmove",
+  (e) => {
+    if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+  },
+  { passive: false },
+);
+$("zout").onclick = () => {
+  shown = "";
+  render();
 };
 $("views").onclick = (e) => {
   const v = e.target.dataset.v;

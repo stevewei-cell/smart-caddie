@@ -59,11 +59,12 @@ function greenFitPoints() {
 }
 function fitGreen(r, W, Q, TOP, BOT, pt) {
   const keep = mode === "me" && !pt && view && view.z === "green" && view.hole === S.hole && !!view.pt === !!pt,
-    v = { b: keep ? view.v.b : pt ? r.b : bear(r.p, green()), o: xy(green()) },
+    place = putting === "place",
+    v = { b: place ? pv.b : keep ? view.v.b : pt ? r.b : bear(r.p, green()), o: xy(green()) },
     AV = Math.max(150, Q - TOP - BOT),
     fit0 = greenFitPoints(),
     GP = fit0.GP,
-    G = (r.t && !pt && GP.some((g) => dist(g, r.t) < 25) ? [...fit0.pts, r.t] : fit0.pts).map((p) => wrap(p, v));
+    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : r.t && !pt && GP.some((g) => dist(g, r.t) < 25) ? [...fit0.pts, r.t] : fit0.pts).map((p) => wrap(p, v));
   let l = Infinity,
     e = -Infinity,
     t = Infinity,
@@ -137,13 +138,15 @@ function draw(r) {
     z = zoom,
     TOP =
       mode === "pin"
-        ? $("pinp").offsetHeight + 34
+        ? $("ped").offsetHeight + 50
+        : putting === "place"
+          ? $("ptop").offsetHeight + 34
         : S.tour
           ? 16
           : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
-    BOT = z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
+    BOT = putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
   press("views", z);
-  const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin",
+  const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin" && putting !== "place",
     sz = z + (pt ? "p" : "");
   if (sz !== shown) {
     if (pt || shown === "greenp") view = null;
@@ -160,6 +163,7 @@ function draw(r) {
     view.z = z;
     view.hole = S.hole;
   }
+  setHidden($("zout"), zm.f === 1 && !zm.x && !zm.y);
   const { v, k } = view,
     ca = Math.cos(v.b * DEG),
     sa = Math.sin(v.b * DEG);
@@ -247,13 +251,13 @@ function draw(r) {
       far = (q) => !pp.some((b) => dist(b, q) < 2.3 * Math.max(1, 13 / ppy)),
       L = pp
         ? [...(S.full ? slopes(z, v.b, st).filter((q) => far(q[0])) : []), ...pathSlopes(pp, ppy)]
-        : S.full
+        : S.full || putting === "place"
           ? slopes(z, v.b, st)
           : r.t
             ? nearSlopes(z, r.t, v.b, ppy)
             : [],
-      small = pp ? 6.2 : !S.full && z === "green" ? fineStep(ppy) * ppy * 0.42 : 99,
-      fine = !S.full && !pp && sh && r.t,
+      small = pp ? 6.2 : !S.full && putting !== "place" && z === "green" ? fineStep(ppy) * ppy * 0.42 : 99,
+      fine = !S.full && !pp && sh && r.t && putting !== "place",
       dz = S.tour ? [] : drops();
     // pp ? a new list every time : the same list while nothing moved
     o = layer("mapRead", [frame, small, fine ? r.t : ""].join(), [COURSE, L, pp, dz, sh && greenPoly()], () => {
@@ -438,7 +442,7 @@ function draw(r) {
       : `<circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="7.5" fill="#d2391a" stroke="#fff" stroke-width="2.5"/>`;
   if (sh && set)
     o += `<ellipse id="hole" cx="${gx}" cy="${gy}" rx="5" ry="3.6" fill="#000" stroke="#fff" stroke-width="1"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#0b1f26" stroke-width="2"/><path d="M${gx} ${gy - 38}l22 7.500-22 7.500z" fill="#d2391a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
-  if (mode === "me" || mode === "ball")
+  if (mode === "me" || mode === "ball" || putting === "place")
     o += `<circle cx="${mx}" cy="${my}" r="22" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
   o += ball
     ? `<circle id="mdot" cx="${mx}" cy="${my}" r="8" fill="#fff" stroke="#0b1f26" stroke-width="2.5"/>`
@@ -450,7 +454,8 @@ function draw(r) {
     $("pdep").textContent = `Depth: ${n(sh.depth)}`;
     const f = n(sh.off);
     $("poff").textContent = set ? (f > 0 ? "+" : "") + f : "";
-    $("ppos").textContent = set ? `${n(sh.on)},${n(u)}${sh.left <= sh.right ? "L" : "R"}` : "";
+    $("pon").textContent = set ? `${n(sh.on)},` : "";
+    $("plr").textContent = set ? `${n(u)}${sh.left <= sh.right ? "L" : "R"}` : "Set pin";
   }
   const vb = `0 0 ${W} ${Q}`;
   if (painted.viewBox !== vb) box.setAttribute("viewBox", (painted.viewBox = vb));

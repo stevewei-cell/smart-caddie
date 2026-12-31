@@ -120,3 +120,8 @@ hash: phones fetch the new file when they next have a signal and use the saved o
 - Per-hole results (`path`, `greenPoly`, `greenMap`, `drops`, `slopes`, `nearSlopes`) are cached by value keys that
   include whatever they depend on (course, hole, green fix, tee, stimp). `dropCaches()` clears them on a course change.
 - Nothing runs while the page is hidden or on the start page: `wake()` alone starts and stops GPS, weather, timers.
+
+## Updating one course without touching the app
+`python3 tools/course_update.py <id> <site folder>` checks the course, then writes only `courses/<id>.json` and `courses/index.json` in that folder
+(`test/`, or the top folder for the live page). Commit and push those two files. Phones fetch the index at start and when they wake, and offer the new map
+with one tap. Test: `tests/suite/tidx.py`. The Putt steps, number pad and pin panel are tested by `tests/suite/tview.py`.

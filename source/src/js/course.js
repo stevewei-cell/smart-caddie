@@ -5,9 +5,25 @@
 // CUR    = the selected course's entry. Always set, so the start page works before any map is in memory.
 // COURSE = the selected course's full data, or null until it is loaded. Only ever one course's map is held.
 // LOADED = that data when it came from a file rather than from the page.
+// The course index comes with the page, and also as courses/index.json, so a course can be re-mapped by publishing its file and
+// that index alone. The newer of the two wins; the last one fetched is kept on the phone for the next start.
+const INDEX_KEY = KEY + "-index";
+let indexAt = +document.getElementById("course-data").dataset.at || 0;
+function takeIndex(x) {
+  if (!x || !(x.at > indexAt) || !Array.isArray(x.courses) || !x.courses.length || COURSES.some((c) => Array.isArray(c.holes)))
+    return false;
+  if (!x.courses.every((c) => c && c.id && c.name && c.v && Array.isArray(c.tees) && c.tees.length)) return false;
+  COURSES.splice(0, COURSES.length, ...x.courses);
+  indexAt = x.at;
+  if (CUR) CUR = courseEntry(CUR.id) || COURSES[0];
+  return true;
+}
+try {
+  takeIndex(JSON.parse(localStorage.getItem(INDEX_KEY) || "null"));
+} catch (e) {}
 let FB = [];
 let started = false;
-let CUR = null,
+var CUR = null,
   LOADED = null;
 const hasData = (c) => !!c && Array.isArray(c.holes),
   courseReady = () => !!COURSE && COURSE.id === CUR.id,

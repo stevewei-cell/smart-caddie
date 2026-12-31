@@ -14,11 +14,15 @@ const SIDE = 7, // yards either side of the line where sand and water count towa
     [205, 6],
     [230, 10],
   ],
-  PM = 5; // place the flag from crossed rangefinder readings only when they agree to about this many yards
+  PM = 5, // crossed rangefinder readings less certain than this many yards say what limits them
+  LINE_DEG = 25; // spots closer in angle than this, seen from the flag, count as nearly in line
 // Greens (read on a 1-yard grid, GN x GN, centred on the green's middle)
 const GN = 53,
   GH = 26,
   SPLIT = 4, // % of slope change across a crest before it is drawn as a split line
+  PAST_FT = 1, // feet past the hole a putt is paced to finish
+  FRINGE = 0.5, // the fringe is this fast compared with the green (his rule of thumb; no measured figure found)
+  LEAN = 1, // % of side or up-and-down slope a stretch of a putt needs before a change of direction is called out
   FIRM = 2, // paces too firm, for the "don't go long" putt warning
   DROP = 4, // feet the ground must fall within 10 yds of the green's edge to count as a drop-off
   BIG = 7; // feet at which a drop-off is drawn darker
@@ -35,6 +39,9 @@ const GPS_BURST_MS = 8000, // longest one burst listens
   GPS_GOOD_M = 6, // a fix this accurate ends the burst early
   GPS_REST_MS = 15000, // rest between bursts while walking
   GPS_REST_STILL_MS = 30000, // rest once you have stood still for three bursts
+  GPS_REST_NEAR_MS = 1000, // hardly any rest this close to the green, for chips and putts
+  PUTT_NEAR = 40, // yards from the middle of the green: the Putt button shows and GPS stays on
+  STAND_BACK = 2 / 3, // yards he stands behind the ball when he taps Putt
   STATUS_TICK_MS = 30000; // how often the wind's age and the dots are refreshed
 // Courses
 const USUAL_YARDS = 6300; // on a course with no Blue tee, start on the tee nearest this length
@@ -44,6 +51,7 @@ const DEFAULT_ON = ["kiahuna", "pgcc"], // shown on the start page until switche
   DOWNLOAD_FAILED = "Could not download. Check your signal and try again.",
   PAGE_KEY = "windcaddie1"; // localStorage key of the saved settings (the /test/ page adds "test")
 // =======================================================================================================
+const oldTests = () => /*OLD-TESTS*/ false; // true only in test.html unless a test turns it off: see build.py
 const $ = (i) => document.getElementById(i),
   DEG = Math.PI / 180,
   YD = 1.09361,
@@ -150,6 +158,7 @@ let COURSE,
   sel = null,
   zoom = "hole",
   drag = null,
+  putting = "", // "place" or "read" after the Putt button: see puttview.js
   last = null,
   zm = { f: 1, x: 0, y: 0 },
   shown = "",

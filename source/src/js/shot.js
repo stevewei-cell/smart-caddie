@@ -8,7 +8,7 @@ for (const [k, v] of Object.entries(SHOTS.clubs)) {
     q = v.pts.map((p) => [p[0], p[1] - m]);
   const vv = q.reduce((a, p) => a + p[0] * p[0], 0) / (N - 1),
     ss = q.reduce((a, p) => a + p[1] * p[1], 0) / (N - 1),
-    vs = q.reduce((a, p) => a + p[0] * p[1], 0) / (N - 1);
+    vs = v.tilt != null ? v.tilt * Math.sqrt(vv * ss) : q.reduce((a, p) => a + p[0] * p[1], 0) / (N - 1); // tilt: set by hand in shots.json where a few shots gave a misleading lean
   PAT[norm(k)] = {
     avg: v.avg,
     roll: v.roll || 0,
@@ -45,6 +45,11 @@ const sim = (c, cd) => {
   return { s, k, flat, roll, fin: s.carry + roll };
 }; // fin: where a full swing finishes
 
+// What a ball carrying y yards along the line from o toward t plays like, for the adjusted cover and max
+const playsAt = (o, t, y) => {
+  const b = bear(o, t);
+  return Flight.playsLike(Math.max(y, 5), cond(b, o, move(o, b, y, 0)), S.base);
+};
 // Cover and max: the safe window for a shot at the green, in yards from o along the line to t. Sand and water within SIDE yards of that
 // line count. Trouble centered before the middle of the green sets cover (its far edge); trouble beyond it sets max (its near edge).
 // With no trouble on a side, that number is just the green's edge and doesn't steer the club. lo/hi = the window after a cushion.
@@ -192,7 +197,9 @@ function solve(noPick, quick) {
     c = cond(b, p, t);
   {
     const G = greenPoly();
-    if (G && inside(p, G) && !S.tour) {
+    const on = G && inside(p, G);
+    if (on && !putting && !S.tour && !oldTests()) return { p, g, dg, t, D, b, kind, close: true, green: true };
+    if ((on || putting) && !S.tour) {
       const h = flag();
       return {
         p,
@@ -204,9 +211,12 @@ function solve(noPick, quick) {
         kind: "green",
         close: true,
         putt: ((q) => {
-          if (q && !q.none && q.path && dist(p, h) > 0.7) q.long = longSide(p, h, q);
+          if (q && !q.none && q.path && dist(p, h) > 0.7) {
+            q.long = longSide(p, h, q);
+            q.notes = puttNotes(q.path, dist(p, h));
+          }
           return q;
-        })(patch() ? putt(p, h) : null),
+        })(patch() && putting !== "place" ? putt(p, h) : null),
         ong: true,
       };
     }

@@ -1,13 +1,25 @@
 // putt.js: the line and pace of a putt, and what happens if it is hit too firm.
-// A putt, worked out backward from the hole: the ball drops with enough left to go 18 inches past, and every step back adds the friction and
+// A putt, worked out backward from the hole: the ball drops with enough left to go a foot past, and every step back adds the friction and
 // slope it fought. Turning the arrival direction until the path runs through the ball gives the start direction and speed.
+// Where the hole sits on a steep slope a ball that slow cannot hold its line, so the next firmer finish that works is used instead.
 function putt(p, h) {
+  const first = puttAt(p, h, PAST_FT);
+  if (!first.none) return first;
+  for (const ft of [1.5, 2.5, 4]) {
+    const q = puttAt(p, h, ft);
+    if (!q.none) return { ...q, firm: ft };
+  }
+  return first;
+}
+function puttAt(p, h, ft) {
   const g = 9.81,
     Y = 0.9144,
     mu = (1.829 * 1.829) / (2 * g * stimp() * 0.3048),
     D = dist(p, h) * Y,
     b0 = bear(h, p),
-    past = 0.4572,
+    past = ft * 0.3048,
+    edge = greenPoly(),
+    off = !!edge && !inside(p, edge), // putting from the fringe: longer grass slows the ball until it reaches the green
     ve = Math.sqrt(2 * mu * g * past),
     rise = elev(h) - elev(p),
     base = { ft: D / 0.3048, rise: rise * 39.37 };
@@ -27,8 +39,9 @@ function putt(p, h) {
         sy = G(move(q, b0, k, 0), move(q, b0, -k, 0)),
         v = Math.hypot(vx, vy);
       if (v < 0.08) return null;
-      vx += ((mu * g * vx) / v - ((g * 5) / 7) * sx) * dt;
-      vy += ((mu * g * vy) / v - ((g * 5) / 7) * sy) * dt;
+      const m = off && !inside(q, edge) ? mu / FRINGE : mu;
+      vx += ((m * g * vx) / v - ((g * 5) / 7) * sx) * dt;
+      vy += ((m * g * vy) / v - ((g * 5) / 7) * sy) * dt;
       const X = x + vx * dt,
         Q = y + vy * dt;
       if (Q >= D) {
@@ -65,12 +78,13 @@ function putt(p, h) {
   }
   if (!r) return { ...base, none: true };
   // the ball leaves along -v; seen from behind the ball looking at the hole, right is minus x
-  const off = D * (r.vx / r.vy),
-    plays = ((r.v * r.v) / (2 * mu * g) - past) / 0.3048;
+  const aside = D * (r.vx / r.vy),
+    plays = (r.v * r.v) / (2 * mu * g) / 0.3048 - PAST_FT; // as a stroke that rolls a foot past on the level
+  if (plays < 1) return { ...base, quick: true, none: true };
   return {
     ...base,
     plays,
-    off: off / 0.0254,
+    off: aside / 0.0254,
     path: r.P.reverse()
       .filter((q, i, A) => i % 6 === 0 || i === A.length - 1)
       .map((q) => move(h, b0, q[1] / Y, q[0] / Y)),
@@ -95,4 +109,59 @@ function longSide(p, h, q) {
     o = t.findIndex((x) => !inside(x, G)),
     past = dist(e, h);
   return past >= 5 || o >= 0 ? { path: o >= 0 ? t.slice(0, o + 3) : t, past, off: o >= 0 } : null;
+}
+// What to watch for along the way, read off the ball's own path: a double break (the ground tilts one way, then the other) and a
+// change between uphill and downhill. Each stretch must be at least a quarter of the putt and tilt LEAN percent or more; less than
+// that is beyond what the survey can be trusted for.
+function puttNotes(path, D) {
+  const N = Math.max(8, Math.round(D * 2)),
+    out = [];
+  if (D < 2.5 || path.length < 3) return out;
+  const L = [0];
+  for (let i = 1; i < path.length; i++) L.push(L[i - 1] + dist(path[i - 1], path[i]));
+  const at = (s) => {
+      let i = 1;
+      while (i < L.length - 1 && L[i] < s) i++;
+      const t = (s - L[i - 1]) / (L[i] - L[i - 1] || 1),
+        a = path[i - 1],
+        b = path[i];
+      return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    },
+    len = L[L.length - 1],
+    side = [],
+    up = [];
+  for (let i = 0; i <= N; i++) {
+    const s = (len * i) / N,
+      p = at(s),
+      b = bear(at(Math.max(0, s - 0.7)), at(Math.min(len, s + 0.7))),
+      tilt = (q, r) => ((elev(q) - elev(r)) / (2 / YD)) * 100;
+    side.push(tilt(move(p, b, 0, 1), move(p, b, 0, -1))); // + = higher on the right, so the ball goes left
+    up.push(tilt(move(p, b, 1, 0), move(p, b, -1, 0)));
+  }
+  const runs = (A) => {
+    const R = [];
+    A.forEach((v, i) => {
+      const s = v > LEAN ? 1 : v < -LEAN ? -1 : 0,
+        l = R[R.length - 1];
+      if (!s) return;
+      if (l && l.s === s) l.b = i;
+      else R.push({ s, a: i, b: i });
+    });
+    const big = R.filter((q) => q.b - q.a + 1 >= (N + 1) / 4),
+      M = [];
+    for (const q of big) if (!M.length || M[M.length - 1].s !== q.s) M.push(q);
+    return M;
+  };
+  const S1 = runs(side),
+    U = runs(up),
+    way = (s) => (s > 0 ? "left" : "right"),
+    hill = (s) => (s > 0 ? "uphill" : "downhill");
+  if (S1.length > 1) out.push(`Double break: ${S1.map((q) => way(q.s)).join(", then ")}`);
+  if (U.length > 1) {
+    const rest = 1 - (U[0].b + U[1].a) / 2 / N,
+      part = rest < 0.42 ? "the last third" : rest < 0.6 ? "the second half" : "the last two thirds",
+      t = `${hill(U[0].s)} first, then ${hill(U[1].s)} for ${part}`;
+    out.push(t[0].toUpperCase() + t.slice(1));
+  }
+  return out;
 }

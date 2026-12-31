@@ -51,8 +51,10 @@ function render() {
     $("pinb").classList.toggle("mv", on);
   }
   setHidden($("pinb"), zoom !== "green");
+  $("app").classList.toggle("pinning", mode === "pin");
   setAttr($("pinb"), "aria-pressed", mode === "pin");
   setHidden($("pinp"), mode !== "pin");
+  setHidden($("ped"), mode !== "pin");
   if (mode === "pin") pinUI();
   setText("dist", n(r.D ?? r.dg));
   const nearG = r.t && dist(r.t, r.g) < 30,
@@ -71,8 +73,13 @@ function render() {
       ? `Cover ${n(w.cover)} · Max ${n(w.max)}`
       : "No trouble in line"
     : "\u00a0");
+  // the same two numbers as they play, beside the plays-like distance
+  const adj = w && r.c && r.PL ? [n(playsAt(r.p, r.t, w.cover)), n(playsAt(r.p, r.t, w.max))] : null;
+  setText("cm2", adj ? (w.short || w.long ? `Cover ${adj[0]} · Max ${adj[1]}` : `Front ${adj[0]} · Back ${adj[1]}`) : "\u00a0");
+  const both = (x, i) => (adj && adj[i] !== n(x) ? `${n(x)}, plays ${adj[i]}` : n(x));
   sheetHTML("win", w
     ? "<h3>Safe window</h3>" +
+      (adj ? row("Total adjustment to your target", sg(n(r.PL) - n(r.D))) : "") +
       row(
         w.short === "false front"
           ? "Cover: carry past the false front"
@@ -81,7 +88,7 @@ function render() {
             : w.short
               ? `Cover: carry the ${w.short} short`
               : "Cover: front of the green",
-        n(w.cover),
+        both(w.cover, 0),
       ) +
       row(
         w.long === "tier step"
@@ -89,7 +96,7 @@ function render() {
           : w.long
             ? `Max: stop before the ${w.long} long`
             : "Max: back of the green",
-        n(w.max),
+        both(w.max, 1),
       ) +
       `<p class="m">${w.tight ? "Too tight to fit a club safely, so the suggestion is for the target only." : `The suggested club keeps ${PAD} yards clear of trouble where it can.`} Counts mapped sand and water within ${SIDE} yards of your line, plus false fronts and tier steps on greens with a close-up survey. Tiers count once the pin is set. Check a close carry with your rangefinder.</p>`
     : "");
@@ -114,8 +121,8 @@ function render() {
     sheetHTML("brk", "");
     sheetHTML("aimb", "");
     sheetHTML("alts", "");
-    setText("sl", "Suggested club");
-    setText("sg", r.close ? "Short game" : "–");
+    setText("sl", r.green ? "On the green" : "Suggested club");
+    setText("sg", r.green ? "Tap Putt" : r.close ? "Short game" : "–");
     setText("aim", "–");
     setText("fing", "");
     setText("why", "\u00a0");
@@ -259,6 +266,7 @@ function render() {
     setText("dpt", L.length ? "Drop-off: " + L.map((x) => `${x[0]} ${x[1]} ft`).join(", ") : "");
   }
   puttCard(r);
+  puttUI(r);
   flushText(); // before draw() measures the card
   draw(r);
   status();
@@ -287,7 +295,7 @@ function puttCard(r) {
     ? ft(r.D * 3) +
       (q ? (Math.abs(q.rise) < 1 ? ", about level" : `, ${inch(q.rise)} ${q.rise > 0 ? "uphill" : "downhill"}`) : "")
     : "Pin not set: using middle");
-  setText("sl", "On the green");
+  setText("sl", putting && !inside(r.p, greenPoly() || []) ? "From the fringe" : "On the green");
   setText("sg", "Putter");
   $("why").style.display = "";
   if (!q || q.none) {
@@ -322,10 +330,10 @@ function puttCard(r) {
   setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}. Hit it ${pc(Z)}`);
   setText("lie", q.long
     ? `Don't go long: ${q.long.off ? "it runs off the green" : `it runs ${n(q.long.past)} paces past`}`
-    : me || lock
+    : (me || lock) && !(putting && pv.state === "weak")
       ? ""
       : gps
-        ? `GPS is only good to ${Math.max(1, n(gps.acc))} yds: tap Me, slide to ball`
+        ? `GPS is only good to ${Math.max(1, n(gps.acc))} yds: ${putting ? "check the ball" : "tap Me, slide to ball"}`
         : "");
   sheetHTML("brk", row(
       Math.abs(q.rise) < 1 ? "About level" : `${inch(q.rise)} ${q.rise > 0 ? "uphill" : "downhill"}`,
@@ -334,7 +342,9 @@ function puttCard(r) {
     row(`Green speed, stimp ${r1(st)}`, dd(Z - L, "longer", "shorter")) +
     row("My toe stroke", pc(S.toe)));
   sheetHTML("aimb", row("Slope breaks it", a < 1 ? "none" : `${inch(a)} ${q.off > 0 ? "left" : "right"}`) +
-    `<div class="sum">${row("So aim", a < 1 ? "at the hole" : `${inch(a)} ${side}`)}</div>${a < 1 ? "" : row("In cups", cups < 1 ? "inside the cup" : String(cups)) + row("In fingers, from 2 paces behind the ball", fw)}<p class="m">A general read only. It is paced to finish about 18 inches past, and small breaks near the hole won't show.</p>`);
+    `<div class="sum">${row("So aim", a < 1 ? "at the hole" : `${inch(a)} ${side}`)}</div>${a < 1 ? "" : row("In cups", cups < 1 ? "inside the cup" : String(cups)) + row("In fingers, from 2 paces behind the ball", fw)}<p class="m">A general read only. It is paced to finish about ${n((q.firm || PAST_FT) * 12)} inches past, and small breaks near the hole won't show.</p>`);
+  const watch = [...(q.notes || []), ...(q.firm ? [`Steep at the hole: this read runs it ${pt(q.firm)} ft past`] : [])];
+  if (watch.length) setText("dpt", watch.join(". "));
   sheetHTML("alts", "");
   sheetHTML("win", "");
 }
@@ -397,6 +407,10 @@ function status() {
   if (ball) {
     m = `${n(dist(me || pos(), flag()))} yds from your ball to the ${S.pins[S.hole] ? "flag" : "middle of the green"}. Tap here to go back to GPS.`;
     toastAct = () => $("usegps").click();
+  }
+  if (newMap && !m) {
+    m = "This course's map was updated. Tap to use it now.";
+    toastAct = useNewMap;
   }
   if (say.until > Date.now()) {
     m = say.text;

@@ -34,18 +34,35 @@ function reading(D) {
   let c = null;
   if (L.length) {
     c = cross(A);
-    if (c && c.pm <= PM && c.fit < 2.2) {
+    // use the best spot whatever its accuracy, and say how good it is and what limits it
+    if (c && c.fit < 2.2) {
       const y = setPin(D, bear(pos(), c.p));
       if (y) {
         c.used = true;
         A[A.length - 1].pm = c.pm;
+        A[A.length - 1].res = c.pm <= PM ? "" : spread(A, c.p) < LINE_DEG ? "line" : "gps";
       }
     } else if (c && c.fit >= 2.2) c.bad = true;
     if (!(c && c.used)) A[A.length - 1].res = c && c.bad ? "bad" : "line";
+    if (c) c.res = A[A.length - 1].res;
   }
   save();
   return { ...x, c };
 }
+// The widest angle at the flag between any two of the spots you shot it from. Opposite sides of the flag (180°) are in line too.
+const spread = (R, p) => {
+  let w = 0;
+  for (const a of R)
+    for (const b of R) {
+      const t = Math.abs(turn(bear(p, a.o), bear(p, b.o)));
+      w = Math.max(w, Math.min(t, 180 - t));
+    }
+  return w;
+};
+const LIMIT = {
+  line: " Your spots were nearly in line, so left and right are the least sure.",
+  gps: " GPS is weak here, which limits it.",
+};
 // ---- where the flag must be, given every rangefinder reading on this hole. Each spot on the green is weighed by how well it fits
 // all the distances, allowing for GPS error. Returns the best spot and how far off it could be in its least certain direction.
 function cross(R) {
@@ -300,7 +317,7 @@ const pinAt = (D, b, typed) => {
   if (!x) say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);
   else if (x.c && x.c.used) {
     say(
-      `Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2, Math.ceil(x.c.pm))} yds. Slide it if you see better.`,
+      `Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2, Math.ceil(x.c.pm))} yds.${LIMIT[x.c.res] || ""} Slide it if you see better.`,
     );
   } else if (x.c && x.c.bad)
     say("These distances don't agree with each other. Check the numbers, or remove the pin and start again.");
@@ -334,7 +351,7 @@ function pinUI() {
     : z.pm
       ? z.slid
         ? `Placed from ${R.length} readings, then moved by you.`
-        : `Placed from ${R.length} readings, good to about ${Math.max(2, Math.ceil(z.pm))} yds.`
+        : `Placed from ${R.length} readings, good to about ${Math.max(2, Math.ceil(z.pm))} yds.${LIMIT[z.res] || ""}`
       : z.res === "bad"
         ? "Your distances don't agree. Check the numbers, or remove the pin and start again."
         : z.res === "line"
@@ -402,9 +419,71 @@ const pdTake = () => {
   if (!pdTyped) return;
   pdTyped = false;
   const v = parseFloat($("pd").value);
-  if (Number.isFinite(v)) pinAt(v, null, true);
-  render();
+  if (!Number.isFinite(v)) return render();
+  // where you stand matters as much as the distance, so take a careful fix first rather than use one that may be half a minute old
+  if (me || !here() || oldTests()) {
+    pinAt(v, null, true);
+    return render();
+  }
+  const hole = S.hole;
+  $("ped").textContent = "Checking where you stand. Hold still…";
+  gpsFix(6000).then(() => {
+    if (S.hole !== hole || mode !== "pin") return;
+    pinAt(v, null, true);
+    render();
+  });
 };
+// The three numbers under the green, as on the pro shop's pin sheet: yards from the middle, yards on, yards from the nearer side.
+function pinByNumbers(on, u, sd) {
+  const x = fromSheet(on, 0, Math.max(0, u), sd);
+  if (!x) return say("That spot could not be found on this green.");
+  S.pins = { ...S.pins, [S.hole]: x.p };
+  S.reads = { ...S.reads, [S.hole]: [] };
+  lock = null;
+  target = null;
+  mid = false;
+  sel = null;
+  save();
+  render();
+  if (x.off) say("The green is not that wide there, so the pin went to the edge.");
+}
+function askPin(what) {
+  const s = sheet(flag());
+  if (!s) return;
+  const set = !!S.pins[S.hole],
+    sd = s.left <= s.right ? "L" : "R",
+    u = n(Math.min(s.left, s.right)),
+    on = n(s.on),
+    deep = n(s.depth);
+  if (what === "off")
+    pad({
+      title: "Yards from the middle",
+      unit: "− is short of the middle",
+      val: set ? n(s.off) : "",
+      sign: "-",
+      done: (v) => pinByNumbers(v + s.depth / 2, u, sd),
+    });
+  else if (what === "on" || !set)
+    pad({
+      title: "Yards on from the front",
+      unit: `of ${deep}`,
+      val: set ? on : "",
+      done: (v) => {
+        pinByNumbers(v, set ? u : 0, set ? sd : "C");
+        if (!set) askPin("side");
+      },
+    });
+  else
+    pad({
+      title: "Yards from the side",
+      val: u,
+      side: sd,
+      done: (v, side) => pinByNumbers(s.on, v, side),
+    });
+}
+$("poff").onclick = () => askPin("off");
+$("pon").onclick = () => askPin("on");
+$("plr").onclick = () => askPin("side");
 $("pd").addEventListener("blur", pdTake);
 $("pd").addEventListener("keydown", (e) => {
   if (e.key === "Enter") $("pd").blur();

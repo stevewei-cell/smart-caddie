@@ -75,7 +75,7 @@ function gpsBurst() {
   const done = () => {
     gpsOff();
     if (best) {
-      const mv = !gps || dist(gps.p, best.p) > 3;
+      const mv = !gps || dist(gps.p, best.p) > (nearGreen() ? 1 : 3);
       still = mv ? 0 : still + 1;
       const first = !gps;
       gpsErr = "";
@@ -85,7 +85,10 @@ function gpsBurst() {
       } else gps.acc = best.acc;
       if (first) status();
     } else status();
-    nextGps = setTimeout(gpsBurst, still > 2 ? GPS_REST_STILL_MS : GPS_REST_MS);
+    nextGps = setTimeout(
+      gpsBurst,
+      nearGreen() ? GPS_REST_NEAR_MS : still > 2 ? GPS_REST_STILL_MS : GPS_REST_MS,
+    );
   };
   watch = navigator.geolocation.watchPosition(
     (p) => {
@@ -111,6 +114,61 @@ function gpsBurst() {
     { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
   );
   stopT = setTimeout(done, GPS_BURST_MS);
+}
+// One careful fix: listen for up to ms and average what comes in, trusting the sharper readings more. Used when a spot matters:
+// placing a putt, or standing somewhere to shoot the flag. each(best so far) runs as it settles. Returns null if nothing came.
+function gpsFix(ms, each) {
+  return new Promise((ok) => {
+    if (!navigator.geolocation || !active()) return ok(null);
+    gpsOff();
+    clearTimeout(nextGps);
+    const L = [],
+      t0 = Date.now();
+    let id = null,
+      timer = 0,
+      over = false;
+    const mean = () => {
+        const top = Math.min(...L.map((q) => q.acc)),
+          K = L.filter((q) => q.acc <= top * 1.6);
+        let w = 0,
+          a = 0,
+          b = 0;
+        for (const q of K) {
+          const k = 1 / q.acc ** 2;
+          w += k;
+          a += k * q.p[0];
+          b += k * q.p[1];
+        }
+        return { p: [a / w, b / w], acc: top }; // GPS errors drift slowly, so averaging is not claimed to sharpen acc
+      },
+      done = () => {
+        if (over) return;
+        over = true;
+        clearTimeout(timer);
+        navigator.geolocation.clearWatch(id);
+        const m = L.length ? mean() : null;
+        if (m) {
+          gps = m;
+          gpsErr = "";
+        }
+        if (!me) nextGps = setTimeout(gpsBurst, GPS_REST_NEAR_MS);
+        ok(m);
+      };
+    id = navigator.geolocation.watchPosition(
+      (p) => {
+        if (over) return;
+        L.push({ p: [p.coords.latitude, p.coords.longitude], acc: Math.max(1, p.coords.accuracy) });
+        const m = mean();
+        if (each) each(m);
+        if (L.length >= 4 && m.acc <= GPS_GOOD_M && Date.now() - t0 > 2500) done();
+      },
+      (e) => {
+        if (e.code === 1) done();
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
+    );
+    timer = setTimeout(done, ms);
+  });
 }
 function wake() {
   clearInterval(tick);

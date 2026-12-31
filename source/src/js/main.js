@@ -47,7 +47,10 @@ else if (midRound) {
   warm();
 }
 hashPins();
-setTimeout(syncCourses, 3000);
+setTimeout(() => {
+  checkIndex();
+  syncCourses();
+}, 1500);
 
 // Offline copy of the page itself. Not in the test build, and only where the browser allows it (https or localhost).
 if ("serviceWorker" in navigator && window.isSecureContext && !window.__t)

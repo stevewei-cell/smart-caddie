@@ -74,7 +74,7 @@ $("mB").onclick = () => {
   render();
   bf = {};
   $("bfl").value = n(dist(pos(), flag()));
-  $("bbl").value = "";
+  $("bbl").value = 60; // his usual distance to the ball when he finds it this way
   $("bfn").textContent = S.pins[S.hole]
     ? "From your pin. Type over it if you shoot it again."
     : "GPS to the middle of the green. Type over it if you shoot the flag.";

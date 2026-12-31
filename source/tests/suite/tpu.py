@@ -19,7 +19,7 @@ async def main():
     await J(pg,"loadCourse('pgcc');gps=null;S.hole=0;clearShot();render()")
     # independent forward roll with small steps from the ball, using only the answer (aim + pace)
     print(await J(pg,'''(()=>{const Y=.9144,g=9.81;let n=0,bad=[],none=0,worst=0,ms=0;for(const st of [9,10.5])for(let h=0;h<18;h++){S.speeds={pgcc:{by:'s',v:st}};S.hole=h;const f=green();for(let a=0;a<360;a+=45)for(const d of [3,7,11]){const p=move(f,a,d,0);if(!inside(p,greenPoly()))continue;const t=performance.now(),q=putt(p,f);ms=Math.max(ms,performance.now()-t);if(q.none){none++;continue}n++;
-      const mu=1.8288**2/(2*g*st*.3048),b=bear(p,f)*DEG,D=d*Y,al=b+Math.atan2(q.off*.0254,D);let v=Math.sqrt(2*mu*g*(q.plays*.3048+.4572)),vx=v*Math.sin(al),vy=v*Math.cos(al),x=0,y=0,best=1e9,bv=0;const at=(x,y)=>elev(ll([xy(p)[0]+x/Y/YD,xy(p)[1]+y/Y/YD])),hx=D*Math.sin(b),hy=D*Math.cos(b);
+      const mu=1.8288**2/(2*g*st*.3048),b=bear(p,f)*DEG,D=d*Y,al=b+Math.atan2(q.off*.0254,D);let v=Math.sqrt(2*mu*g*(q.plays*.3048+.3048)),vx=v*Math.sin(al),vy=v*Math.cos(al),x=0,y=0,best=1e9,bv=0;const at=(x,y)=>elev(ll([xy(p)[0]+x/Y/YD,xy(p)[1]+y/Y/YD])),hx=D*Math.sin(b),hy=D*Math.cos(b);
       for(let k=0;k<4000;k++){const s=Math.hypot(vx,vy);if(s<.02)break;const e=.9144,gx=(at(x+e,y)-at(x-e,y))/(2*e),gy=(at(x,y+e)-at(x,y-e))/(2*e);vx-=(mu*g*vx/s+5/7*g*gx)*.005;vy-=(mu*g*vy/s+5/7*g*gy)*.005;x+=vx*.005;y+=vy*.005;const m=Math.hypot(x-hx,y-hy);if(m<best){best=m;bv=s}}
       worst=Math.max(worst,best);if(best>.08)bad.push([h+1,a,d,(best/.0254).toFixed(1)+'in',q.plays.toFixed(0),q.off.toFixed(0)])}}S.stimp=10;return JSON.stringify({n,none,worstInches:(worst/.0254).toFixed(1),ms:ms.toFixed(0),bad:bad.length,ex:bad.slice(0,8)})})()'''))
     await b.close()

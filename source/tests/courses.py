@@ -46,7 +46,7 @@ async def main():
         if want(await saved()):return True
         await wait(300)
       return False
-    idx=json.loads(re.search(r'id="course-data">(.*?)</script>',open('dist/index.html',encoding='utf-8').read(),re.S).group(1))
+    idx=json.loads(re.search(r'id="course-data"[^>]*>(.*?)</script>',open('dist/index.html',encoding='utf-8').read(),re.S).group(1))
     V={e['id']:e['v'] for e in idx}
     check('index is light',all('holes' not in e and e['bytes']>1000 and len(e['tees'])>0 and len(e['hcp'])==18 for e in idx) and os.path.getsize('dist/index.html')<300000,os.path.getsize('dist/index.html'))
     # 1. first visit: start page from the index alone, the selected course fetched on demand, the other in the background
@@ -75,7 +75,7 @@ async def main():
     # 3. manager: list, sizes, switch off removes the saved copy and hides the course; the last one cannot go
     await pg.click('#gear');await pg.click('#toStart');await wait(150);await pg.click('#mng');await until("document.querySelectorAll('#clist .crow').length>1")
     rows=await pg.inner_text('#clist')
-    check('manager shows name, place, size and status',all(t in rows for t in ['Kiahuna Golf Club','Poipu, Kauai · 0.2 MB','0.5 MB','Saved on this phone']) and rows.count('Saved on this phone')==2,rows)
+    check('manager shows name, place, size and status',all(t in rows for t in ['Kiahuna Golf Club','Poipu, Kauai · 0.6 MB','0.5 MB','Saved on this phone']) and rows.count('Saved on this phone')==2,rows)
     before=await pg.evaluate(f"(()=>{{const s={LS};return JSON.stringify([s.speeds,s.tees,s.fixes])}})()")
     await pg.click('.sw[data-id=pgcc]');await until("document.querySelector('.sw[data-id=kiahuna]').disabled")
     check('switching the selected course off selects another',await pg.evaluate(f"{LS}.course")=='kiahuna')

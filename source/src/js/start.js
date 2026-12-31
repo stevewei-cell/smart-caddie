@@ -1,5 +1,6 @@
 // ---- Start page: pick a course and tee, then play
 function lobby() {
+  putting = "";
   playing = false;
   wake();
   $("app").hidden = true;

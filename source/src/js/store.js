@@ -106,3 +106,55 @@ async function syncCourses() {
   } catch (e) {}
   syncing = false;
 }
+// Ask for a newer course index, at start and whenever the phone wakes. If the course in play has changed, fetch it and offer it with one
+// tap, so nothing moves under you in the middle of a hole.
+let indexAsked = 0,
+  newMap = false;
+async function checkIndex() {
+  if (COURSES.some(hasData) || Date.now() - indexAsked < 60000) return;
+  indexAsked = Date.now();
+  try {
+    const stop = new AbortController(),
+      timer = setTimeout(() => stop.abort(), 8000),
+      res = await fetch("courses/index.json", { cache: "no-store", signal: stop.signal });
+    if (!res.ok) return;
+    const x = await res.json();
+    clearTimeout(timer);
+    const was = CUR.v,
+      id = CUR.id;
+    if (!takeIndex(x)) return;
+    try {
+      localStorage.setItem(INDEX_KEY, JSON.stringify(x));
+    } catch (e) {}
+    settleShown();
+    if (CUR.id !== id || CUR.v !== was) {
+      const data = await Store.download(CUR);
+      if (playing) {
+        newMap = data;
+        status();
+      } else {
+        unloadCourse();
+        LOADED = data;
+        loadCourse(CUR.id);
+      }
+    }
+    if (!playing) lobby();
+    syncCourses();
+  } catch (e) {} // no signal: what is on the phone still works
+}
+function useNewMap() {
+  const data = newMap;
+  newMap = false;
+  if (!data || data.id !== CUR.id) return;
+  const hole = S.hole;
+  unloadCourse();
+  LOADED = data;
+  loadCourse(data.id);
+  S.hole = hole;
+  view = null;
+  render();
+  say("The updated map is on.");
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && started) checkIndex();
+});
