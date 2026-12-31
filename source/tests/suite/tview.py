@@ -41,9 +41,17 @@ async def main(b):
   async def drag(p,dx,dy):
     q=json.loads(await J("JSON.stringify((()=>{const a=wrap(%s,view.v);return [(a[0]-view.x0)/view.k,(a[1]-view.y0)/view.k]})())"%p))
     await pg.mouse.move(*q);await pg.mouse.down();await pg.mouse.move(q[0]+dx/2,q[1]+dy/2);await pg.wait_for_timeout(60);await pg.mouse.move(q[0]+dx,q[1]+dy);await pg.wait_for_timeout(60);await pg.mouse.up();await pg.wait_for_timeout(80)
+  lk=lambda:pg.evaluate("[document.querySelector('#pdistb').className,!document.querySelector('#pdistl').hidden,document.querySelector('#plockt').textContent,!!document.querySelector('#lring')]")
+  ok('shown as locked',await lk()==['on',True,'Unlock',True],await lk())
+  p0=await J("JSON.stringify(me)");await pg.click('#plock');await pg.wait_for_timeout(100);ok('unlock leaves the ball there',await lk()==['',False,'Lock',False] and await J("JSON.stringify(me)")==p0)
+  await drag('me',0,40);ok('then it slides freely',abs(await J("dist(me,flag())")-9.5)>.5);await shot('l1');await pg.click('#plock');d=await J("dist(me,flag())");ok('Lock holds the distance shown, to half a pace',abs(d*2-round(d*2))<.02 and (await lk())[0]=='on',d)
+  await pg.click('#pgps');await hop("move(flag(),axis()+230,14,0)",4,7);await pg.wait_for_timeout(1200);ok('GPS changes only the direction',abs(await J("dist(me,flag())")-d)<.02,await pg.inner_text('#pgps'));await shot('l2')
+  await pg.click('#pdistb');await keys('12.5');await pg.click('#padd');await pg.wait_for_timeout(150);a=await pg.inner_text('#pdistv');await pg.click('#pread');await pg.wait_for_timeout(200);z=(a,await pg.inner_text('#dist'),await pg.inner_text('#plw'));ok('a typed 12½ shows as 12½ on both steps',z[0]=='12½ paces' and z[1].startswith('12½'),z);await pg.click('#pvback');await pg.wait_for_timeout(150)
+  await pg.click('#plock');await drag('me',0,9);await pg.click('#plock');z=(await J("pv.lock"),await pg.inner_text('#pdistv'));ok('Lock holds what it shows',z[1]==f"{z[0]:g} paces".replace('.5','½'),z)
+  await pg.click('#pdistb');ok('one way to unlock',not await pg.is_visible('#padc'));await keys('9.5');await pg.click('#padd');await pg.wait_for_timeout(150)
   b0=await J("bear(flag(),me)");v0=await J("view.k");await drag('me',60,-20);ok('slides round the pin at 9.5',abs(await J("dist(me,flag())")-9.5)<.01 and abs(await J("bear(flag(),me)")-b0)>5);ok('map holds still',abs(await J("view.k")-v0)<1e-9)
   f0=await J("JSON.stringify(flag())");await drag('flag()',-30,10);ok('flag moves',await J("JSON.stringify(flag())")!=f0);ok('ball keeps its paces',abs(await J("dist(me,flag())")-9.5)<.01);await shot('v4')
-  await pg.click('#pread');await pg.wait_for_timeout(200);ok('reading',await J("last.ong&&!!last.putt")==True,await pg.inner_text('#sugg'));await shot('v5')
+  await pg.click('#pread');await pg.wait_for_timeout(200);ok('reading',await J("last.ong&&!!last.putt")==True,await pg.inner_text('#sugg'));ok('read step says locked',await pg.inner_text('#dl')=='To hole, locked');await shot('v5')
   for t in range(0,360,40):
     await J("me=move(flag(),%d,5,0);render()"%t);z=await pg.evaluate("[...document.querySelectorAll('#minis circle')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')])");bx=await pg.evaluate("(()=>{const b=[...document.querySelectorAll('#minis path')].at(-2).getBBox();return[b.x,b.y,b.x+b.width,b.y+b.height]})()")
     ok('corner map: ball under the pin, green fits, from %d'%t,abs(z[0][0]-z[1][0])<.3 and z[1][1]>z[0][1]+5 and min(bx)>=0 and bx[2]<=92 and bx[3]<=104)

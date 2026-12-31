@@ -273,7 +273,7 @@ function render() {
 }
 function puttCard(r) {
   const on = !!r.ong;
-  setText("dl", on ? "To hole" : "To target");
+  setText("dl", on ? (putting && pv.lock ? "To hole, locked" : "To hole") : "To target");
   setHidden($("gsgo"), !on);
   if (!on) return;
   const q = r.putt,
@@ -290,7 +290,8 @@ function puttCard(r) {
           ? `${Math.round(a / 3) * 3} in`
           : `${(Math.round(a / 6) / 2).toString().replace(".5", "½").replace(/^0½/, "½")} ft`;
     };
-  setHTML("dist", big(hp(r.D * 3)));
+  const held = putting && pv.lock ? +r1(pv.lock) : 0; // locked paces are shown exactly
+  setHTML("dist", big(held || hp(r.D * 3)));
   setText("fb", S.pins[S.hole]
     ? ft(r.D * 3) +
       (q ? (Math.abs(q.rise) < 1 ? ", about level" : `, ${inch(q.rise)} ${q.rise > 0 ? "uphill" : "downhill"}`) : "")
@@ -312,7 +313,7 @@ function puttCard(r) {
     return;
   }
   const st = stimp(),
-    A = hp(q.ft),
+    A = held || hp(q.ft),
     L = hp(q.plays),
     Z = hp((q.plays * 10) / st),
     d = Z - A,

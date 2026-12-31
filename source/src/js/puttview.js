@@ -5,8 +5,10 @@
 let pv = { run: 0, state: "", acc: 0, lock: null, b: null, fit: null };
 // He stands about 2 feet behind the ball when he taps Putt, so the ball is that much nearer the flag than the phone.
 const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_BACK, 0) : p),
-  paces = (y) => {
-    const v = y < 9.75 ? Math.round(y * 2) / 2 : n(y);
+  // half paces up to 10, whole ones beyond; a locked distance is shown exactly as it is held
+  roundPaces = (y) => (y < 9.75 ? Math.round(y * 2) / 2 : n(y)),
+  paces = (y, exact) => {
+    const v = exact ? r1(y) : roundPaces(y);
     return `${String(v).replace(".5", "½").replace(/^0½/, "½")} pace${v > 1 ? "s" : ""}`;
   },
   nearGreen = () => {
@@ -72,23 +74,29 @@ function askPaces() {
     title: "Paces from the pin to your ball",
     unit: "paces of 3 feet",
     val: pv.lock || Math.round(dist(pos(), flag()) * 2) / 2,
-    clear: pv.lock ? "Use GPS distance" : "",
     done: (v) => {
-      if (v == null) {
-        pv.lock = null;
-        pv.run++;
-        pv.state = "reading";
-        render();
-        return locateBall();
-      }
       if (v < 0.5 || v > 60) return say("Enter from ½ to 60 paces.");
-      pv.lock = v;
-      me = move(flag(), bear(flag(), pos()), v, 0);
+      lockPaces(v);
       pv.fit = me;
       shown = "";
       render();
     },
   });
+}
+// Locked: the ball stays this many paces from the pin, whatever GPS says and wherever it is slid. Shown the same way everywhere: a
+// padlock beside the distance, and the dashed ring that Ball also uses for a fixed distance.
+function lockPaces(v) {
+  pv.lock = v;
+  me = move(flag(), bear(flag(), pos()), v, 0);
+}
+function toggleLock() {
+  if (pv.lock) {
+    // the ball stays where it is, free to slide. A GPS reading still under way must not pull it off
+    pv.lock = null;
+    pv.run++;
+    pv.state = "moved";
+  } else lockPaces(Math.max(0.5, roundPaces(dist(pos(), flag()))));
+  render();
 }
 // Everything on the screen that belongs to the two steps. Called by render() with the shot it worked out.
 function puttUI(r) {
@@ -104,8 +112,14 @@ function puttUI(r) {
   setHidden($("pvb"), !read);
   setHidden($("mini"), !read);
   if (!putting) return;
-  setText("pdistv", paces(dist(pos(), flag())));
-  setText("pdists", pv.lock ? "Paced. Tap to change" : "To hole. Tap to enter paces");
+  setText("pdistv", pv.lock ? paces(pv.lock, true) : paces(dist(pos(), flag())));
+  setText("pdists", pv.lock ? "Locked. Tap to change" : "To hole. Tap to enter paces");
+  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : "Slide to move the ball. Touch the flag to move the pin.");
+  $("pdistb").classList.toggle("on", !!pv.lock);
+  setHidden($("pdistl"), !pv.lock);
+  setHidden($("plk1"), !!pv.lock);
+  setHidden($("plk2"), !pv.lock);
+  setText("plockt", pv.lock ? "Unlock" : "Lock");
   const a = Math.max(1, n(pv.acc)),
     [dot, t] =
       pv.state === "reading"
@@ -113,9 +127,9 @@ function puttUI(r) {
         : pv.state === "good"
           ? [" g", `GPS is good, to about ${a} yds`]
           : pv.state === "weak"
-            ? ["", `GPS is weak, about ${a} yds. Pace it or slide the ball`]
+            ? ["", `GPS is weak, about ${a} yds. ${pv.lock ? "Slide" : "Pace it or slide"} the ball`]
             : pv.state === "moved"
-              ? [" g", pv.lock ? "Ball moved, still at your paces" : "Ball placed by you"]
+              ? [" o", pv.lock ? "Ball moved, still at your distance" : "Ball placed by you"]
               : ["", "No GPS here. Slide the ball to its spot"];
   $("pgdot").className = "dot" + dot;
   setText("pgpst", t);
@@ -154,6 +168,7 @@ function miniMap(r) {
 $("puttb").onclick = startPutt;
 $("pclose").onclick = $("pvdone").onclick = endPutt;
 $("pdistb").onclick = askPaces;
+$("plock").onclick = toggleLock;
 $("pgps").onclick = () => {
   // read again from where he stands now; a paced distance is kept
   pv.run++;

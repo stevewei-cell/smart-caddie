@@ -366,6 +366,10 @@ function draw(r) {
       R = ball.d / YD / k;
     o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0a3d4a" stroke-width="2.5" stroke-dasharray="3 6"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
   }
+  if (putting === "place" && pv.lock) {
+    const R = dist(r.p, flag()) / k;
+    o += `<circle cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><circle id="lring" cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
+  }
   if (!(sh && set)) o += `<path d="M${gx} ${gy}v-26l14 5-14 6" fill="#d2391a" stroke="#0b1f26" stroke-width="1.5"/>`;
   let hc = null,
     ha = null,

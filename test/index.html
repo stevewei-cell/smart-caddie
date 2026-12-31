@@ -48,7 +48,7 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 .placing header,.placing .rail,.placing #sugg,.reading .rail,.placing .views,.placing #slb,.placing #pinb,.reading .views,.reading #slb,.reading #pinb{display:none!important}.placing .field,.reading .field{grid-template-columns:minmax(0,1fr)}
 #ptop{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7px) 12px 7px;background:#0a3d4ae0;color:#fff;font-size:14px;text-align:center;pointer-events:none}
 #pbar{position:absolute;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:7px 10px calc(env(safe-area-inset-bottom) + 9px)}#pgps{margin:0 0 6px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}#pgps .dot{position:static;flex:none;border:1px solid #fff}
-.pbr{display:grid;grid-template-columns:1.5fr .8fr 1.1fr;gap:8px}.pbr button{min-height:56px;padding:4px 6px;font-weight:700;background:#ffffff1c;color:#fff;border-color:#ffffff59}.pbr b{display:block;font-size:24px;font-weight:800;line-height:1.1}.pbr small{color:#d3e8ea;font-size:12px;line-height:1.1;display:block;font-weight:400}.pbr #pread{background:var(--dirt);color:light-dark(#fff,#1b0a03);border:0;font-size:17px}
+.pbr{display:grid;grid-template-columns:1.7fr 1fr .9fr;gap:8px}.pbr button{min-height:56px;padding:4px 6px;font-weight:700;background:#ffffff1c;color:#fff;border-color:#ffffff59}.pbr b{display:block;font-size:24px;font-weight:800;line-height:1.1}.pbr small{color:#d3e8ea;font-size:12px;line-height:1.1;display:block;font-weight:400}.pbr #pdistb.on{background:#fff;color:#0a3d4a;border-color:#fff}.pbr #pdistb.on small{color:#3c5b64}.pbr i{display:inline-block;line-height:0}.pbr i[hidden]{display:none}.pbr svg{width:19px;height:19px}#pdistl{margin-left:7px;vertical-align:1px}#plock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}#pread{position:absolute;right:8px;bottom:calc(100% + 10px);min-height:56px;padding:0 18px;font-size:20px;font-weight:800;background:var(--dirt);color:light-dark(#fff,#1b0a03);border:2px solid #fff}
 #mini{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 62px);width:96px;height:108px;padding:1px;background:light-dark(#dfe9cb,#1a2c1e);border:2px solid #fff;box-shadow:0 0 0 1px #0b1f2655}#mini svg{width:100%;height:100%;display:block}
 #pvb{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;justify-content:space-between}#pvb[hidden]{display:none}#pvb button{font-weight:700}#pvdone{background:var(--sea);color:#fff;border-color:var(--sea);min-width:96px}
 #psh button{min-height:38px;border:0;background:none;color:inherit;font-weight:700;padding:0 4px;pointer-events:auto;text-decoration:underline dotted 1.5px;text-underline-offset:4px}#psh #poff{text-align:left;justify-self:start;min-width:44px}
@@ -108,7 +108,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <small id="ped" hidden></small>
  <button id="zout" hidden>Zoom out</button><button id="puttb" hidden>Putt</button>
  <div id="ptop" hidden>Slide to move the ball. Touch the flag to move the pin.</div>
- <div id="pbar" hidden><button id="pgps" aria-live="polite"><i class="dot" id="pgdot"></i><span id="pgpst"></span></button><div class="pbr"><button id="pdistb"><b id="pdistv"></b><small id="pdists"></small></button><button id="pclose">Close</button><button id="pread">Read putt</button></div></div>
+ <div id="pbar" hidden><button id="pgps" aria-live="polite"><i class="dot" id="pgdot"></i><span id="pgpst"></span></button><div class="pbr"><button id="pdistb"><b><span id="pdistv"></span><i id="pdistl" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i></b><small id="pdists"></small></button><button id="plock"><i id="plk1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i><i id="plk2" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V6.500a4 4 0 0 1 7.700-1.500"/></svg></i><span id="plockt">Lock</span></button><button id="pclose">Close</button></div><button id="pread">Read putt</button></div>
  <button id="mini" hidden aria-label="Whole green. Tap to move the ball or pin"><svg id="minis" viewBox="0 0 92 104"></svg></button>
  <div id="pvb" hidden><button id="pvback">Move ball or pin</button><button id="pvdone">Done</button></div></div>
 <div id="pinp" hidden><small><i class="dot" id="pinlt"></i>Yards to flag</small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="-1" aria-label="One yard closer">−</button>
@@ -154,7 +154,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <p class="m">The Rules of Golf don't allow a device to suggest a club or line for your position. Turn this on for competitions and any round you post for handicap.</p>
  <button id="fix">Save my spot as this green's middle</button> <button id="unfix">Undo</button>
  <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
-<details id="notes"><summary>Version 1.6 test <small>Release notes</small></summary><h3>1.6 <small>Dec 30–31, 2026</small></h3><ul><li>Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.</li><li>Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.</li><li>Calls out double breaks, and putts that go uphill then downhill or the reverse.</li><li>Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.</li><li>Pin panel moved to the right side. Tap any of the three pin numbers to change it.</li><li>Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.</li><li>Cover and Max are shown both as actual yards and as they play.</li><li>The app has its own number pad, with the old number already selected.</li><li>Only the map zooms, with a Zoom out button.</li><li>The GPS light shows how fresh your numbers are: green is a recent, good reading, amber is over 20 seconds old or weak, red is none. Press GPS for a new reading.</li><li>GPS updates more often, and nearly all the time close to the green. In your iPhone’s Low Power Mode it reads when you open the app and then only when you press GPS.</li><li>The aim line and cross are white with a dark edge, so they stand out on every map.</li><li>5 wood and 8 iron ovals lean the same way as most of your other clubs.</li><li>Kiahuna: slopes and lies on every fairway.</li><li>A course map can be updated without changing the app.</li><li>These release notes.</li></ul><h3>1.5 <small>Dec 29, 2026, updated Dec 30</small></h3><ul><li>First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.</li><li>False fronts, tiers, split greens, and drop-offs beside the green.</li><li>Putting reads: aim, pace, and how far a long putt could run.</li><li>Green speed for each course, by stimp or by your own standard stroke.</li><li>Peninsula Golf &amp; Country Club added.</li><li>Princeville Makai added, then its fairway slopes and lies.</li><li>Manage courses: pick which courses are kept on the phone for use with no signal.</li><li>Faster on the course.</li><li>Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.</li><li>Fixed false slopes at Princeville caused by small gaps in the survey.</li></ul><h3>1.4 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>False fronts, tiers and split greens, found from a close-up survey of every green.</li><li>Slope arrows focused around your target.</li><li>Putting reads, with distances in paces and aim in finger widths.</li><li>Green speed for each course.</li><li>Drop-offs beside greens, and a warning when a long putt could run away.</li></ul><h3>1.3 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>First trial of Peninsula Golf &amp; Country Club, surveyed in detail.</li><li>Lies and slope arrows on all 18 of its holes.</li><li>Roll follows the slope where the ball lands.</li><li>Drag the flag freely. Practice pins last one day.</li><li>Tries again sooner when the weather can’t be reached.</li></ul><h3>1.2 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>Cover and Max: how far you must carry the ball, and how far is too far.</li><li>Club choice takes that window into account.</li></ul><h3>1.1 <small>Dec 28, 2026</small></h3><ul><li>Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.</li><li>Find my ball: the distance from your ball to the flag, measured from where you stand.</li><li>Green view with a 5-yard grid.</li><li>Par 3s open on the green.</li><li>Following shot: the club you would have left.</li><li>Distances shown on the map.</li><li>Kiahuna’s greens redrawn, with true middles.</li><li>3 wood removed from the suggestions.</li></ul><h3>1.0 <small>Dec 27, 2026</small></h3><ul><li>First version, with Kiahuna Golf Club.</li><li>GPS distance to the target and the green, and what it plays like with wind, temperature and hills.</li><li>Suggested club and where to aim, with live wind.</li><li>Your shot pattern for each club, from your launch monitor.</li><li>Aiming in finger widths.</li><li>Your clubs, wedge swings, and handicap strokes for each hole.</li><li>Tournament mode shows distance only.</li><li>Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim.</li></ul></details>
+<details id="notes"><summary>Version 1.6 test <small>Release notes</small></summary><h3>1.6 <small>Dec 30–31, 2026</small></h3><ul><li>Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.</li><li>Lock the paces to the hole: a padlock and a dashed ring show the distance is held, and Unlock lets the ball slide freely again.</li><li>Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.</li><li>Calls out double breaks, and putts that go uphill then downhill or the reverse.</li><li>Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.</li><li>Pin panel moved to the right side. Tap any of the three pin numbers to change it.</li><li>Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.</li><li>Cover and Max are shown both as actual yards and as they play.</li><li>The app has its own number pad, with the old number already selected.</li><li>Only the map zooms, with a Zoom out button.</li><li>The GPS light shows how fresh your numbers are: green is a recent, good reading, amber is over 20 seconds old or weak, red is none. Press GPS for a new reading.</li><li>GPS updates more often, and nearly all the time close to the green. In your iPhone’s Low Power Mode it reads when you open the app and then only when you press GPS.</li><li>The aim line and cross are white with a dark edge, so they stand out on every map.</li><li>5 wood and 8 iron ovals lean the same way as most of your other clubs.</li><li>Kiahuna: slopes and lies on every fairway.</li><li>A course map can be updated without changing the app.</li><li>These release notes.</li></ul><h3>1.5 <small>Dec 29, 2026, updated Dec 30</small></h3><ul><li>First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.</li><li>False fronts, tiers, split greens, and drop-offs beside the green.</li><li>Putting reads: aim, pace, and how far a long putt could run.</li><li>Green speed for each course, by stimp or by your own standard stroke.</li><li>Peninsula Golf &amp; Country Club added.</li><li>Princeville Makai added, then its fairway slopes and lies.</li><li>Manage courses: pick which courses are kept on the phone for use with no signal.</li><li>Faster on the course.</li><li>Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.</li><li>Fixed false slopes at Princeville caused by small gaps in the survey.</li></ul><h3>1.4 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>False fronts, tiers and split greens, found from a close-up survey of every green.</li><li>Slope arrows focused around your target.</li><li>Putting reads, with distances in paces and aim in finger widths.</li><li>Green speed for each course.</li><li>Drop-offs beside greens, and a warning when a long putt could run away.</li></ul><h3>1.3 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>First trial of Peninsula Golf &amp; Country Club, surveyed in detail.</li><li>Lies and slope arrows on all 18 of its holes.</li><li>Roll follows the slope where the ball lands.</li><li>Drag the flag freely. Practice pins last one day.</li><li>Tries again sooner when the weather can’t be reached.</li></ul><h3>1.2 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>Cover and Max: how far you must carry the ball, and how far is too far.</li><li>Club choice takes that window into account.</li></ul><h3>1.1 <small>Dec 28, 2026</small></h3><ul><li>Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.</li><li>Find my ball: the distance from your ball to the flag, measured from where you stand.</li><li>Green view with a 5-yard grid.</li><li>Par 3s open on the green.</li><li>Following shot: the club you would have left.</li><li>Distances shown on the map.</li><li>Kiahuna’s greens redrawn, with true middles.</li><li>3 wood removed from the suggestions.</li></ul><h3>1.0 <small>Dec 27, 2026</small></h3><ul><li>First version, with Kiahuna Golf Club.</li><li>GPS distance to the target and the green, and what it plays like with wind, temperature and hills.</li><li>Suggested club and where to aim, with live wind.</li><li>Your shot pattern for each club, from your launch monitor.</li><li>Aiming in finger widths.</li><li>Your clubs, wedge swings, and handicap strokes for each hole.</li><li>Tournament mode shows distance only.</li><li>Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim.</li></ul></details>
 <p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey. Greens checked against Esri World Imagery.</p>
 <p class="m" id="gpsline"></p><p class="m" id="lpline"></p></div></dialog>
 <dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
@@ -3357,6 +3357,10 @@ function draw(r) {
       R = ball.d / YD / k;
     o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0a3d4a" stroke-width="2.5" stroke-dasharray="3 6"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
   }
+  if (putting === "place" && pv.lock) {
+    const R = dist(r.p, flag()) / k;
+    o += `<circle cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><circle id="lring" cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
+  }
   if (!(sh && set)) o += `<path d="M${gx} ${gy}v-26l14 5-14 6" fill="#d2391a" stroke="#0b1f26" stroke-width="1.5"/>`;
   let hc = null,
     ha = null,
@@ -3741,7 +3745,7 @@ function render() {
 }
 function puttCard(r) {
   const on = !!r.ong;
-  setText("dl", on ? "To hole" : "To target");
+  setText("dl", on ? (putting && pv.lock ? "To hole, locked" : "To hole") : "To target");
   setHidden($("gsgo"), !on);
   if (!on) return;
   const q = r.putt,
@@ -3758,7 +3762,8 @@ function puttCard(r) {
           ? `${Math.round(a / 3) * 3} in`
           : `${(Math.round(a / 6) / 2).toString().replace(".5", "½").replace(/^0½/, "½")} ft`;
     };
-  setHTML("dist", big(hp(r.D * 3)));
+  const held = putting && pv.lock ? +r1(pv.lock) : 0; // locked paces are shown exactly
+  setHTML("dist", big(held || hp(r.D * 3)));
   setText("fb", S.pins[S.hole]
     ? ft(r.D * 3) +
       (q ? (Math.abs(q.rise) < 1 ? ", about level" : `, ${inch(q.rise)} ${q.rise > 0 ? "uphill" : "downhill"}`) : "")
@@ -3780,7 +3785,7 @@ function puttCard(r) {
     return;
   }
   const st = stimp(),
-    A = hp(q.ft),
+    A = held || hp(q.ft),
     L = hp(q.plays),
     Z = hp((q.plays * 10) / st),
     d = Z - A,
@@ -4776,8 +4781,10 @@ document.addEventListener("visibilitychange", () => {
 let pv = { run: 0, state: "", acc: 0, lock: null, b: null, fit: null };
 // He stands about 2 feet behind the ball when he taps Putt, so the ball is that much nearer the flag than the phone.
 const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_BACK, 0) : p),
-  paces = (y) => {
-    const v = y < 9.75 ? Math.round(y * 2) / 2 : n(y);
+  // half paces up to 10, whole ones beyond; a locked distance is shown exactly as it is held
+  roundPaces = (y) => (y < 9.75 ? Math.round(y * 2) / 2 : n(y)),
+  paces = (y, exact) => {
+    const v = exact ? r1(y) : roundPaces(y);
     return `${String(v).replace(".5", "½").replace(/^0½/, "½")} pace${v > 1 ? "s" : ""}`;
   },
   nearGreen = () => {
@@ -4843,23 +4850,29 @@ function askPaces() {
     title: "Paces from the pin to your ball",
     unit: "paces of 3 feet",
     val: pv.lock || Math.round(dist(pos(), flag()) * 2) / 2,
-    clear: pv.lock ? "Use GPS distance" : "",
     done: (v) => {
-      if (v == null) {
-        pv.lock = null;
-        pv.run++;
-        pv.state = "reading";
-        render();
-        return locateBall();
-      }
       if (v < 0.5 || v > 60) return say("Enter from ½ to 60 paces.");
-      pv.lock = v;
-      me = move(flag(), bear(flag(), pos()), v, 0);
+      lockPaces(v);
       pv.fit = me;
       shown = "";
       render();
     },
   });
+}
+// Locked: the ball stays this many paces from the pin, whatever GPS says and wherever it is slid. Shown the same way everywhere: a
+// padlock beside the distance, and the dashed ring that Ball also uses for a fixed distance.
+function lockPaces(v) {
+  pv.lock = v;
+  me = move(flag(), bear(flag(), pos()), v, 0);
+}
+function toggleLock() {
+  if (pv.lock) {
+    // the ball stays where it is, free to slide. A GPS reading still under way must not pull it off
+    pv.lock = null;
+    pv.run++;
+    pv.state = "moved";
+  } else lockPaces(Math.max(0.5, roundPaces(dist(pos(), flag()))));
+  render();
 }
 // Everything on the screen that belongs to the two steps. Called by render() with the shot it worked out.
 function puttUI(r) {
@@ -4875,8 +4888,14 @@ function puttUI(r) {
   setHidden($("pvb"), !read);
   setHidden($("mini"), !read);
   if (!putting) return;
-  setText("pdistv", paces(dist(pos(), flag())));
-  setText("pdists", pv.lock ? "Paced. Tap to change" : "To hole. Tap to enter paces");
+  setText("pdistv", pv.lock ? paces(pv.lock, true) : paces(dist(pos(), flag())));
+  setText("pdists", pv.lock ? "Locked. Tap to change" : "To hole. Tap to enter paces");
+  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : "Slide to move the ball. Touch the flag to move the pin.");
+  $("pdistb").classList.toggle("on", !!pv.lock);
+  setHidden($("pdistl"), !pv.lock);
+  setHidden($("plk1"), !!pv.lock);
+  setHidden($("plk2"), !pv.lock);
+  setText("plockt", pv.lock ? "Unlock" : "Lock");
   const a = Math.max(1, n(pv.acc)),
     [dot, t] =
       pv.state === "reading"
@@ -4884,9 +4903,9 @@ function puttUI(r) {
         : pv.state === "good"
           ? [" g", `GPS is good, to about ${a} yds`]
           : pv.state === "weak"
-            ? ["", `GPS is weak, about ${a} yds. Pace it or slide the ball`]
+            ? ["", `GPS is weak, about ${a} yds. ${pv.lock ? "Slide" : "Pace it or slide"} the ball`]
             : pv.state === "moved"
-              ? [" g", pv.lock ? "Ball moved, still at your paces" : "Ball placed by you"]
+              ? [" o", pv.lock ? "Ball moved, still at your distance" : "Ball placed by you"]
               : ["", "No GPS here. Slide the ball to its spot"];
   $("pgdot").className = "dot" + dot;
   setText("pgpst", t);
@@ -4925,6 +4944,7 @@ function miniMap(r) {
 $("puttb").onclick = startPutt;
 $("pclose").onclick = $("pvdone").onclick = endPutt;
 $("pdistb").onclick = askPaces;
+$("plock").onclick = toggleLock;
 $("pgps").onclick = () => {
   // read again from where he stands now; a paced distance is kept
   pv.run++;
