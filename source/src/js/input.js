@@ -2,7 +2,8 @@
 const clearShot = () => {
   putting = "";
   pv.run++;
-  target = me = sel = ball = lock = null;
+  target = me = sel = ball = null;
+  unlock();
   mid = false;
 };
 const go = (d) => {
@@ -32,6 +33,7 @@ $("mM").onclick = () => {
 };
 $("usegps").onclick = () => {
   me = ball = null;
+  unlock();
   if (mode === "me" || mode === "ball") mode = "target";
   render();
   gpsAsk();
@@ -119,7 +121,6 @@ $("club").onchange = () => {
     if (t.n === 2) {
       if (drag) {
         if (typeof held === "function") held();
-        else if (drag === "me") me = held;
         else target = held;
         drag = null;
         render();
@@ -177,7 +178,9 @@ $("map").onclick = (e) => {
   let from = null,
     wait = 0;
   const to = (q) => {
-    me = q;
+    const h = heldNow();
+    if (h) setLock({ ...h, p: move(heldTo(h), bear(heldTo(h), q), h.d, 0) }); // he knows how far, so he only slides around
+    else me = q;
     ball = null;
     gpsOff();
     if (target && dist(target, green()) > 40) target = null;
@@ -186,7 +189,11 @@ $("map").onclick = (e) => {
   el.addEventListener("pointerdown", (e) => {
     if (mode !== "me" || !e.isPrimary || e.button) return;
     drag = "me";
-    held = me;
+    const was = [me, lock];
+    held = () => {
+      me = was[0];
+      setLock(was[1]);
+    };
     from = [e.clientX, e.clientY];
     el.setPointerCapture(e.pointerId);
   });
@@ -248,11 +255,14 @@ function onGreen(q) {
     const q = add(k.p, k.a, at(e));
     if (k.m === "pin") {
       const L = S.reads[S.hole],
+        h = heldNow(),
+        on = h && h.kind === "pin",
         w = bear(k.o, q),
-        A = L && L.length ? arc(k.o, k.d, w) : null;
+        A = on ? arc(k.o, k.d, w) : null;
       if (L && L.length) L[L.length - 1].slid = true;
-      if (!A && !(L && L.length)) {
+      if (!on) {
         S.pins = { ...S.pins, [S.hole]: onGreen(q) };
+        pinMoved();
       }
       if (A) S.pins = { ...S.pins, [S.hole]: move(k.o, clampB(w, A), k.d, 0) };
     } else {
@@ -267,10 +277,12 @@ function onGreen(q) {
       if (!S.pins[S.hole]) pinAt(dist(pos(), flag()));
       const o = pos(),
         p = flag(),
-        was = S.pins;
+        was = S.pins,
+        l0 = lock;
       k = { m: "pin", o, p, d: dist(o, p), a: at(e) };
       held = () => {
         S.pins = was;
+        setLock(l0);
       };
     } else {
       const b = ball,

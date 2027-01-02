@@ -111,7 +111,7 @@ async function syncCourses() {
 let indexAsked = 0,
   newMap = false;
 async function checkIndex() {
-  if (COURSES.some(hasData) || Date.now() - indexAsked < 60000) return;
+  if (COURSES.some(hasData) || Date.now() - indexAsked < (playing ? 2e7 : 60000)) return; // once a round
   indexAsked = Date.now();
   try {
     const stop = new AbortController(),

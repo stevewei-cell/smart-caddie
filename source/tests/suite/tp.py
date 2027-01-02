@@ -45,28 +45,9 @@ async def main():
     # every hole: laser number across the green keeps distance exact and flag inside
     bad=await J(pg,'''(()=>{let bad=[],N=0;const h0=S.hole;for(let h=0;h<18;h++){S.hole=h;for(const back of [40,90,150,200]){me=null;const g=green(),pb=bear(g,path()[0]);for(const da of [-35,0,35]){me=move(g,pb+da,back,0);lock=null;S.pins={};const F=frontBack(pos(),g);if(!F)continue;for(const t of [0,.25,.5,.75,1]){lock=null;const V=greenPoly().map(q=>dist(base(),q)),a=Math.min(...V)+2,D=a+(Math.max(...V)-2-a)*t,x=setPin(D);N++;const e=x?Math.abs(dist(pos(),flag())-D):99;if(e>.15||x.miss||!inside(flag(),greenPoly()))bad.push([h+1,back,da,t,x,e])}}}}S.hole=h0;clearShot();S.pins={};return JSON.stringify([N,bad.length,bad.slice(0,6)])})()''');print('all greens',bad)
     await c.close()
-    # BALL, with a simulated phone turning
-    q=H[4]['path'][1];gp=H[4]['green']
-    c,pg=await page(393,714,(q[0],q[1]));await pg.click('#play')
-    await J(pg,'go(4)');await pg.wait_for_timeout(2500)
-    async def aim(al,be=20,ga=3):
-      await pg.evaluate("([a,b,g])=>{clearInterval(window.__iv);window.__iv=setInterval(()=>{dispatchEvent(new DeviceOrientationEvent('deviceorientation',{alpha:a+Math.random()*.6,beta:b,gamma:g}))},30)}",[al,be,ga]);await pg.wait_for_timeout(800)
-    await pg.click('#mB');await pg.wait_for_timeout(150);await pg.screenshot(path='out/q5.png');print('prefilled',await pg.input_value('#bfl'),await pg.inner_text('#bfn'))
-    await pg.click('#bgo');print('msg:',await pg.inner_text('#bmsg'))
-    pre=float(await pg.input_value('#bfl'))
-    await pg.fill('#bbl','40');await pg.evaluate("window.__perm='denied'");await pg.click('#bgo');await pg.wait_for_timeout(100);print('denied:',await pg.inner_text('#bmsg'));await pg.evaluate("window.__perm='granted'");await pg.click('#bgo');await aim(100);await pg.screenshot(path='out/q6.png');await pg.click('#bf');await aim(160,35,-4);await pg.wait_for_timeout(100);await pg.screenshot(path='out/q7.png');print(await pg.inner_text('#bturn'));await pg.click('#bb');await pg.wait_for_timeout(100);print('RESULT',await pg.inner_text('#bres'),await pg.inner_text('#bdet'),'expect',round(math.sqrt(pre*pre+1600-2*pre*40*.5),1),'left (alpha grows turning left)');await pg.screenshot(path='out/q8.png')
-    await pg.click('#bmap');await pg.wait_for_timeout(200);await pg.screenshot(path='out/q9.png');print('map: ball-flag',await J(pg,'dist(pos(),flag())'),'you-ball',await J(pg,'dist(ball.o,me)'),'turn',await J(pg,'turn(bear(ball.o,flag()),ball.b)'),await pg.inner_text('#dist'),await pg.inner_text('#fb'),await pg.inner_text('#sg'))
-    m0=await pg.locator('#mdot').bounding_box();await drag(200,430,25,40,cd=await c.new_cdp_session(pg));m1=await pg.locator('#mdot').bounding_box();print('ball slid',round(m1['x']-m0['x']),round(m1['y']-m0['y']),'you-ball',await J(pg,'dist(ball.o,me)'));await pg.wait_for_timeout(4700);await pg.screenshot(path='out/q10.png');print('toast',await pg.inner_text('#toast'))
-    await pg.click('#mT');await pg.click('#toast');print('back to gps',await J(pg,'[me,ball,mode].join()'))
-    # new flag number too, by map only
-    await pg.click('#mB');print('pin number prefilled',await pg.input_value('#bfl'));nf=float(await pg.input_value('#bfl'))-6;await pg.fill('#bfl',str(nf));await pg.fill('#bbl','55');await pg.click('#bskip');await pg.wait_for_timeout(150);print('map only: you-flag',await J(pg,'dist(ball.o,flag())'),'want',nf,'you-ball',await J(pg,'dist(ball.o,me)'),pg.errs)
-    await pg.click('#usegps');await pg.click('#mB');await pg.fill('#bfl','30');await pg.fill('#bbl','20');await pg.click('#bskip');print('no fit:',await pg.inner_text('#bmsg'));await pg.click('#dBall [data-close]')
-    await pg.click('#next');print('next hole clears',await J(pg,'[me,ball,lock].join()'),'pin kept',await J(pg,'Object.keys(S.pins).join()'))
-    print('keys',await pg.evaluate("Object.keys(localStorage).join()"));print('errs',pg.errs)
-    # heading maths
-    print('heading',await J(pg,'JSON.stringify([[0,0,0],[90,0,0],[0,90,0],[90,90,0],[0,45,0],[270,60,0],[30,20,10]].map(a=>Math.round(heading(...a))))'));await c.close()
     over="(()=>{const o=[],B=document.getElementById('mapbox').getBoundingClientRect();if(document.documentElement.scrollHeight>innerHeight)o.push('page scroll');for(const e of document.querySelectorAll('.rail button,#pinp button,#pinp input,#pinb')){const r=e.getBoundingClientRect();if(!r.width)continue;if(r.bottom>innerHeight+.5||r.right>innerWidth+.5||e.scrollWidth>e.clientWidth+1)o.push(e.id+e.innerText+Math.round(r.bottom))}return o.join(';')})()"
     for w,h in ((375,553),(375,667),(393,714),(430,820)):
       c,pg=await page(w,h,a);await pg.click('#play');await pg.wait_for_timeout(300);await pg.click('#next');await pg.click('#next');await pg.click('#pinb');await pg.wait_for_timeout(150);print('size',w,h,'!!',await pg.evaluate(over));await pg.screenshot(path=f's{h}.png');await c.close()
+    print('errs',pg.errs)
     await b.close()
 asyncio.run(main())

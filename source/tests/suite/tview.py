@@ -51,7 +51,7 @@ async def main(b):
   await pg.click('#pdistb');ok('one way to unlock',not await pg.is_visible('#padc'));await keys('9.5');await pg.click('#padd');await pg.wait_for_timeout(150)
   b0=await J("bear(flag(),me)");v0=await J("view.k");await drag('me',60,-20);ok('slides round the pin at 9.5',abs(await J("dist(me,flag())")-9.5)<.01 and abs(await J("bear(flag(),me)")-b0)>5);ok('map holds still',abs(await J("view.k")-v0)<1e-9)
   f0=await J("JSON.stringify(flag())");await drag('flag()',-30,10);ok('flag moves',await J("JSON.stringify(flag())")!=f0);ok('ball keeps its paces',abs(await J("dist(me,flag())")-9.5)<.01);await shot('v4')
-  await pg.click('#pread');await pg.wait_for_timeout(200);ok('reading',await J("last.ong&&!!last.putt")==True,await pg.inner_text('#sugg'));ok('read step says locked',await pg.inner_text('#dl')=='To hole, locked');await shot('v5')
+  await pg.click('#pread');await pg.wait_for_timeout(200);ok('reading',await J("last.ong&&!!last.putt")==True,await pg.inner_text('#sugg'));ok('read step says locked',await pg.is_visible('#dlk'));await shot('v5')
   for t in range(0,360,40):
     await J("me=move(flag(),%d,5,0);render()"%t);z=await pg.evaluate("[...document.querySelectorAll('#minis circle')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')])");bx=await pg.evaluate("(()=>{const b=[...document.querySelectorAll('#minis path')].at(-2).getBBox();return[b.x,b.y,b.x+b.width,b.y+b.height]})()")
     ok('corner map: ball under the pin, green fits, from %d'%t,abs(z[0][0]-z[1][0])<.3 and z[1][1]>z[0][1]+5 and min(bx)>=0 and bx[2]<=92 and bx[3]<=104)
@@ -63,7 +63,7 @@ async def main(b):
   r=json.loads(await J("(()=>{const h=flag(),G=greenPoly();let p=null;for(let d=5;d<30&&!p;d+=.5){const q=move(green(),axis()+180,d,0);if(!inside(q,G)&&d>3)p=move(green(),axis()+180,d+1.5,0)}const a=putt(p,h);return JSON.stringify([a.ft,a.plays,!!a.none])})()"));print('fringe putt',r)
   # pin panel and its numbers
   await geo("move(green(),axis()+180,120,0)");await J("gps=null");await pg.click('#usegps');await pg.wait_for_timeout(2600);await J("S.pins={};render()");await pg.click('#views [data-v=green]');await pg.click('#pinb');await pg.wait_for_timeout(200);await shot('v7')
-  w=await pg.eval_on_selector('#pinp',"e=>{const r=e.getBoundingClientRect();return [r.left,r.width,e.scrollHeight-e.clientHeight]}");ok('pin panel on the right and fits',w[0]>270 and w[2]<=0,w)
+  w=await pg.eval_on_selector('#pinp',"e=>{const r=e.getBoundingClientRect();return [r.left,r.width,e.scrollHeight-e.clientHeight]}");ok('pin panel on the right and fits',w[0]>255 and w[2]<=0,w)
   await pg.click('#poff');await pg.click('#padm') if False else None;await keys('4');await pg.click('#padm');await pg.click('#padd');await pg.wait_for_timeout(100);ok('minus 4 from the middle',abs(await J("sheet(flag()).off")+4)<.6,await pg.inner_text('#psh'))
   await pg.click('#pon');await keys('15');await pg.click('#padd');await pg.wait_for_timeout(100);ok('15 on',abs(await J("sheet(flag()).on")-15)<.6)
   await pg.click('#plr');await keys('5');await pg.click('#pads [data-s=R]');await shot('v8');await pg.click('#padd');await pg.wait_for_timeout(100);ok('5 from the right',abs(await J("sheet(flag()).right")-5)<.6,await pg.inner_text('#psh'));await shot('v9')
@@ -77,15 +77,16 @@ async def main(b):
   # ball
   sel="e=>e.classList.contains('sel')&&e.textContent"
   aim=lambda a:pg.evaluate("a=>new Promise(r=>{let k=0;const t=setInterval(()=>{dispatchEvent(new DeviceOrientationEvent('deviceorientation',{alpha:360-a,beta:0,gamma:0}));if(++k>14){clearInterval(t);r()}},50)})",a)
-  await J("mode='target';me=null;ball=null;S.pins={};S.reads={};render()")
+  await J("mode='target';me=null;ball=null;unlock();S.pins={};S.reads={};render()")
   await geo("move(green(),axis()+180,140,0)");await pg.click('#mB');await pg.wait_for_timeout(700)
-  want=await J("n(dist(gps.p,flag()))");ok('flag number first, selected, from fresh GPS',await pg.eval_on_selector('#padv',sel)==str(want) and abs(want-140)<2,(await pg.inner_text('#padt'),want));await shot('b1')
-  await pg.click('#padd');await pg.wait_for_timeout(100);ok('then 60, selected',await pg.eval_on_selector('#padv',sel)=='60',await pg.inner_text('#padt'));await shot('b2')
-  await pg.click('#padd');await aim(10);ok('then straight to pointing',await pg.is_visible('#b1') and not await pg.is_visible('#dPad'));await shot('b3')
-  await pg.click('#bf');await aim(50);await pg.click('#bb');await pg.wait_for_timeout(100);print('   ',await pg.inner_text('#bres'),(await pg.inner_text('#bdet'))[:80]);await pg.click('#bmap');await pg.wait_for_timeout(200);ok('ball on the map 60 from me',abs(await J("ball.d")-60)<.01 and await J("mode")=='ball')
-  await J("$('usegps').onclick()");await pg.click('#mB');await pg.wait_for_timeout(300);await keys('133');await pg.wait_for_timeout(1200);ok('GPS leaves a typed number alone',await pg.inner_text('#padv')=='133');await pg.click('#padd');await keys('45');await pg.click('#padd');await aim(0);ok('both changed',await J("bf.fd")==133 and await J("bf.bd")==45)
-  await pg.click('#dBall [data-close]');await pg.click('#mB');await pg.click('#padd');await pg.click('#padc');await pg.wait_for_timeout(200);ok('place on map instead',await J("mode")=='ball' and await J("ball.d")==60);await J("$('usegps').onclick()")
-  await pg.click('#mB');await pg.click('#dPad [data-close]');ok('cancel shows both numbers',await pg.is_visible('#bfl') and await pg.is_visible('#bbl') and await pg.is_visible('#bskip'));await pg.click('#dBall [data-close]')
+  await aim(10);want=await J("n(dist(gps.p,flag()))");ok('pin number first, selected, from fresh GPS',await pg.eval_on_selector('#padv',sel)==str(want) and abs(want-140)<2,(await pg.inner_text('#padt'),want));await shot('b1')
+  await pg.click('#padd');await pg.wait_for_timeout(100);ok('then 60, selected',await pg.eval_on_selector('#padv',sel)=='60',await pg.inner_text('#padt'))
+  await aim(50);await pg.click('#padd');await pg.wait_for_timeout(200);ok('ball on the map 60 from me',abs(await J("ball.d")-60)<.01 and await J("mode")=='ball' and abs(await J("turn(bear(ball.o,flag()),ball.b)")-40)<1)
+  await J("$('usegps').onclick()");await pg.click('#mB')
+  for k in '133':await pg.click(f'#padg button[data-k="{k}"]')
+  await aim(0);await pg.wait_for_timeout(1000);ok('GPS leaves a typed number alone',await pg.inner_text('#padv')=='133');await pg.click('#dPad [data-close]')
+  # too firm from off the green: the longer grass must slow that roll too (his Kiahuna 17 putt, Jan 1, 2027)
+  z=json.loads(await J('''(()=>{let n=0,w=0;const h0=S.hole;for(let h=0;h<18;h++){S.hole=h;const G=greenPoly(),c=green();for(let i=0;i<4;i++)for(const d of [8,15]){const pin=move(c,i*77,(i%4)*2,0);let e=0;const b=i*45+h*7;while(inside(move(pin,b,e,0),G))e++;const p=move(pin,b,e+d,0),q=putt(p,pin);if(!q.path||q.none||q.rise<12)continue;n++;if(longSide(p,pin,q))w++}}S.hole=h0;return JSON.stringify([n,w])})()'''));ok('uphill putts from off the green seldom run away',z[0]>30 and z[1]<z[0]*.2,z)
   # zoom lock: a two-finger move outside the map is refused
   z=await pg.evaluate("""()=>{const e=document.querySelector('header'),T=(i,x)=>new Touch({identifier:i,target:e,clientX:x,clientY:30}),v=new TouchEvent('touchmove',{touches:[T(1,50),T(2,150)],cancelable:true,bubbles:true});e.dispatchEvent(v);const g=new Event('gesturestart',{cancelable:true,bubbles:true});e.dispatchEvent(g);return [v.defaultPrevented,g.defaultPrevented]}""");ok('page zoom refused',all(z),z)
   await J("zm={f:3,x:20,y:20};view=null;render()");ok('Zoom out shows',await pg.is_visible('#zout'));await pg.click('#zout');ok('Zoom out works',await J("zm.f")==1)

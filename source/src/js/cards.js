@@ -60,22 +60,25 @@ function render() {
   const nearG = r.t && dist(r.t, r.g) < 30,
     F = frontBack(r.p, r.g);
   const pinOff = S.pins[S.hole] && r.t && dist(r.t, flag()) > 1.5;
+  const h0 = heldNow(),
+    // is the number on show the one he typed?
+    mine0 = !!h0 && !r.ong && !!r.t && Math.abs(r.D - h0.d) < 0.6 && dist(r.t, heldTo(h0)) < 1.5;
+  distCell(mine0, (mine0 && dist(r.t, flag()) < 1.5 ? "To pin" : "To target") + (pinOff && nearG && !mine0 ? ` · Pin ${n(dist(r.p, flag()))}` : ""));
+  if (mine0) setText("dist", r1(h0.d));
   setText("fb", nearG
     ? F
-      ? pinOff
-        ? `F ${n(F[0])} · Pin ${n(dist(r.p, flag()))} · B ${n(F[1])}`
-        : `Front ${n(F[0])} · Back ${n(F[1])}`
+      ? `F ${n(F[0])} · M ${n(dist(r.p, green()))} · B ${n(F[1])}`
       : "On the green"
     : `${n(r.dg)} to ${S.pins[S.hole] && !mid ? "pin" : "green"}`);
   const w = r.t && !r.close && dist(r.t, r.g) < 30 ? (r.w !== undefined ? r.w : safeWindow(r.p, r.t)) : null;
-  setText("cm", w
-    ? w.short || w.long
-      ? `Cover ${n(w.cover)} · Max ${n(w.max)}`
-      : "No trouble in line"
-    : "\u00a0");
   // the same two numbers as they play, beside the plays-like distance
   const adj = w && r.c && r.PL ? [n(playsAt(r.p, r.t, w.cover)), n(playsAt(r.p, r.t, w.max))] : null;
-  setText("cm2", adj ? (w.short || w.long ? `Cover ${adj[0]} · Max ${adj[1]}` : `Front ${adj[0]} · Back ${adj[1]}`) : "\u00a0");
+  // Max above, Cover below, beside the distance. Bold when trouble sets the number; otherwise it is just the edge of the green.
+  const cmx = (k, x, on) => (w && x != null ? `<small>${k}</small>${on ? "<b>" : "<i>"}${n(x)}${on ? "</b>" : "</i>"}` : "");
+  setHTML("mx", cmx("Max", w && w.max, w && w.long));
+  setHTML("cv", cmx("Cover", w && w.cover, w && w.short));
+  setHTML("mx2", adj ? cmx("Max", adj[1], w.long) : "");
+  setHTML("cv2", adj ? cmx("Cover", adj[0], w.short) : "");
   const both = (x, i) => (adj && adj[i] !== n(x) ? `${n(x)}, plays ${adj[i]}` : n(x));
   sheetHTML("win", w
     ? "<h3>Safe window</h3>" +
@@ -271,9 +274,15 @@ function render() {
   draw(r);
   status();
 }
+// The distance box: white with a padlock while it shows a number he typed
+function distCell(on, label) {
+  setText("dl", label);
+  setHidden($("dlk"), !on);
+  $("distbox").classList.toggle("held", on);
+}
 function puttCard(r) {
   const on = !!r.ong;
-  setText("dl", on ? (putting && pv.lock ? "To hole, locked" : "To hole") : "To target");
+  if (on) distCell(putting && !!pv.lock, "To hole");
   setHidden($("gsgo"), !on);
   if (!on) return;
   const q = r.putt,
@@ -331,7 +340,7 @@ function puttCard(r) {
   setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}${q.swing >= 1 ? `, then back ${side} at the hole` : ""}. Hit it ${pc(Z)}`);
   setText("lie", q.long
     ? `Don't go long: ${q.long.off ? "it runs off the green" : `it runs ${n(q.long.past)} paces past`}`
-    : (me || lock) && !(putting && pv.state === "weak")
+    : (me || heldNow()) && !(putting && pv.state === "weak")
       ? ""
       : gps
         ? `GPS is only good to ${Math.max(1, n(gps.acc))} yds: ${putting ? "check the ball" : "tap Me, slide to ball"}`
@@ -414,16 +423,26 @@ function status() {
     m = "This course's map was updated. Tap to use it now.";
     toastAct = useNewMap;
   }
+  const doubt = !m && heldDoubt();
+  if (doubt) {
+    m = doubt;
+    toastAct = letGo;
+  }
   if (say.until > Date.now()) {
     m = say.text;
-    toastAct = null;
+    toastAct = say.act;
   }
   setText("toast", m);
   setHidden($("toast"), !m);
   flushText();
 }
-const say = (t) => {
+// act: what tapping the message does
+const say = (t, act) => {
   say.text = t;
+  say.act = () => {
+    say.until = 0;
+    act ? act() : status();
+  };
   say.until = Date.now() + 4500;
   status();
   setTimeout(() => {

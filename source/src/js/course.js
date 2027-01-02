@@ -199,8 +199,8 @@ const atCourse = (p) => dist(p, COURSE.center) < 2600,
   here = () => (gps && atCourse(gps.p) && !offHole() ? gps.p : null), // over 100 yds from this hole's line = looking at another hole
   base = () => me || here() || path()[0],
   pos = () => {
-    const p = base();
-    return lock && lock.hole === S.hole && dist(p, lock.base) < (me ? 0.5 : 10) ? lock.p : p;
+    const h = heldNow(); // held.js
+    return h ? h.p : base();
   };
 const flag = () => S.pins[S.hole] || green(),
   goal = () => (mid ? green() : flag()),

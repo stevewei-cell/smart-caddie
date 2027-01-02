@@ -23,7 +23,9 @@ function play(fresh) {
     S.pins = sheetOn() ? { ...S.sheet.pins } : {};
     S.reads = {};
   }
+  const keep = !fresh && S.lock && S.lock.hole === S.hole && Date.now() - S.lock.at < 108e5 ? S.lock : null; // 3 hours
   clearShot();
+  setLock(keep);
   zoom = opening();
   view = null;
   shown = "";

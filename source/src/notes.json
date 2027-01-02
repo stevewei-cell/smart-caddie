@@ -1,5 +1,19 @@
 [
  {
+  "v": "1.7",
+  "when": "Jan 1, 2027",
+  "notes": [
+   "A distance you type always stays. It shows in a white box with a padlock until you tap Unlock, press GPS or go to the next hole. If GPS disagrees by a lot, the app asks; it never changes your number.",
+   "Tap the big distance on the main screen to type your rangefinder number.",
+   "Max is at the top right of the distance box and Cover at the bottom right, with the front, middle and back of the green underneath.",
+   "Ball: point at the pin and press Enter, then point at your ball and press Enter. Each press takes the distance and the direction together.",
+   "Done after a putt read moves on to the next hole.",
+   "Fixed: the “don’t go long” warning on putts from off the green ignored the slow grass, so it warned about putts that would not run away.",
+   "The green stays the same size wherever the pin is.",
+   "Weather and course updates are checked less often, to save battery."
+  ]
+ },
+ {
   "v": "1.6",
   "when": "Dec 30–31, 2026",
   "notes": [

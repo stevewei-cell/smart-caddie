@@ -39,7 +39,7 @@ async function weather() {
   } catch (e) {
     if (id !== COURSE.id) return;
     $("live").textContent = "Could not reach the weather. Try again";
-    const d = Math.min(15e3 * 2 ** fails++, 12e4);
+    const d = Math.min(15e3 * 2 ** fails++, 6e5); // up to 10 minutes apart; a returning signal tries at once
     tried = Date.now() - 12e4 + d;
     again = setTimeout(() => {
       if (active() && wx.src !== "manual" && age() > 8) weather();
@@ -88,7 +88,10 @@ function gpsBurst() {
         gps.at = Date.now();
       }
       if (first) status();
-    } else status();
+    } else {
+      if (!gps && !gpsErr) gpsErr = "No GPS fix yet. Shots start from the tee.";
+      status();
+    }
     gpsRest();
     gpsLight();
   };
@@ -277,6 +280,7 @@ function wake() {
   clearInterval(lightT);
   clearInterval(powerT);
   if (!active()) {
+    if (dropFix) dropFix();
     gpsOff();
     clearTimeout(nextGps);
     gpsAsked = 0;
@@ -295,7 +299,11 @@ function wake() {
   gpsBurst();
 }
 document.addEventListener("visibilitychange", wake);
+addEventListener("online", () => {
+  if (fails && active() && wx.src !== "manual") weather();
+});
 addEventListener("pagehide", () => {
+  if (dropFix) dropFix();
   gpsOff();
   clearTimeout(nextGps);
   clearInterval(tick);

@@ -4,21 +4,25 @@
 // Tuned on PGCC, where it finds the false fronts and the tiered greens (8, 12, 14) a member named.
 let gmKey = "",
   gmVal = null;
-// Where a ball ends up after it lands at p, moving away from you fast enough to release d yards on the level.
+// Where a ball ends up after it lands at p, moving away from you fast enough to release d yards on the level of the green. Started off
+// the green, it is slowed by the longer grass until it gets there, the same as in puttAt().
 function release(p, A, d, path) {
   const g = 9.81,
     Y = 0.9144,
     mu = (1.829 * 1.829) / (2 * g * stimp() * 0.3048),
-    t = 0.04;
+    t = 0.04,
+    G = path && greenPoly(),
+    off = !!G && !inside(p, G);
   let x = 0,
     v = Math.sqrt(2 * mu * g * d * Y);
   for (let k = 0; k < (path ? 400 : 150); k++) {
     const q = Math.hypot(x, v);
     if (q < 0.06) break;
+    const m = off && !inside(p, G) ? mu / FRINGE : mu;
     const sx = (elev(move(p, A, 0, 0.7)) - elev(move(p, A, 0, -0.7))) / (1.4 * Y),
       sy = (elev(move(p, A, 0.7, 0)) - elev(move(p, A, -0.7, 0))) / (1.4 * Y);
-    x -= ((mu * g * x) / q + (5 / 7) * g * sx) * t;
-    v -= ((mu * g * v) / q + (5 / 7) * g * sy) * t;
+    x -= ((m * g * x) / q + (5 / 7) * g * sx) * t;
+    v -= ((m * g * v) / q + (5 / 7) * g * sy) * t;
     p = move(p, A, (v * t) / Y, (x * t) / Y);
     if (path) path.push(p);
   }

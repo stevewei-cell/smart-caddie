@@ -1,6 +1,6 @@
 """golden.py save|check : every number and word the player sees, over every hole of every course, in fixed calm weather."""
 from common import *
-JS=r'''(()=>{const O={},$t=i=>{const e=$(i);return e&&!e.hidden?e.textContent:''},ids=['dl','dist','fb','cm','pl','plw','plh','sl','sg','aim','fing','why','lie','dpt','brk','aimb','alts','win','pdep','poff','ppos'];
+JS=r'''(()=>{const O={},$t=i=>{const e=$(i);return e&&!e.hidden?e.textContent:''},ids=['dl','dist','fb','mx','cv','pl','plw','plh','sl','sg','aim','fing','why','lie','dpt','brk','aimb','alts','win','pdep','poff','ppos'];
 const snap=k=>{shown='';view=null;render();const c={};document.querySelectorAll('#map [class]').forEach(e=>{const a=e.getAttribute('class');c[a]=(c[a]||0)+1});O[k]={t:ids.map($t),psh:$('psh').hidden,v:view&&[view.v.b,view.k,view.x0,view.y0].map(x=>+x.toFixed(3)),c}};
 for(const C of COURSES){loadCourse(C.id);wx={speed:0,from:0,temp:70,alt:COURSE.alt,src:'manual',at:Date.now()};gps=null;S.speeds={};for(let h=0;h<COURSE.holes.length;h++){S.hole=h;S.pins={};S.full=false;S.tour=false;mode='target';clearShot();const k=C.id+(h+1);zoom='hole';snap(k+' tee');
 for(const d of [210,130,45]){clearShot();me=move(green(),axis()+180,d,3);zoom=d>200?'hole':'green';snap(k+' '+d)}S.full=true;snap(k+' full');S.full=false;

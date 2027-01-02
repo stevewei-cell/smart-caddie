@@ -17,7 +17,8 @@ const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_
   };
 function startPutt() {
   pv = { run: pv.run + 1, state: "reading", acc: 0, lock: null, b: axis(), fit: null };
-  target = sel = ball = lock = null;
+  target = sel = ball = null;
+  unlock();
   mid = false;
   putting = "place";
   mode = "putt";
@@ -114,7 +115,7 @@ function puttUI(r) {
   if (!putting) return;
   setText("pdistv", pv.lock ? paces(pv.lock, true) : paces(dist(pos(), flag())));
   setText("pdists", pv.lock ? "Locked. Tap to change" : "To hole. Tap to enter paces");
-  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : "Slide to move the ball. Touch the flag to move the pin.");
+  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : "Slide to move the ball. Touch the pin to move it.");
   $("pdistb").classList.toggle("on", !!pv.lock);
   setHidden($("pdistl"), !pv.lock);
   setHidden($("plk1"), !!pv.lock);
@@ -166,7 +167,15 @@ function miniMap(r) {
   if (miniMap.m !== m) $("minis").innerHTML = miniMap.m = m;
 }
 $("puttb").onclick = startPutt;
-$("pclose").onclick = $("pvdone").onclick = endPutt;
+$("pclose").onclick = endPutt;
+// Done with the read: on to the next hole, with a way back for a moment. The last hole stays put.
+$("pvdone").onclick = () => {
+  endPutt();
+  const was = S.hole;
+  if (was === N() - 1) return say("That was the last hole.");
+  go(1);
+  say(`Hole ${was + 2}. Tap here to go back to hole ${was + 1}.`, () => go(-1));
+};
 $("pdistb").onclick = askPaces;
 $("plock").onclick = toggleLock;
 $("pgps").onclick = () => {

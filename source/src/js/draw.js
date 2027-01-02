@@ -64,7 +64,7 @@ function fitGreen(r, W, Q, TOP, BOT, pt) {
     AV = Math.max(150, Q - TOP - BOT),
     fit0 = greenFitPoints(),
     GP = fit0.GP,
-    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : r.t && !pt && GP.some((g) => dist(g, r.t) < 25) ? [...fit0.pts, r.t] : fit0.pts).map((p) => wrap(p, v));
+    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : fit0.pts).map((p) => wrap(p, v));
   let l = Infinity,
     e = -Infinity,
     t = Infinity,
@@ -75,14 +75,9 @@ function fitGreen(r, W, Q, TOP, BOT, pt) {
     if (a[1] < t) t = a[1];
     if (a[1] > f) f = a[1];
   }
-  // show the aim cross too, unless that would shrink the green much
-  const A0 = r.aim && !pt ? wrap(r.aim, v) : null,
-    k0 = Math.max(24 / W, (e - l + 4) / W, (f - t + 4) / AV),
-    l2 = A0 ? Math.min(l, A0[0] - 2) : l,
-    e2 = A0 ? Math.max(e, A0[0] + 2) : e,
-    fit = (e2 - l2 + 4) / W < k0 * 1.2,
-    k = fit ? Math.max(k0, (e2 - l2 + 4) / W) : k0,
-    x = fit ? (l2 + e2) / 2 : (l + e) / 2,
+  // the same size wherever the pin and the aim are, so the green doesn't jump about as they move
+  const k = Math.max(24 / W, (e - l + 4) / W, (f - t + 4) / AV),
+    x = (l + e) / 2,
     y = (t + f) / 2;
   const fitted = { v, k, x0: x - (W * k) / 2, y0: y - (TOP + (Q - TOP - BOT) / 2) * k, pt };
   if (pt) {
@@ -353,18 +348,28 @@ function draw(r) {
   if (mode === "pin") {
     const O = pos(),
       D = dist(O, flag());
-    for (const A of (S.reads[S.hole] || []).length ? arcs(O, D) : []) {
+    for (const A of heldNow() && heldNow().kind === "pin" ? arcs(O, D) : []) {
       const w = (turn(A[0], A[1]) + 360) % 360,
         q = [];
       for (let i = 0; i <= 24; i++) q.push(J(P(move(O, A[0] + (w * i) / 24, D, 0))));
-      o += `<path d="M${q.join("L")}" fill="none" stroke="#0b1f26" stroke-width="7" stroke-linecap="round" stroke-opacity=".35"/><path d="M${q.join("L")}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
+      o += `<path d="M${q.join("L")}" fill="none" stroke="#0b1f26" stroke-width="5" stroke-opacity=".7" stroke-dasharray="7 7"/><path d="M${q.join("L")}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
     }
     o += `<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
   }
   if (ball) {
     const [ox, oy] = P(ball.o),
       R = ball.d / YD / k;
-    o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0a3d4a" stroke-width="2.5" stroke-dasharray="3 6"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
+    o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
+  }
+  const hl = heldNow();
+  if (hl && mode !== "pin" && !putting && !S.tour && !(hl.kind === "pin" && mode !== "me")) {
+    // a short piece of the ring he is held on, or half of it while he slides himself around
+    const c = heldTo(hl),
+      b = bear(c, hl.p),
+      w = mode === "me" ? 90 : Math.min(60, 25 / hl.d / DEG),
+      q = [];
+    for (let i = -24; i <= 24; i++) q.push(J(P(move(c, b + (w * i) / 24, hl.d, 0))));
+    o += `<path d="M${q.join("L")}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><path id="hring" d="M${q.join("L")}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
   }
   if (putting === "place" && pv.lock) {
     const R = dist(r.p, flag()) / k;
