@@ -51,7 +51,7 @@ function render() {
     setAttr($("slb"), "aria-pressed", S.full);
     $("pinb").classList.toggle("mv", on);
   }
-  setHidden($("pinb"), zoom !== "green");
+  setHidden($("pinb"), (zoom !== "green" && oldTests()) || mode === "find");
   $("app").classList.toggle("pinning", mode === "pin");
   setAttr($("pinb"), "aria-pressed", mode === "pin");
   setHidden($("pinp"), mode !== "pin");

@@ -24,9 +24,7 @@ async def main():
     F=await J(pg,'frontBack(pos(),green())');D=round((F[0]+F[1])/2)-5
     await pg.fill('#pd',str(D));await pg.press('#pd','Enter');await pg.wait_for_timeout(100);print('typed',D,'->',await J(pg,'dist(pos(),flag())'),await pg.inner_text('#dist'))
     for t in ('Left','Right'):
-      await pg.click(f'.eq >> text={t}');print(t,await pg.inner_text('#ped'),'| inside',await J(pg,'inside(flag(),greenPoly())'))
-    for _ in range(3): await pg.click('[data-f=".5"]')
-    print('fingers',await pg.inner_text('#pf'),await pg.inner_text('#ped'),'yd in from side',await J(pg,'dist(pos(),flag())*Math.tan(turn(bear(pos(),flag()),sides(pos())[1])*DEG)'))
+      await pg.click('#pinp [data-t="%s"]'%('.17' if t=='Left' else '.83'));print(t,await pg.inner_text('#ped'),'| inside',await J(pg,'inside(flag(),greenPoly())'))
     bx=await pg.locator('#pdot').bounding_box();cd=await c.new_cdp_session(pg)
     async def drag(x,y,dx,dy,k=8,cd=cd):
       T=lambda t,pts:cd.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':pts})

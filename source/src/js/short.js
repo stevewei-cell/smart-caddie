@@ -17,6 +17,11 @@ const SHORT_MAX = 50, // yards: closer than this, and off the green, is the shor
   KNOWN = 0.03, // strokes another club must save before it is suggested over the 54°, the one he chips with
   // putts to hole out from so many feet, for a player around a 10 handicap
   PUTTS = [[0, 1], [3, 1.08], [5, 1.3], [8, 1.55], [10, 1.65], [15, 1.82], [20, 1.92], [30, 2.06], [40, 2.17], [60, 2.38], [90, 2.7]];
+// How close players usually finish, in feet. By distance in yards: scratch players from the rough (Arccos; under 10 and over 40 yards are
+// filled in). By handicap: the average from inside 50 yards (Shot Scope), used to scale that.
+const CLOSE = [[0, 2], [5, 4], [10, 6.1], [15, 7.8], [20, 10], [25, 12.5], [30, 15.2], [35, 16.5], [40, 17.7], [50, 20]],
+  CLOSE_HCP = [[0, 10.6], [5, 13.2], [10, 14.8], [15, 17.8], [20, 19.5], [25, 22.5]],
+  usualFt = (D) => (curve(CLOSE, D) * curve(CLOSE_HCP, Math.max(0, S.hi))) / CLOSE_HCP[0][1];
 const curve = (T, x) => {
     for (let i = 1; i < T.length; i++)
       if (x <= T[i][0]) return T[i - 1][1] + ((T[i][1] - T[i - 1][1]) * (x - T[i - 1][0])) / (T[i][0] - T[i - 1][0]);
@@ -170,7 +175,11 @@ function shortCard(r) {
     ft = (x) => `${Math.max(1, n(x * 3))} ft`,
     off = Math.abs(s.off * 3),
     side = s.off > 0 ? "right" : "left",
-    name = (x) => `${x.club} ${x.kind}`;
+    name = (x) => `${x.club} ${x.kind}`,
+    // a warning only when no shot at all can be expected to stop as close as his handicap usually gets from here
+    usual = usualFt(r.dg),
+    bestFt = Math.min(...r.short.all.map((x) => x.leave)) * 3,
+    hard = bestFt > usual;
   for (const [k, x] of [["chip", chip], ["pitch", pitch]]) {
     const e = $("sh" + k);
     setHidden(e, !x);
@@ -186,7 +195,7 @@ function shortCard(r) {
   const climb = ((elev(s.land) - elev(r.p)) * YD) * (s.kind === "pitch" ? 1 : 1.6);
   setText("fing", Math.abs(climb) >= 1 ? `Fly it like ${n(s.carry + climb)}` : "");
   const d = other ? other.strokes - s.strokes : 0;
-  setText("why", `Releases like a ${paces(Math.max(0.5, s.like)).replace(/ paces?/, "")}-pace putt.` + (s.leave > 1.5 ? ` Hard to get close: it stops about ${ft(s.leave)} away.` : ""));
+  setText("why", `Releases like a ${paces(Math.max(0.5, s.like)).replace(/ paces?/, "")}-pace putt.` + (hard ? ` Hard to get close: about ${ft(bestFt / 3)} away is the best there is.` : ""));
   setText("lie", !other
     ? ""
     : Math.abs(d) < 0.05
@@ -198,7 +207,7 @@ function shortCard(r) {
   sheetHTML("win", "");
   sheetHTML("aimb", "");
   setText("plh", "Chip or pitch");
-  sheetHTML("brk", row("Lands", `${pc(s.carry)} away`) + row("Rolls", `${pc(s.roll)} to the pin`) + row("Releases like", `a level ${paces(Math.max(0.5, s.like)).replace(/ paces?/, "")}-pace putt`) + row("Starts toward", off < 0.75 ? "the pin" : `${n(off)} ft ${side} of it`));
+  sheetHTML("brk", row("Lands", `${pc(s.carry)} away`) + row("Rolls", `${pc(s.roll)} to the pin`) + row("Releases like", `a level ${paces(Math.max(0.5, s.like)).replace(/ paces?/, "")}-pace putt`) + row(`Usual for a ${hiText()} handicap from here`, `${n(usual)} ft away`) + row("Starts toward", off < 0.75 ? "the pin" : `${n(off)} ft ${side} of it`));
   sheetHTML("alts", r.short.all.map((x) => row(`${esc(name(x))}: ${x.leave > 4 ? "runs too far" : `carry ${n(x.carry)}, roll ${n(x.roll)}`}`, `${(x.strokes + 1).toFixed(2)} strokes`)).join("") +
     `<p class="m">Strokes to finish the hole, averaged over your usual small misses. This is an estimate: it allows for the slope and speed of the green, but not for your lie, the grass or the wind. Set how much each club rolls in the menu, under My clubs.</p>`);
 }

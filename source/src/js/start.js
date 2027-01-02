@@ -24,6 +24,7 @@ function play(fresh) {
     S.reads = {};
     S.numbers = {};
     S.chose = {};
+  S.hold = {};
   }
   const keep = !fresh && S.lock && S.lock.hole === S.hole && Date.now() - S.lock.at < 108e5 ? S.lock : null; // 3 hours
   clearShot();
@@ -61,6 +62,7 @@ function showCourse(id) {
   S.reads = {};
   S.numbers = {};
   S.chose = {};
+  S.hold = {};
   gps = null;
   clearShot();
   save();

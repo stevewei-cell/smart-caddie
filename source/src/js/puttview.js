@@ -2,7 +2,7 @@
 // "place": the whole green on the whole screen. GPS puts the ball down, and you may pace it, slide it, or slide the flag.
 // "read":  the close view of the putt, with a small map of the green in the corner that goes back to "place".
 // putting (config.js) says which step is on, or "" when neither is. While it is on, the ball is `me`, so GPS leaves it alone.
-let pv = { run: 0, state: "", acc: 0, lock: null, b: null, fit: null };
+let pv = { run: 0, state: "", acc: 0, lock: null, fit: null };
 // He stands about 2 feet behind the ball when he taps Putt, so the ball is that much nearer the flag than the phone.
 const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_BACK, 0) : p),
   // half paces up to 10, whole ones beyond; a locked distance is shown exactly as it is held
@@ -16,7 +16,7 @@ const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_
     return !!p && dist(p, green()) < PUTT_NEAR;
   };
 function startPutt() {
-  pv = { run: pv.run + 1, state: "reading", acc: 0, lock: null, b: axis(), fit: null };
+  pv = { run: pv.run + 1, state: "reading", acc: 0, lock: null, fit: null };
   target = sel = ball = null;
   unlock();
   mid = false;
@@ -49,9 +49,8 @@ async function locateBall() {
     pv.acc = f.acc * YD;
     put(f.p);
     pv.state = pv.acc <= 5 ? "good" : "weak";
-    // now that the spot is known, turn the map so the putt runs up the screen, and leave it so while things are adjusted
+    // now that the spot is known, make sure it is on the screen, and leave the map so while things are adjusted
     if (putting === "place") {
-      if (dist(me, flag()) > 1) pv.b = bear(me, flag());
       pv.fit = me;
       shown = "";
     }
@@ -113,14 +112,17 @@ function puttUI(r) {
   setHidden($("pvb"), !read);
   setHidden($("mini"), !read);
   if (!putting) return;
+  // two boxes, pin and ball. White with a closed padlock = held: the pin on its arc or at its spot, the ball at its paces
+  const L = readings(),
+    fixed = pinLocked(),
+    pinOn = fixed || L.length > 0;
+  setText("ppinv", fixed ? (sheetHeld() ? "Sheet" : "Locked") : L.length ? `${r1(L[0].d)} yds` : "Free");
   setText("pdistv", pv.lock ? paces(pv.lock, true) : paces(dist(pos(), flag())));
-  setText("pdists", pv.lock ? "Locked. Tap to change" : "To hole. Tap to enter paces");
-  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : pinLocked() ? "Slide to move the ball. The pin is locked." : "Slide to move the ball. Touch the pin to move it.");
-  $("pdistb").classList.toggle("on", !!pv.lock);
-  setHidden($("pdistl"), !pv.lock);
-  setHidden($("plk1"), !!pv.lock);
-  setHidden($("plk2"), !pv.lock);
-  setText("plockt", pv.lock ? "Unlock" : "Lock");
+  $("tpin").classList.toggle("on", pinOn);
+  $("tball").classList.toggle("on", !!pv.lock);
+  setAttr($("ppinl"), "aria-label", pinOn ? "Unlock the pin" : "Lock the pin here");
+  setAttr($("plock"), "aria-label", pv.lock ? "Unlock the ball's distance" : "Lock the ball's distance");
+  setText("ptop", `${fixed ? "Pin locked." : L.length ? "Flag slides on its arc." : pv.lock ? "Drag the flag." : "Drag the flag or the ball."} ${pv.lock ? "Ball slides on its ring." : fixed || L.length ? "Drag the ball." : ""}`.trim());
   const a = Math.max(1, n(pv.acc)),
     [dot, t] =
       pv.state === "reading"
@@ -178,6 +180,13 @@ $("pvdone").onclick = () => {
 };
 $("pdistb").onclick = askPaces;
 $("plock").onclick = toggleLock;
+$("ppinb").onclick = askLaser;
+$("ppinl").onclick = () => {
+  if (pinLocked() || readings().length) return freePin();
+  setHold("hand");
+  save();
+  render();
+};
 $("pgps").onclick = () => {
   // read again from where he stands now; a paced distance is kept
   pv.run++;
@@ -199,7 +208,8 @@ $("mini").onclick = $("pvback").onclick = () => {
   view = null;
   render();
 };
-// Place: press anywhere and slide to move the ball; start on the flag to move the flag. A paced ball stays at its paces.
+// Place: press anywhere and slide to move the ball; start on the flag to move the flag. The flag keeps to its arc and a paced ball to its
+// paces. A tap on an arc changes its distance.
 {
   const el = $("map");
   let k = null,
@@ -215,8 +225,7 @@ $("mini").onclick = $("pvback").onclick = () => {
         B = xy(at(e)),
         q = ll([P[0] + B[0] - A[0], P[1] + B[1] - A[1]]);
       if (k.pin) {
-        S.pins = { ...S.pins, [S.hole]: onGreen(q) };
-        S.reads = { ...S.reads, [S.hole]: [] };
+        if (!slidePin(q)) return;
         if (pv.lock) me = move(flag(), k.from, pv.lock, 0);
       } else {
         me = pv.lock ? move(flag(), bear(flag(), q), pv.lock, 0) : q;
@@ -231,9 +240,9 @@ $("mini").onclick = $("pvback").onclick = () => {
       f = px(flag()),
       m = px(pos()),
       df = Math.min(Math.hypot(c[0] - f[0], c[1] - f[1]), Math.hypot(c[0] - f[0] - 8, c[1] - f[1] + 28)),
-      pin = !pinLocked() && df < 30 && df < Math.hypot(c[0] - m[0], c[1] - m[1]),
+      pin = df < 30 && df < Math.hypot(c[0] - m[0], c[1] - m[1]),
       was = [me, S.pins, pv.state];
-    k = { pin, p: pin ? flag() : pos(), a: at(e), from: bear(flag(), pos()) };
+    k = { pin, p: pin ? flag() : pos(), a: at(e), from: bear(flag(), pos()), xy: [e.clientX, e.clientY], far: 0 };
     drag = "putt";
     held = () => {
       [me, S.pins, pv.state] = was;
@@ -242,7 +251,9 @@ $("mini").onclick = $("pvback").onclick = () => {
     el.setPointerCapture(e.pointerId);
   });
   el.addEventListener("pointermove", (e) => {
-    if (!k || drag !== "putt" || !e.isPrimary || wait) return;
+    if (!k || drag !== "putt" || !e.isPrimary) return;
+    k.far = Math.max(k.far, Math.hypot(e.clientX - k.xy[0], e.clientY - k.xy[1]));
+    if (wait || k.far < 6) return;
     wait = requestAnimationFrame(() => {
       wait = 0;
       if (k && drag === "putt") step(e);
@@ -250,10 +261,14 @@ $("mini").onclick = $("pvback").onclick = () => {
   });
   const end = (e) => {
     if (drag !== "putt" || !e.isPrimary) return;
+    const tap = k && k.far < 6 && e.type === "pointerup",
+      stuck = k && k.pin && pinLocked();
     k = null;
     drag = null;
     save();
     render();
+    if (tap && tapArc(e)) return;
+    if (stuck) lockedSay();
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);

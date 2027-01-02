@@ -49,7 +49,7 @@ async def main(b):
   await pg.click('#pclr');await J("S.numbers={8:move(T,40,2,0)};S.pins={8:S.numbers[8]};S.chose={};render()");await pg.click('#pd');await keys(40);await pg.wait_for_timeout(3300);ok('close to the sheet: not asked, says it agrees',not await pg.is_visible('#askb') and 'agrees' in await pg.inner_text('#toast'),await pg.inner_text('#toast'))
   await pg.click('#pdone');await J("window.near=1");await pg.click('#next');await pg.click('#prev');ok('arcs kept for the hole',await J("readings().length")==1);await pg.reload();await pg.wait_for_timeout(1500);ok('and after a reload',await J("readings().length")==1)
   # Putt: no arcs, and a locked pin stays
-  await J("S.reads={};S.numbers={};S.pins={};window.T=onGreen(move(green(),axis(),3,5));render()");await J("takeShot(100,null,move(T,axis()+180,100,0),true)");await J("takeShot(40,null,move(T,axis()+270,40,0),true)");await stand(200,10);await pg.click('#puttb');await pg.wait_for_timeout(4500);ok('no arcs while putting',await pg.locator('.arc').count()==0 and 'pin is locked' in await pg.inner_text('#ptop'));await pg.click('#pclose')
+  await J("S.reads={};S.numbers={};S.pins={};window.T=onGreen(move(green(),axis(),3,5));render()");await J("takeShot(100,null,move(T,axis()+180,100,0),true)");await J("takeShot(40,null,move(T,axis()+270,40,0),true)");await stand(200,10);await pg.click('#puttb');await pg.wait_for_timeout(4500);ok('arcs on the Putt screen, pin locked',await pg.locator('.arc').count()==2 and 'Pin locked' in await pg.inner_text('#ptop'));await pg.click('#pclose')
   # overlaps at every size
   for w,h in ((375,553),(375,667),(393,714),(430,820)):
     await pg.set_viewport_size({'width':w,'height':h})

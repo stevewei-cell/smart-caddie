@@ -4,6 +4,7 @@ const clearShot = () => {
   pv.run++;
   target = me = sel = ball = null;
   shortPick = "";
+  listen(false); // and stop following a remembered target
   unlock();
   mid = false;
 };
@@ -255,13 +256,7 @@ function onGreen(q) {
   const step = (e) => {
     const q = add(k.p, k.a, at(e));
     if (k.m === "pin") {
-      const L = readings();
-      if (pinLocked()) return;
-      if (L.length) {
-        const w = bear(L[0].o, q),
-          A = arc(L[0].o, L[0].d, w);
-        if (A) putPin(move(L[0].o, clampB(w, A), L[0].d, 0));
-      } else putPin(onGreen(q));
+      if (!slidePin(q)) return;
     } else {
       ball = { ...ball, b: bear(ball.o, q) };
       me = move(ball.o, ball.b, ball.d, 0);

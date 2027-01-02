@@ -160,6 +160,7 @@ function readSheet(t) {
     S.pins = { ...S.pins, ...pins };
     S.reads = {};
     S.chose = {};
+    S.hold = {};
     unlock();
     target = null;
     mid = false;
@@ -268,31 +269,22 @@ function setPin(D, b) {
   render();
   return true;
 }
-const FA = () => Math.atan(S.finger / S.arm) / DEG;
 function pinUI() {
   const L = readings(),
     last1 = L[L.length - 1],
-    o = L.length === 1 ? last1.o : pos(),
-    E2 = sides(o),
-    b = bear(o, flag()),
     h = heldNow(),
     here1 = nearShot(),
     v = String(pdWait != null ? r1(pdWait) : here1 ? r1(here1.d) : h && !h.ref ? r1(h.d) : n(dist(pos(), flag())));
   if ($("pd").value !== v && !pdTyped) $("pd").value = v;
   setHidden($("pdl"), !pinLocked());
-  $("pclr").textContent = L.length ? "Unlock" : "Clear pin";
+  $("pclr").textContent = L.length || pinLocked() ? "Unlock" : "Clear pin";
   setHidden($("pclr"), !L.length && !S.pins[S.hole]);
   $("pinp").classList.toggle("fixed", pinLocked());
-  $("pside")
-    .querySelectorAll("button")
-    .forEach((e) => e.setAttribute("aria-pressed", +e.dataset.s === side));
-  $("pinp").classList.toggle("near", (turn(E2[0], E2[1]) + 360) % 360 > 35);
-  const f = n((Math.abs(turn(side < 0 ? E2[0] : E2[1], b)) / FA()) * 2) / 2;
-  $("pf").textContent = f % 1 ? (f > 1 ? Math.floor(f) : "") + "½" : f;
-  $("pf").dataset.v = f;
   $("ped").textContent = pdChecking
     ? "Checking where you stand, hold still…"
-    : !L.length
+    : !L.length && pinLocked()
+      ? `${sheetHeld() ? "Pin locked from the pin sheet" : "Pin locked where you put it"}. Type your rangefinder distance to check it, or Unlock to move it.`
+      : !L.length
       ? "Drag the pin to where you see it, or type your rangefinder distance."
       : L.length < 2
         ? `The pin slides along your ${r1(last1.d)}-yard arc. Shoot it again from well off to one side to pin it down. Tap the arc to change it.`
@@ -305,12 +297,12 @@ $("slb").onclick = () => {
   render();
   say(S.full ? "Slopes: all" : `Slopes: within ${zoom === "green" ? 10 : 30} yds of your target`);
 };
+// From the hole view, Pin goes straight to typing the distance, and Done goes back there
+let pinFrom = "green";
 $("pinb").onclick = () => {
-  if (mode === "pin") {
-    mode = "target";
-    render();
-    return;
-  }
+  if (mode === "pin") return $("pdone").onclick();
+  pinFrom = zoom;
+  zoom = "green";
   mode = "pin";
   shown = "";
   target = null;
@@ -321,14 +313,17 @@ $("pinb").onclick = () => {
     save();
   }
   render();
+  if (pinFrom === "hole" && !oldTests()) askLaser();
 };
 $("pdone").onclick = () => {
   mode = "target";
+  if (pinFrom === "hole" && zoom === "green") zoom = "hole";
+  pinFrom = "green";
   shown = "";
   render();
 };
 $("pclr").onclick = () => {
-  if (readings().length) return freePin();
+  if (readings().length || pinLocked()) return freePin();
   for (const k of ["pins", "numbers"]) {
     const q = { ...S[k] };
     delete q[S.hole];
@@ -367,6 +362,7 @@ function pinByNumbers(on, u, sd) {
   if (!pinAsk) {
     setReads([]);
     putPin(x.p);
+    setHold("");
   }
   target = null;
   mid = false;
@@ -429,20 +425,20 @@ $("pinp").addEventListener("click", (e) => {
   if (t.dataset.y) {
     const d = +t.dataset.y;
     if (q) return takeShot(Math.round(q.d) + d, L.indexOf(q), q.at, true);
+    if (!L.length && pinLocked()) return lockedSay();
     const now = Math.round(dist(pos(), flag())) + d;
     return L.length ? shoot(now) : setPin(now);
   }
-  if (t.dataset.s) {
-    side = +t.dataset.s;
-    return render();
-  }
-  if (!t.dataset.t && !t.dataset.f) return;
+  if (!t.dataset.t) return;
   if (pinLocked()) return lockedSay();
   if (!A) return;
-  if (t.dataset.t) setPin(D, A[0] + ((turn(A[0], A[1]) + 360) % 360) * t.dataset.t);
-  else {
-    const v = Math.max(0, +$("pf").dataset.v + +t.dataset.f),
-      E2 = sides(o);
-    setPin(D, side < 0 ? E2[0] + v * FA() : E2[1] - v * FA());
-  }
+  // Left and right as on the screen, with the front of the green at the bottom, wherever he stands
+  const w = (turn(A[0], A[1]) + 360) % 360,
+    across = (a) => {
+      const q = move(o, a, D, 0),
+        g = green();
+      return dist(g, q) * Math.sin(turn(axis(), bear(g, q)) * DEG);
+    },
+    f = across(A[0]) <= across(A[0] + w) ? +t.dataset.t : 1 - t.dataset.t;
+  setPin(D, A[0] + w * f);
 });

@@ -8,7 +8,15 @@ const SAME_SPOT = 10, // yards: typed again from this close, it corrects the ear
   FITS = 5, // yards the laser and the pin sheet may differ before he is asked
   MISS_MAX = 8; // yards two arcs may miss each other before the new one is refused
 const readings = () => S.reads[S.hole] || [],
-  pinLocked = () => readings().length > 1,
+  // from the pin sheet and not moved or unlocked since
+  sheetHeld = () => !readings().length && !oldTests() && !S.hold[S.hole] && !!sheetPin() && !!S.pins[S.hole] && dist(flag(), sheetPin()) < 0.3,
+  pinLocked = () => readings().length > 1 || S.hold[S.hole] === "hand" || sheetHeld(),
+  setHold = (v) => {
+    const q = { ...S.hold };
+    if (v) q[S.hole] = v;
+    else delete q[S.hole];
+    S.hold = q;
+  },
   setReads = (L) => {
     S.reads = { ...S.reads, [S.hole]: L };
   },
@@ -98,6 +106,8 @@ function takeShot(D, slot, spot, quietly) {
     L = old.filter((r, i) => i !== slot && dist(r.at, at) > SAME_SPOT).map((r) => ({ ...r })),
     pin0 = S.pins;
   setReads([...L, q].slice(-2));
+  const hold0 = S.hold;
+  setHold("");
   const x = solvePin();
   target = null;
   mid = false;
@@ -105,6 +115,7 @@ function takeShot(D, slot, spot, quietly) {
   if (x) {
     setReads(old);
     S.pins = pin0;
+    S.hold = hold0;
     save();
     render();
     say(`That misses your other arc by ${n(Math.min(x.bad, 99))} yds, so it was not used. Check the number, or shoot it again.`);
@@ -153,6 +164,7 @@ function choosePin(laser) {
   else {
     setReads([]);
     putPin(sheetPin());
+    setHold("");
   }
   save();
   render();
@@ -160,6 +172,7 @@ function choosePin(laser) {
 }
 function freePin() {
   setReads([]);
+  setHold(sheetPin() ? "free" : "");
   const c = { ...S.chose };
   delete c[S.hole];
   S.chose = c;
@@ -168,7 +181,35 @@ function freePin() {
   render();
   say("Pin unlocked. It stays there until you move it.");
 }
-const lockedSay = () => say("The pin is locked by your two distances. Tap Unlock to move it freely, or tap an arc to change it.");
+const lockedSay = () =>
+  say(
+    readings().length > 1
+      ? `The pin is locked by your two distances. ${putting ? "Tap its padlock" : "Tap Unlock"} to move it freely, or tap an arc to change it.`
+      : `The pin is locked ${sheetHeld() ? "from the pin sheet" : "where you put it"}. ${putting ? "Tap its padlock" : "Tap Unlock"} to move it.`,
+  );
+// Slide the pin to q: along its arc if it has one, otherwise anywhere on the green. False when it is locked.
+function slidePin(q) {
+  const L = readings();
+  if (pinLocked()) return false;
+  if (L.length) {
+    const w = bear(L[0].o, q),
+      A = arc(L[0].o, L[0].d, w);
+    if (A) putPin(move(L[0].o, clampB(w, A), L[0].d, 0));
+  } else putPin(onGreen(q));
+  return true;
+}
+// Type the rangefinder's distance to the pin
+function askLaser() {
+  const q = nearShot();
+  pad({
+    title: "You to the pin, yards",
+    unit: q ? "shot from here" : me ? "from your spot" : "GPS",
+    val: q ? r1(q.d) : n(dist(pos(), flag())),
+    gps: true,
+    ok: "Enter",
+    done: (v) => shoot(v),
+  });
+}
 // Tap an arc in the Pin screen: change that distance, or shoot it afresh from where he is now
 function askArc(i) {
   const q = readings()[i];
@@ -301,7 +342,7 @@ function tapArc(e) {
   return true;
 }
 function askUI() {
-  const on = !!pinAsk && pinAsk.hole === S.hole && !putting && (mode === "pin" || zoom === "green");
+  const on = !!pinAsk && pinAsk.hole === S.hole && putting !== "read" && (mode === "pin" || zoom === "green");
   setHidden($("askb"), !on);
   if (on) setText("askt", pinAsk.text + " Which one?");
 }

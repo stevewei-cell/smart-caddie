@@ -60,7 +60,8 @@ function greenFitPoints() {
 function fitGreen(r, W, Q, TOP, BOT, pt) {
   const keep = mode === "me" && !pt && view && view.z === "green" && view.hole === S.hole && !!view.pt === !!pt,
     place = putting === "place",
-    v = { b: place ? pv.b : keep ? view.v.b : pt ? r.b : bear(r.p, green()), o: xy(green()) },
+    // The front of the green, where the fairway comes in, is always at the bottom. Only the close view of a putt turns, to run up the screen
+    v = { b: pt ? r.b : !oldTests() ? axis() : keep ? view.v.b : bear(r.p, green()), o: xy(green()) },
     // Close in, the ball is shown too. Measured to the middle of the green, never to the pin: moving the pin must not change the view
     ballToo = mode !== "pin" && !S.tour && !oldTests() && !pt && !inside(r.p, greenPoly() || []) && dist(r.p, green()) <= SHORT_MAX + 10,
     AV = Math.max(150, Q - TOP - BOT),
@@ -149,7 +150,7 @@ function draw(r) {
           : z === "green" && !r.ong && !oldTests()
             ? 150 // the same whatever the card says
             : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
-    BOT = mode === "find" ? 130 : putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && mode !== "pin" && !r.ong && !S.tour && !oldTests() ? 178 /* room for Chip/Pitch or Smart target, always, so the green keeps its size */ : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
+    BOT = mode === "find" ? 212 : putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && mode !== "pin" && !r.ong && !S.tour && !oldTests() ? 178 /* room for Chip/Pitch or Smart target, always, so the green keeps its size */ : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
   press("views", z);
   const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin" && putting !== "place",
     sz = z + (pt ? "p" : "");
@@ -355,11 +356,11 @@ function draw(r) {
   o = "";
   const [gx, gy] = P(flag()),
     [mx, my] = P(r.p);
-  if (z === "green" && !putting) o += arcMarks(P, k, W, Q, TOP, BOT);
+  if (z === "green" && putting !== "read") o += arcMarks(P, k, W, Q, TOP, BOT);
   {
     const q = readings()[readings().length - 1];
-    if (mode === "pin" && q && q.alt) o += ghostFlag(...P(q.alt), "");
-    if (pinAsk && pinAsk.hole === S.hole && z === "green" && !putting && sheetPin()) o += ghostFlag(...P(sheetPin()), "Sheet");
+    if ((mode === "pin" || putting === "place") && q && q.alt) o += ghostFlag(...P(q.alt), "");
+    if (pinAsk && pinAsk.hole === S.hole && z === "green" && putting !== "read" && sheetPin()) o += ghostFlag(...P(sheetPin()), "Sheet");
   }
   if (mode === "pin") {
     o += `<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
@@ -378,6 +379,11 @@ function draw(r) {
       q = [];
     for (let i = -24; i <= 24; i++) q.push(J(P(move(c, b + (w * i) / 24, hl.d, 0))));
     o += `<path d="M${q.join("L")}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><path id="hring" d="M${q.join("L")}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
+  }
+  if (putting === "place") {
+    const s = sheet(green()),
+      [x, y] = P(move(green(), axis(), s ? s.lo - 3.5 : -18, s ? s.mx : 0));
+    o += `<text id="front" x="${Math.min(x, $("map").clientWidth - 195)}" y="${y}" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-opacity=".8" stroke-width="3.5" paint-order="stroke">Front of green</text>`;
   }
   if (putting === "place" && pv.lock) {
     const R = dist(r.p, flag()) / k;
@@ -475,7 +481,7 @@ function draw(r) {
       : `<circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="7.5" fill="#d2391a" stroke="#fff" stroke-width="2.5"/>`;
   if (sh && set)
     o += `<ellipse id="hole" cx="${gx}" cy="${gy}" rx="5" ry="3.6" fill="#000" stroke="#fff" stroke-width="1"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#0b1f26" stroke-width="2"/><path d="M${gx} ${gy - 38}l22 7.500-22 7.500z" fill="#d2391a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
-  if (z === "green" && pinLocked() && !putting)
+  if (z === "green" && !S.tour && pinLocked() && putting !== "read")
     o += `<g id="plkd" transform="translate(${gx + 13} ${gy - 3})"><rect x="-2" y="-4" width="17" height="21" rx="4" fill="#fff" stroke="#0b1f26" stroke-width="1"/><path d="M3.500 5.500V3.500a3 3 0 0 1 6 0V5.500" fill="none" stroke="#0a3d4a" stroke-width="1.8"/><rect x="2" y="5.500" width="9" height="7.500" rx="1.5" fill="#0a3d4a"/></g>`;
   if (mode === "me" || mode === "ball" || putting === "place")
     o += `<circle cx="${mx}" cy="${my}" r="22" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;

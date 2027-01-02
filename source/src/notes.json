@@ -5,8 +5,11 @@
   "notes": [
    "Chips and pitches: inside 50 yards, a green bull’s-eye shows where to land it, with the flight, the roll along the slope, and which shot is better, a chip or a pitch. Clubs follow the rule of 12, and you can set your own roll for each club in the menu.",
    "Smart target: on approach shots, a green bull’s-eye shows a better place to aim than the pin when there is one. It weighs your shot pattern against short-siding, water, sand and long putts. Tap to use it.",
-   "Find green: for a blind shot, point the phone at something you can see that is on the map, then turn until the arrow goes green.",
+   "Find green: for a blind shot, pick a bunker on the map, slide the arrow to the edge you can see, point the phone at it, then turn until the arrow goes green. Or point at your target while you can see it, walk on with the phone in your hand, and tap Find target to be shown where it is. Compass only is the fallback.",
    "Placing the pin with your rangefinder: the first distance draws a dashed arc that the pin slides along. A second, from another spot, locks the pin where the two arcs cross. Tap an arc to replace it. If your laser and the pin sheet disagree, you choose.",
+   "Putt screen: Pin and Ball side by side. Tap a number to type it, tap its padlock to hold it or let it go, and drag the flag or the ball. The flag keeps to your rangefinder arc, and the ball to the paces you lock.",
+   "The front of the green is always at the bottom of the screen, except when reading a putt.",
+   "Pin button on the hole view: type your rangefinder distance straight away, and Done brings you back.",
    "A distance you type always stays. It shows in a white box with a padlock until you tap Unlock, press GPS or go to the next hole. If GPS disagrees by a lot, the app asks; it never changes your number.",
    "Tap the big distance on the main screen to type your rangefinder number.",
    "Max is at the top right of the distance box and Cover at the bottom right, with the front, middle and back of the green underneath.",
@@ -15,7 +18,8 @@
    "Fixed: the “don’t go long” warning on putts from off the green ignored the slow grass, so it warned about putts that would not run away.",
    "The green stays the same size wherever the pin is.",
    "Weather and course updates are checked less often, to save battery.",
-   "The green no longer zooms out when the pin moves inside 50 yards of you, and + and − change the distance from where you stand now."
+   "The green no longer zooms out when the pin moves inside 50 yards of you, and + and − change the distance from where you stand now.",
+   "“Hard to get close” shows only when no chip or pitch can stop as near as your handicap usually gets from that distance."
   ]
  },
  {

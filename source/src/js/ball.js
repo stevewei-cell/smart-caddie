@@ -103,7 +103,7 @@ function askBall(byMap) {
     },
     done: (v, side, text) => {
       bf.bd = v ?? (parseFloat(text) || 60);
-      listen(false);
+      stopTurn();
       toMap(v == null || byMap ? null : bf.t);
     },
   });

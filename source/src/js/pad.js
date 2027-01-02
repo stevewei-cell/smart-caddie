@@ -79,7 +79,7 @@ $("pads").onclick = (e) => {
 $("padd").onclick = () => padDone(false);
 $("padc").onclick = () => padDone(true);
 $("dPad").addEventListener("close", () => {
-  if (!$("dPad").open) listen(false); // closed for good, not just moving to the next number
+  if (!$("dPad").open) stopTurn(); // closed for good, not just moving to the next number
 });
 addEventListener("keydown", (e) => {
   // a real keyboard, when the page is open on a computer

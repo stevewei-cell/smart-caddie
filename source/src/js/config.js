@@ -101,7 +101,10 @@ const DEF = {
   reads: {}, // rangefinder distances to the pin, by hole: see laser.js
   numbers: {},
   chose: {},
+  hold: {}, // by hole: "hand" = he locked the pin where it is, "free" = he unlocked a pin-sheet pin
   sheet: null,
+  sight: null, // the target he asked Find green to remember: { hole, course, p, name, at }
+  cal: null, // how far out his compass was when he last pointed at something known: { off, at, course }
   lock: null, // a typed distance that is still held: see held.js
 };
 const TEST = /\/test\//.test(location.pathname),
@@ -172,8 +175,7 @@ let COURSE,
   playing = false,
   lock = null,
   ball = null,
-  mid = false,
-  side = 1;
+  mid = false;
 // S.pins[hole] = where the flag is this round. lock = a distance you typed, held until you unlock it: see held.js.
 // ball = {o: where you stood, d: yards, b: bearing}; mid = target the middle even though a pin is set
 // target = exactly where the target dot sits, where the ball should finish; me = a spot picked by hand
