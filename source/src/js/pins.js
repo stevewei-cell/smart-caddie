@@ -420,12 +420,18 @@ $("pinp").addEventListener("click", (e) => {
   const t = e.target.closest("button");
   if (!t) return;
   const L = readings(),
-    q = L[L.length - 1],
-    o = L.length === 1 ? q.o : pos(),
-    D = L.length === 1 ? q.d : dist(o, flag()),
+    q = nearShot(),
+    o = L.length === 1 ? L[0].o : pos(),
+    D = L.length === 1 ? L[0].d : dist(o, flag()),
     A = arc(o, D, bear(o, flag()));
-  // + and −: a yard on the newest distance, from the spot it was shot; with no distance yet, just move the pin a yard
-  if (t.dataset.y) return q ? takeShot(Math.round(q.d) + +t.dataset.y, L.length - 1, q.at, true) : setPin(Math.round(D) + +t.dataset.y);
+  // + and − change the number in the box, which is always from where he stands now. If he shot it from here, that distance changes.
+  // From a new spot it becomes a new distance. With none yet, they just move the pin a yard.
+  if (t.dataset.y) {
+    const d = +t.dataset.y;
+    if (q) return takeShot(Math.round(q.d) + d, L.indexOf(q), q.at, true);
+    const now = Math.round(dist(pos(), flag())) + d;
+    return L.length ? shoot(now) : setPin(now);
+  }
   if (t.dataset.s) {
     side = +t.dataset.s;
     return render();

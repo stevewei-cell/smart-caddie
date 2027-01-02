@@ -4,7 +4,7 @@
 //   two arcs: the pin is where they cross, and is locked until he unlocks it. A third distance replaces the older one.
 // S.reads[hole] = up to two { id, at: where he stood, o: the middle of the arc, d: yards, s: how sure, pm/line/gap/alt on the newest }
 // S.numbers[hole] = a pin typed from a pin sheet; S.chose[hole] = true once he has settled laser or sheet on this hole
-const SAME_SPOT = 15, // yards: typed again from this close, it corrects the earlier distance
+const SAME_SPOT = 10, // yards: typed again from this close, it corrects the earlier distance
   FITS = 5, // yards the laser and the pin sheet may differ before he is asked
   MISS_MAX = 8; // yards two arcs may miss each other before the new one is refused
 const readings = () => S.reads[S.hole] || [],
@@ -24,7 +24,7 @@ const readings = () => S.reads[S.hole] || [],
   nearShot = () => {
     const b = base(),
       L = readings();
-    for (let i = L.length - 1; i >= 0; i--) if (dist(b, L[i].at) < (me ? 0.5 : 10)) return L[i];
+    for (let i = L.length - 1; i >= 0; i--) if (dist(b, L[i].at) < (me ? 0.5 : SAME_SPOT)) return L[i];
     return null;
   },
   sheetPin = () => S.numbers[S.hole] || (sheetOn() ? sheetOn().pins[S.hole] : null) || null;

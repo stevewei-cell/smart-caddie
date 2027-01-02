@@ -14,7 +14,8 @@
    "Done after a putt read moves on to the next hole.",
    "Fixed: the “don’t go long” warning on putts from off the green ignored the slow grass, so it warned about putts that would not run away.",
    "The green stays the same size wherever the pin is.",
-   "Weather and course updates are checked less often, to save battery."
+   "Weather and course updates are checked less often, to save battery.",
+   "The green no longer zooms out when the pin moves inside 50 yards of you, and + and − change the distance from where you stand now."
   ]
  },
  {

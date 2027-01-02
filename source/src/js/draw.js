@@ -61,10 +61,12 @@ function fitGreen(r, W, Q, TOP, BOT, pt) {
   const keep = mode === "me" && !pt && view && view.z === "green" && view.hole === S.hole && !!view.pt === !!pt,
     place = putting === "place",
     v = { b: place ? pv.b : keep ? view.v.b : pt ? r.b : bear(r.p, green()), o: xy(green()) },
+    // Close in, the ball is shown too. Measured to the middle of the green, never to the pin: moving the pin must not change the view
+    ballToo = mode !== "pin" && !S.tour && !oldTests() && !pt && !inside(r.p, greenPoly() || []) && dist(r.p, green()) <= SHORT_MAX + 10,
     AV = Math.max(150, Q - TOP - BOT),
     fit0 = greenFitPoints(),
     GP = fit0.GP,
-    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : r.short ? [...fit0.pts, r.p] : fit0.pts).map((p) => wrap(p, v));
+    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : ballToo ? [...fit0.pts, r.p] : fit0.pts).map((p) => wrap(p, v));
   let l = Infinity,
     e = -Infinity,
     t = Infinity,
@@ -137,12 +139,16 @@ function draw(r) {
     z = zoom,
     TOP =
       mode === "pin"
-        ? $("ped").offsetHeight + 50
+        ? oldTests()
+          ? $("ped").offsetHeight + 50
+          : 138 // room for four lines of text and the flag, always, so the green keeps its size
         : putting === "place"
           ? $("ptop").offsetHeight + 34
         : S.tour
           ? 16
-          : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
+          : z === "green" && !r.ong && !oldTests()
+            ? 150 // the same whatever the card says
+            : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
     BOT = mode === "find" ? 130 : putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && mode !== "pin" && !r.ong && !S.tour && !oldTests() ? 178 /* room for Chip/Pitch or Smart target, always, so the green keeps its size */ : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
   press("views", z);
   const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin" && putting !== "place",
