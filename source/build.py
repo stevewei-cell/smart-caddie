@@ -17,7 +17,7 @@ HOOK='/*TEST-HOOK*/'
 dump=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False).replace('</','<\\/')
 courses=[json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob('courses/*.json'))]
 # the order on the start page: these first, then the rest by name
-VERSION='1.7';TRIAL=['poipubay','hualalai','keolu'] # TRIAL: on the test page only, until he has approved them
+VERSION='1.7.1';TRIAL=[] # TRIAL: on the test page only, until he has approved them
 LIVE='--live' in sys.argv
 if LIVE:courses=[c for c in courses if c['id'] not in TRIAL]
 FIRST=['kiahuna','pgcc'];courses.sort(key=lambda c:(FIRST.index(c['id']) if c['id'] in FIRST else 9,c['name']))

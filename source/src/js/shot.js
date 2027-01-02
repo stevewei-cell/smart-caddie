@@ -92,7 +92,9 @@ function safeWindow(o, t) {
         }
     if (y1 < 0) continue;
     const nm = kind === "water" ? "water" : "sand";
-    if ((y0 + y1) / 2 < m) {
+    // a bunker in the middle of the green is in front of some targets and behind others
+    const split = G.gaps && inside(ll([mx, my]), rim(G)) ? D : m;
+    if ((y0 + y1) / 2 < split) {
       if (y1 + 1 >= f - 15 && (!w.short || y1 + 1 > w.cover)) {
         w.cover = y1 + 1;
         w.short = nm;

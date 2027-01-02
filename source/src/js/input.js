@@ -232,6 +232,16 @@ function onGreen(q) {
     b = bear(m, q),
     ok = (d) => inside(move(m, b, d, 0), G);
   if (D < 0.3 || (ok(D) && ok(D + 1.5))) return q;
+  if (G.gaps) {
+    // sand in the middle: the nearest green to where he put it, a yard and a half clear of any edge
+    const good = (p) => inside(p, G) && [0, 90, 180, 270].every((a) => inside(move(p, a, 1.5, 0), G));
+    if (good(q)) return q;
+    for (let e = 0.5; e < 60; e += 0.5)
+      for (let a = 0; a < 360; a += 15) {
+        const p = move(q, b + 180 + a, e, 0);
+        if (good(p)) return p;
+      }
+  }
   let lo = 0,
     hi = D + 1.5;
   if (!ok(0)) return q;

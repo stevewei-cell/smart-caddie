@@ -134,3 +134,9 @@ with one tap. Test: `tests/suite/tidx.py`. The Putt steps, number pad and pin pa
 - `find.js`: Find green. `DECL` holds magnetic declination by region; add a row for a course outside Hawaii or Northern California.
 - `short.js`: chips and pitches inside 50 yards. `SHORTS` holds roll per pace of carry (rule of 12, the 50° as 10) and the judgment-based error sizes.
 - `smart.js`: the smarter target. `ROUGH`, `PUTTS` and `SM` are judgment built on published strokes-gained tables, not his own rounds.
+
+## 1.7.1
+
+- `cutGaps()` (green.js): a bunker wholly inside a green becomes a gap in it. The outline carries `rim` (outer edge) and `gaps`; `rim(G)` for sizes and pin sheets, the outline itself for "is this green".
+- A hole may carry `tees: {"Tee name": [lat, lon]}` when a tee stands off to the side of the hole's line (Hualalai 18). Otherwise the start slides along the line to match the card.
+- Known: Princeville Makai 18, Lani and Ka'upu tees (403 yds) still start in the pond; their real spot could not be found on the map or the photo.

@@ -32,7 +32,7 @@ function drops() {
   if (key === dpKey) return dpVal;
   dpKey = key;
   dpVal = [];
-  const G = greenPoly();
+  const G = rim(greenPoly());
   if (!G || !patch()) return dpVal;
   const bad = COURSE.feat,
     c = green(),

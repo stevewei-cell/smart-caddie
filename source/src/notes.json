@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.7.1",
+  "when": "Jan 1, 2027",
+  "notes": [
+   "New courses: Poipu Bay, Hualalai (Nicklaus) and Keʻolu. Switch them on under Manage courses.",
+   "A bunker inside a green, like Hualalai 12, is now a real gap: no pins or chips there, and the putt read warns you when it's in the way.",
+   "Hualalai 18: each tee is in its real spot beside the pond."
+  ]
+ },
+ {
   "v": "1.7",
   "when": "Jan 1, 2027",
   "notes": [

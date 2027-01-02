@@ -346,7 +346,11 @@ function puttCard(r) {
     fw = hf < 0.5 ? "under ½ finger" : `${pt(hf)} finger${hf > 1 ? "s" : ""}`;
   setText("fing", a < 1 ? "" : cups < 1 ? "Inside the cup" : `${fw[0].toUpperCase() + fw.slice(1)}`);
   setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}${q.swing >= 1 ? `, then back ${side} at the hole` : ""}. Hit it ${pc(Z)}`);
-  setText("lie", q.long
+  // a bunker inside the green can lie between the ball and the hole
+  const gp = greenPoly(),
+    line = (gp && gp.gaps && q.path) || [],
+    sand = line.some((p, i) => gp.gaps.some((b) => inside(p, b) || (i && inside(mid2(line[i - 1], p), b))));
+  setText("lie", sand ? "The bunker is in the way: putt around it, or chip" : q.long
     ? `Don't go long: ${q.long.off ? "it runs off the green" : `it runs ${n(q.long.past)} paces past`}`
     : (me || heldNow()) && !(putting && pv.state === "weak")
       ? ""
@@ -366,6 +370,7 @@ function puttCard(r) {
   sheetHTML("alts", "");
   sheetHTML("win", "");
 }
+const mid2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 function status() {
   // dots, wind box and messages: cheap, no shot math
   const a = age(),

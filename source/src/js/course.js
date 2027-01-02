@@ -48,6 +48,7 @@ function loadCourse(id) {
   E = COURSE.elev;
   EB = E ? atob(E.d) : "";
   FB = (COURSE.fine || []).map((f) => ({ ...f, b: atob(f.d) }));
+  cutGaps();
   BOX = [];
   for (const k of ["fairway", "water", "bunker", "green"])
     for (const f of COURSE.feat[k] || []) {
@@ -55,6 +56,7 @@ function loadCourse(id) {
       const q = f.map(xy),
         mx = q.reduce((a, u) => a + u[0], 0) / q.length,
         my = q.reduce((a, u) => a + u[1], 0) / q.length;
+      if (f.gaps) q.rings = [f.rim, ...f.gaps].map((r) => r.map(xy));
       BOX.push([k, q, mx, my, Math.max(...q.map((u) => Math.hypot(u[0] - mx, u[1] - my)))]);
     }
   wx =
@@ -155,14 +157,19 @@ function path() {
     g = green(),
     y = tee().yards[S.hole],
     m = pathMemo;
-  if (m && m.h === h && m.g === g && m.g0 === g[0] && m.g1 === g[1] && m.y === y && m.n === h.path.length) return m.P;
+  if (m && m.h === h && m.g === g && m.g0 === g[0] && m.g1 === g[1] && m.y === y && m.n === h.path.length && m.t === tee().name) return m.P;
   const P = buildPath();
-  pathMemo = { h, g, g0: g[0], g1: g[1], y, n: h.path.length, P };
+  pathMemo = { h, g, g0: g[0], g1: g[1], y, n: h.path.length, t: tee().name, P };
   return P;
 }
 function buildPath() {
   const P = [...H().path.slice(0, -1), green()],
-    len = (a) => a.reduce((t, p, i) => (i ? t + dist(a[i - 1], p) : 0), 0);
+    len = (a) => a.reduce((t, p, i) => (i ? t + dist(a[i - 1], p) : 0), 0),
+    own = H().tees && H().tees[tee().name]; // a tee that stands off to the side of the line has its own place on the map
+  if (own) {
+    P[0] = own;
+    return P;
+  }
   let x = len(P) - tee().yards[S.hole];
   while (x > 0 && P.length > 2 && dist(P[0], P[1]) <= x) {
     x -= dist(P[0], P[1]);

@@ -37,6 +37,7 @@ const J = (a) => a[0].toFixed(1) + " " + a[1].toFixed(1);
 
 // ---- framing: which part of the course the map shows
 // Green view fits the green, the sand beside it and its drop-offs. Those points only change with the hole.
+const ringsD = (R) => R.map((a) => `M${a.map(J).join("L")}Z`).join("");
 let fitMemo = null;
 function greenFitPoints() {
   const poly = greenPoly(),
@@ -222,7 +223,7 @@ function draw(r) {
         }
         if (b < 0 || a > W || d < 0 || c > Q) continue;
         const mine = kind === "green" ? inside(G, q) : kind !== "fairway" && q.some((a) => dl(a) < CORR);
-        const el = `<path d="M${s.map(J).join("L")}Z" fill="${FILL[kind]}"${kind === "green" ? ' stroke="light-dark(#fff,#dfeee6)" stroke-width="1.5"' : kind === "bunker" ? ' stroke="#a88d4e" stroke-width="1"' : ""}/>`;
+        const el = `<path d="${q.rings ? ringsD(q.rings.map((a) => a.map(PX))) + '" fill-rule="evenodd' : `M${s.map(J).join("L")}Z`}" fill="${FILL[kind]}"${kind === "green" ? ' stroke="light-dark(#fff,#dfeee6)" stroke-width="1.5"' : kind === "bunker" ? ' stroke="#a88d4e" stroke-width="1"' : ""}/>`;
         if (mine) near += el;
         else o += el;
       }
@@ -234,7 +235,9 @@ function draw(r) {
         const c = 5 / YD / k,
           A = axis(),
           q = P(move(green(), A, sh.lo + sh.depth / 2, sh.mx)),
-          G = greenPoly().map(P),
+          gp = greenPoly(),
+          D = ringsD([rim(gp), ...(gp.gaps || [])].map((a) => a.map(P))),
+          eo = gp.gaps ? ' fill-rule="evenodd" clip-rule="evenodd"' : "",
           R = Math.ceil(80 / YD / k / c),
           w = R * c;
         let g = "";
@@ -242,7 +245,7 @@ function draw(r) {
         for (let i = -R; i <= R; i++) {
           if (i) g += `M${i * c} ${-w}V${w}M${-w} ${i * c}H${w}`;
         }
-        o += `<clipPath id="gc"><path d="M${G.map(J).join("L")}Z"/></clipPath><path d="M${G.map(J).join("L")}Z" fill="#79c41f"/><g clip-path="url(#gc)"><g id="grid" transform="translate(${q[0]} ${q[1]}) rotate(${A - v.b})" fill="none" stroke="#17380a"><path d="${g}" stroke-width="1" stroke-opacity=".34"/><path d="M0 ${-w}V${w}M${-w} 0H${w}" stroke-width="1.8" stroke-opacity=".6"/></g></g><path d="M${G.map(J).join("L")}Z" fill="none" stroke="#2c4a12" stroke-width="2"/>`;
+        o += `<clipPath id="gc"><path d="${D}"${eo}/></clipPath><path d="${D}"${eo} fill="#79c41f"/><g clip-path="url(#gc)"><g id="grid" transform="translate(${q[0]} ${q[1]}) rotate(${A - v.b})" fill="none" stroke="#17380a"><path d="${g}" stroke-width="1" stroke-opacity=".34"/><path d="M0 ${-w}V${w}M${-w} 0H${w}" stroke-width="1.8" stroke-opacity=".6"/></g></g><path d="${D}" fill="none" stroke="#2c4a12" stroke-width="2"/>`;
       }
       return o;
     }),

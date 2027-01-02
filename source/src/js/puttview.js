@@ -164,7 +164,8 @@ function miniMap(r) {
     line = r.putt && r.putt.path ? r.putt.path.map((p) => J(P(p))).join("L") : `${J(a)}L${J(h)}`;
   const m =
     near.map((b) => ring(b, FILL.bunker)).join("") +
-    ring(G, "#79c41f") +
+    ring(rim(G), "#79c41f") +
+    (G.gaps || []).map((b) => ring(b, FILL.bunker)).join("") +
     `<path d="M${line}" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="${h[0]}" cy="${h[1]}" r="4" fill="#d2391a" stroke="#fff" stroke-width="1.5"/><circle cx="${a[0]}" cy="${a[1]}" r="4.500" fill="#0a3d4a" stroke="#fff" stroke-width="1.5"/>`;
   if (miniMap.m !== m) $("minis").innerHTML = miniMap.m = m;
 }

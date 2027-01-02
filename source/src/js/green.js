@@ -1,9 +1,24 @@
 // green.js: the outline of this hole's green, its middle, front/back yardages and pin-sheet coordinates.
 let gpKey = "",
   gpVal = null; // this hole's green. When two holes share one, only the half nearer this hole's middle.
+// A bunker in the middle of a green is a gap in it. The outline runs round the green, in to the bunker, round that and back out, so
+// inside() says "not green" there and every rule about the green (pins, putts, chips, slopes) follows. rim = the outer edge alone.
+function cutGaps() {
+  const F = COURSE.feat;
+  F.green.forEach((g, i) => {
+    if (g.gaps) return;
+    const B = F.bunker.filter((b) => b.every((p) => inside(p, g)));
+    if (!B.length) return;
+    const area = (q) => q.reduce((a, p, j) => a + p[0] * q[(j + 1) % q.length][1] - p[1] * q[(j + 1) % q.length][0], 0),
+      gaps = B.map((b) => (area(b) > 0 === area(g) > 0 ? [...b].reverse() : b)),
+      G = [...g, g[0], ...gaps.flatMap((b) => [...b, b[0], g[0]])];
+    F.green[i] = Object.assign(G, { rim: g, gaps });
+  });
+}
+const rim = (g) => (g && g.rim) || g;
 function polyFor(k, mid) {
   const m = mid(k);
-  let G = COURSE.feat.green.find((g) => inside(m, g));
+  let G = COURSE.feat.green.find((g) => inside(m, rim(g)));
   if (G)
     COURSE.holes.forEach((h, i) => {
       const o = mid(i);
@@ -62,7 +77,16 @@ function settle() {
     const a = bear(h.path[h.path.length - 2], h.green),
       q = spanOf(G, h.green, a),
       c = move(h.green, a, (q[0] + q[1]) / 2, (q[2] + q[3]) / 2);
-    return inside(c, G) ? c : h.green;
+    if (!G.gaps || !inside(c, rim(G)) || inside(c, G)) return inside(c, G) ? c : h.green;
+    // the middle is sand: step sideways, at the same yardage, to the side with more green, three yards clear of it
+    const side = (s) => {
+      let x = 0;
+      while (x < 40 && !inside(move(c, a, 0, s * x), G)) x += 0.5;
+      let w = 0;
+      while (w < 40 && inside(move(c, a, 0, s * (x + w)), G)) w += 0.5;
+      return { w, p: move(c, a, 0, s * (x + Math.min(3, w / 2))) };
+    };
+    return [side(-1), side(1)].sort((m, o) => o.w - m.w)[0].p;
   });
   COURSE.holes.forEach((h, i) => {
     h.green = M[i];
@@ -71,7 +95,7 @@ function settle() {
   COURSE.set = true;
 }
 function frontBack(p, g) {
-  const G = greenPoly();
+  const G = rim(greenPoly());
   if (!G || inside(p, G)) return null;
   const b = bear(p, g),
     d = dist(p, g),
@@ -131,7 +155,7 @@ function sides(o) {
 // Pin sheet numbers, measured along the line of play into the green: depth, how far on, how far from the nearer side
 const axis = () => bear(H().path[H().path.length - 2], green());
 function sheet(p) {
-  const G = greenPoly();
+  const G = rim(greenPoly());
   if (!G) return null;
   const a = axis() * DEG,
     o = xy(green()),

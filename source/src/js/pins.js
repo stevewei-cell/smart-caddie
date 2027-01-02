@@ -79,7 +79,7 @@ const sheetOn = () =>
     ? S.sheet
     : null;
 function fromSheet(on, depth, u, side) {
-  const G = greenPoly();
+  const G = rim(greenPoly());
   if (!G) return null;
   const A = axis(),
     s0 = sheet(green()),
