@@ -28,8 +28,8 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 .top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;gap:2px}.top button{background:none;border:0;color:#fff;padding:0;font-size:32px;line-height:1}.top svg{width:25px;height:25px;display:block;margin:auto}
 #info{text-align:center;font-size:16px;min-height:52px}#info b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-stretch:90%}#info em{font-style:normal;font-size:13px;font-weight:700;font-stretch:100%;background:#ffc9ae;color:#5a1d08;border-radius:20px;padding:2px 9px;vertical-align:4px;white-space:nowrap}#info span{font-size:15px;color:#d3e8ea;white-space:nowrap}#info i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff;margin-right:5px;vertical-align:-1px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.nums>*{background:#ffffff1c;border:0;border-radius:10px;color:#fff;padding:6px 12px 7px;text-align:left;min-height:74px;line-height:1.15}.nums small{color:#d3e8ea;font-size:13px;display:block;white-space:nowrap}#cm,#cm2{color:#fff!important;font-weight:700;margin-top:2px}.nums b{font-size:35px;font-weight:800;line-height:1.02;font-stretch:88%;font-variant-numeric:tabular-nums}
-#plbox{position:relative;display:flex;flex-direction:column;align-items:flex-start}#plbox svg{position:absolute;right:10px;top:10px;width:18px;height:18px}
+.nums>*{background:#ffffff1c;border:0;border-radius:10px;color:#fff;padding:6px 12px 7px;text-align:left;min-height:66px;line-height:1.15;display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:space-between;align-content:start;column-gap:6px}.nums>*>small{grid-column:1/-1}.nl{display:block}.nl small svg{width:14px;height:14px;margin-left:4px;vertical-align:-2px}.nl small i{line-height:0}.nr{display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-bottom:3px}.nr>span{white-space:nowrap;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}.nr small{display:inline!important;margin-right:5px}.nums .nr b{font-size:21px;font-weight:800;line-height:1.1}.nr i{font-style:normal;font-weight:500}.nums>.held{background:#fff;color:#0a3d4a}.nums>.held small{color:#3c5b64}.nums small{color:#d3e8ea;font-size:13px;display:block;white-space:nowrap}.nums b{font-size:35px;font-weight:800;line-height:1.02;font-stretch:88%;font-variant-numeric:tabular-nums}
+
 .field{flex:1;min-height:0;display:grid;grid-template-columns:3fr 1fr;grid-template-rows:minmax(0,1fr);background:var(--bg)}
 #mapbox{position:relative;overflow:hidden;background:light-dark(#cfe3a8,#223a26)}#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}#map *{pointer-events:none}
 .h{position:absolute;left:0;top:0;width:48px;height:48px;min-height:0;margin:-24px 0 0 -24px;padding:0;background:none;border:0;border-radius:50%;touch-action:none}
@@ -39,24 +39,28 @@ header{flex:none;color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 8px 8px
 .views{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex}.views button{min-width:66px;font-size:15px;padding:0 10px}.views button:first-child{border-radius:10px 0 0 10px}.views button:last-child{border-radius:0 10px 10px 0;margin-left:-1px}[aria-pressed=true].on,.views [aria-pressed=true],.rail [aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 #psh{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 58px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;color:#12304f;border-radius:10px;padding:1px 8px;font-size:19px;font-variant-numeric:tabular-nums;pointer-events:none}#psh[hidden]{display:none}#poff{color:#c5261b}#pdep{font-size:15px;font-weight:600}#ppos{text-align:right}
 #pinb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);min-width:66px;font-size:15px;padding:0 12px;font-weight:700}#slb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);width:46px;padding:0;display:flex;align-items:center;justify-content:center}#slb[hidden]{display:none}#slb svg{width:26px;height:26px}#slb[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}#slb:not([hidden])~*{}#pinb.mv{right:62px}#pinb[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-#pinp{background:var(--sea);color:#fff;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto}#pinp[hidden]{display:none}#pinp small{font-size:13px;line-height:1.15;color:#d3e8ea;margin-top:4px}#pinp small:first-child{margin-top:0}#pinp button{min-height:42px;padding:0 4px;font-size:15px;font-weight:600;background:#ffffff1c;border:1px solid #ffffff40;color:#fff;flex:none}#pinp button[aria-pressed=true],#pinp #pdone{background:#fff;color:#0a3d4a}#pinp>button[data-y],#pinp button[data-f]{font-size:22px}#pclr{margin-top:auto}#pinp #pdone{min-height:52px;font-size:17px}
-.pr{display:flex;align-items:center;gap:6px}.pr.eq>*{flex:1!important}#pd{width:100%;height:48px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:25px;font-weight:800;padding:0}#pf{flex:1;text-align:center;font-size:16px}#pinp .pr button[data-f]{width:34px}#pinp.near .fr{display:none}
-.pinning .rail{display:none!important}.pinning .field{grid-template-columns:minmax(0,1fr) 112px}
+#pinp{background:var(--sea);color:#fff;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto}#pinp[hidden]{display:none}#pinp small{font-size:13px;line-height:1.15;color:#d3e8ea;margin-top:4px}#pinp small:first-child{margin-top:0}#pinp button{min-height:44px;padding:0 4px;font-size:15px;font-weight:600;background:#ffffff1c;border:1px solid #ffffff40;color:#fff;flex:none}#pinp button[aria-pressed=true]{background:#fff;color:#0a3d4a}#pinp #pdone{background:var(--dirt);color:light-dark(#fff,#1b0a03);border:0}#pinp>button[data-y]{font-size:22px}#pclr{margin-top:auto}#pinp #pdone{min-height:52px;font-size:17px}
+.pr{display:flex;align-items:center;gap:6px}.pr.eq>*{flex:1!important}#pd{width:100%;height:48px;border:0;border-radius:8px;background:#fff;color:#0b1f26;text-align:center;font-size:25px;font-weight:800;padding:0}
+.pinning .rail{display:none!important}.pinning .field{grid-template-columns:minmax(0,1fr) 124px}#pdl{line-height:0}#pdl svg{width:14px;height:14px;margin-left:4px;vertical-align:-2px}
 #ped{position:absolute;left:8px;right:8px;top:8px;background:var(--sea);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.25}
+#shb{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 122px);display:flex}#shb[hidden]{display:none}#shb button{min-height:48px;padding:0 12px;font-size:15px;font-weight:700;border-radius:0 10px 10px 0;margin-left:-1px}#shb button:first-child{border-radius:10px 0 0 10px}#shb [aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+#fndb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 122px);padding:0 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px}#fndb[hidden]{display:none}#fndb.on{background:var(--sea);color:#fff;border-color:var(--sea)}#fndb svg{width:19px;height:22px}#fbar{position:absolute;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px)}#fbar p{margin:0 0 8px;font-weight:600}#fbar button{min-height:50px;background:#ffffff1c;color:#fff;border-color:#ffffff59;font-weight:700}#dFind .ptr{height:min(38dvh,300px)}#dFind .hd{padding:6px 0 0}#fh{font-size:16px;margin:4px 0}#fedge{display:block;width:100%;max-height:34dvh;touch-action:none;user-select:none;-webkit-user-select:none}#fedge[hidden]{display:none}#dFind.edge .ptr{height:min(20dvh,160px)}#fbar .m{color:#d3e8ea;font-weight:400;margin:0 0 6px}#fbig{font-size:46px;font-weight:800;line-height:1.1;margin:8px 0;text-align:center;font-variant-numeric:tabular-nums}#fbig:empty,#fh:empty,#fmsg:empty,#fnote:empty{display:none}#fmsg{color:var(--dirt);font-weight:600}#dFind .ptrf{fill:#ff8a00}#dFind.online .ptrf{fill:#0c8a3e}#dFind.online #fbig{color:light-dark(#0c7a37,#5fd28e)}
+#puttb.hi{bottom:calc(env(safe-area-inset-bottom) + 178px)!important}#askb{z-index:2;position:absolute;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px)}#askb p{margin:0 0 8px;font-weight:600;line-height:1.25}#askb button{min-height:52px;background:var(--dirt);color:light-dark(#fff,#1b0a03);border:0;font-weight:800}#pinp.fixed .pr.eq button{opacity:.45}
+#smt{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 62px);min-height:50px;padding:5px 12px 5px 40px;text-align:left;font-size:15px;font-weight:700;line-height:1.15;max-width:calc(100% - 16px)}#smt small{display:block;font-size:12.5px;font-weight:500}#smt::before{content:"";position:absolute;left:11px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(#0c8a3e 0 22%,#fff 24% 48%,#0c8a3e 50% 96%,#0000 100%)}#smt.g{bottom:calc(env(safe-area-inset-bottom) + 122px)}#smt.on{background:var(--sea);color:#fff;border-color:var(--sea)}#smt.on small{color:#d3e8ea}
 #zout{position:absolute;right:8px;top:50%;font-size:14px;font-weight:700;background:var(--sea);color:#fff;border-color:#fff}
 #puttb{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 64px);min-width:88px;min-height:56px;font-size:20px;font-weight:800;background:var(--dirt);color:light-dark(#fff,#1b0a03);border:2px solid #fff}#puttb.up{bottom:calc(env(safe-area-inset-bottom) + 108px)}
 .placing header,.placing .rail,.placing #sugg,.reading .rail,.placing .views,.placing #slb,.placing #pinb,.reading .views,.reading #slb,.reading #pinb{display:none!important}.placing .field,.reading .field{grid-template-columns:minmax(0,1fr)}
 #ptop{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7px) 12px 7px;background:#0a3d4ae0;color:#fff;font-size:14px;text-align:center;pointer-events:none}
-#pbar{position:absolute;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:7px 10px calc(env(safe-area-inset-bottom) + 9px)}#pgps{margin:0 0 6px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}#pgps .dot{position:static;flex:none;border:1px solid #fff}
-.pbr{display:grid;grid-template-columns:1.7fr 1fr .9fr;gap:8px}.pbr button{min-height:56px;padding:4px 6px;font-weight:700;background:#ffffff1c;color:#fff;border-color:#ffffff59}.pbr b{display:block;font-size:24px;font-weight:800;line-height:1.1}.pbr small{color:#d3e8ea;font-size:12px;line-height:1.1;display:block;font-weight:400}.pbr #pdistb.on{background:#fff;color:#0a3d4a;border-color:#fff}.pbr #pdistb.on small{color:#3c5b64}.pbr i{display:inline-block;line-height:0}.pbr i[hidden]{display:none}.pbr svg{width:19px;height:19px}#pdistl{margin-left:7px;vertical-align:1px}#plock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}#pread{position:absolute;right:8px;bottom:calc(100% + 10px);min-height:56px;padding:0 18px;font-size:20px;font-weight:800;background:var(--dirt);color:light-dark(#fff,#1b0a03);border:2px solid #fff}
+#pbar{position:absolute;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:7px 10px calc(env(safe-area-inset-bottom) + 9px)}#pgps{margin:0;flex:1;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}#pgps .dot{position:static;flex:none;border:1px solid #fff}
+.pgr{display:flex;align-items:center;gap:8px;margin-bottom:5px}.pgr #pclose{flex:none;min-height:44px;background:none;border:0;color:#fff;font-weight:700;padding:0 6px}.pbr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ptile{display:grid;grid-template-columns:minmax(0,1fr) 50px;background:#ffffff1c;border:1px solid #ffffff59;border-radius:10px;overflow:hidden}.ptile button{background:none;border:0;color:#fff;border-radius:0;min-height:60px;padding:5px 0 5px 12px;text-align:left}.ptile small{display:block;font-size:13px;color:#d3e8ea;line-height:1.1}.ptile b{display:block;font-size:22px;font-weight:800;line-height:1.15;white-space:nowrap}.ptile .plk{padding:0;text-align:center;border-left:1px solid #ffffff40}.ptile svg{width:23px;height:23px;display:block;margin:auto}.ptile .shut{display:none}.ptile.on{background:#fff;border-color:#fff}.ptile.on button{color:#0a3d4a}.ptile.on small{color:#3c5b64}.ptile.on .plk{border-color:#0a3d4a33}.ptile.on .shut{display:block}.ptile.on .open{display:none}#pread{position:absolute;right:8px;bottom:calc(100% + 10px);min-height:56px;padding:0 18px;font-size:20px;font-weight:800;background:var(--dirt);color:light-dark(#fff,#1b0a03);border:2px solid #fff}
 #mini{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 62px);width:96px;height:108px;padding:1px;background:light-dark(#dfe9cb,#1a2c1e);border:2px solid #fff;box-shadow:0 0 0 1px #0b1f2655}#mini svg{width:100%;height:100%;display:block}
-#pvb{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;justify-content:space-between}#pvb[hidden]{display:none}#pvb button{font-weight:700}#pvdone{background:var(--sea);color:#fff;border-color:var(--sea);min-width:96px}
-#psh button{min-height:38px;border:0;background:none;color:inherit;font-weight:700;padding:0 4px;pointer-events:auto;text-decoration:underline dotted 1.5px;text-underline-offset:4px}#psh #poff{text-align:left;justify-self:start;min-width:44px}
+#pvb{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;justify-content:space-between}#pvb[hidden]{display:none}#pvb button{font-weight:700}#pvdone{background:var(--dirt);color:light-dark(#fff,#1b0a03);border:2px solid #fff;min-width:110px;min-height:52px}
+#psh button{min-height:44px;border:0;background:none;color:inherit;font-weight:700;padding:0 4px;pointer-events:auto;text-decoration:underline dotted 1.5px;text-underline-offset:4px}#psh #poff{text-align:left;justify-self:start;min-width:44px}
 .padr{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:2px 0 10px}#padv{font-size:44px;font-weight:800;line-height:1.15;min-width:70px;min-height:51px;text-align:center;border-radius:8px;padding:0 10px;font-variant-numeric:tabular-nums}#padv.sel{background:light-dark(#b9d9f5,#275d86)}#padg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}#padg button{min-height:58px;font-size:25px;font-weight:700}#pads button[aria-pressed=true]{background:var(--sea);color:#fff}#dPad .big{margin:10px 0 0}
-#tst{font-size:16px;color:var(--dirt)}#bptr{position:fixed;display:none;left:50%;top:calc(env(safe-area-inset-top) + 2px);height:min(36dvh,260px);transform:translateX(-50%);pointer-events:none}#dBall.aiming #bptr{display:block}#dBall .big{min-height:84px}#bres{font-size:54px;font-weight:800;line-height:1.05}.bs{font-size:20px;font-weight:700;margin:14px 0 6px}#bturn{font-size:30px;font-weight:800}#bmsg{color:var(--dirt);font-weight:600;min-height:22px}
+#tst{font-size:16px;color:var(--dirt)}#dPad .ptr{display:none}.ptr{display:block;height:min(21dvh,170px);margin:calc(env(safe-area-inset-top) + 4px) auto 0}dialog.aiming{max-height:100dvh;height:100dvh;border-radius:0}#dPad.aiming .ptr{display:block}.aiming .hd{padding:2px 0 0}.aiming #padh{font-size:17px;font-weight:700;margin:0;text-align:center}.aiming #padg button{min-height:min(54px,7.400dvh)}.aiming .padr{margin:0}.aiming #padg{margin:4px 0;gap:6px}#padmsg{color:var(--dirt);font-weight:600;margin:4px 0 0}@media(max-height:620px){.aiming .ptr{height:82px}.aiming #padg button{min-height:40px}.aiming #padg{gap:4px}.aiming #padv{font-size:34px;min-height:40px}#dPad.aiming .big{min-height:48px;margin-top:6px}}#padmsg:empty{display:none}#dPad .pr[hidden]{display:none}
 #toast{z-index:1;position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 60px);background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:15px;padding:9px 12px;text-align:left;line-height:1.25}
 .rail{display:flex;flex-direction:column;gap:8px;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px)}.rail button{flex:0 1 74px;min-height:52px;padding:4px 0;font-size:13px;font-weight:600;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}.rail svg{width:27px;height:27px}
-#wbtn{flex:none;min-height:112px;gap:0;margin-bottom:auto}#wbtn svg{width:46px;height:46px}#wbtn b{font-size:19px;font-weight:800;font-stretch:85%;margin-top:3px}#wbtn small{font-size:13px}.rail{min-height:0}@media(max-height:620px){.rail{gap:5px;padding-top:6px}#wbtn{min-height:84px}#wbtn svg{width:32px;height:32px}.rail button{min-height:44px}#pinp .fr{display:none}.rail button:not(#wbtn) svg{width:22px;height:22px}}
+#wbtn{flex:none;min-height:112px;gap:0;margin-bottom:auto}#wbtn svg{width:46px;height:46px}#wbtn b{font-size:19px;font-weight:800;font-stretch:85%;margin-top:3px}#wbtn small{font-size:13px}.rail{min-height:0}@media(max-height:620px){.rail{gap:5px;padding-top:6px}#wbtn{min-height:84px}#wbtn svg{width:32px;height:32px}.rail button{min-height:44px}.rail button:not(#wbtn) svg{width:22px;height:22px}}
 .dot{position:absolute;right:7px;top:7px;width:12px;height:12px;border-radius:50%;background:#c5261b}.dot.y{background:#f0b400}.dot.g{background:#1f9d55}.rail .dot{border:1px solid #0003}
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:560px;margin:auto auto 0;border-radius:18px 18px 0 0;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain}dialog::backdrop{background:#0b1f2699}
 .sh{padding:0 16px calc(env(safe-area-inset-bottom) + 20px)}.sh>.hd{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px}.hd button{font-weight:700}
@@ -73,7 +77,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 .dot.o{background:none;border:2px solid currentColor!important}.dot.p{background:#f0b400;animation:gp 1s ease-in-out infinite alternate}@keyframes gp{to{opacity:.25}}@media (prefers-reduced-motion:reduce){.dot.p{animation:none}}
 #gtxt{font-size:12px;font-weight:600;line-height:1;opacity:.85;min-height:12px;white-space:nowrap}#usegps{gap:2px}
 #pinp .dot,.padr .dot{position:static;display:inline-block;margin-right:5px;flex:none;border:1px solid #fff8}.padr{align-items:center}.dot[hidden]{display:none}
-#pgps{border:0;background:none;color:#fff;width:100%;min-height:34px;padding:0;justify-content:flex-start;text-align:left}
+.placing #toast{top:calc(env(safe-area-inset-top) + 44px);bottom:auto}.reading #toast{right:112px;bottom:calc(env(safe-area-inset-bottom) + 68px)}#pgps{border:0;background:none;color:#fff;width:100%;min-height:44px;padding:0;justify-content:flex-start;text-align:left}
 </style></head><body>
 <div id="start" hidden>
  <h1>Smart Caddie<small id="tst" hidden> test version</small></h1>
@@ -95,8 +99,8 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 <header>
  <div class="top"><button id="prev" aria-label="Previous hole">‹</button><button id="info" aria-label="Hole details. Tap to change tee"><b id="hn"></b><span id="hp"></span></button><button id="next" aria-label="Next hole">›</button>
  <button id="gear" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button></div>
- <div class="nums"><div><small id="dl">To target</small><b id="dist">–</b><small id="fb">&nbsp;</small><small id="cm">&nbsp;</small></div>
- <button id="plbox" aria-label="Plays like. Tap for wind, temperature and elevation"><small>Plays like</small><b id="pl">–</b><small id="plw">&nbsp;</small><small id="cm2">&nbsp;</small><svg viewBox="0 0 24 24" fill="none" stroke="#d3e8ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+ <div class="nums"><button id="distbox" aria-label="Distance. Tap to type your rangefinder number"><span class="nl"><small><span id="dl">To target</span><i id="dlk" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i></small><b id="dist">–</b></span><span class="nr"><span id="mx"></span><span id="cv"></span></span><small id="fb">&nbsp;</small></button>
+ <button id="plbox" aria-label="Plays like. Tap for wind, temperature and elevation"><span class="nl"><small><span id="pll">Plays like</span><svg viewBox="0 0 24 24" fill="none" stroke="#d3e8ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></small><b id="pl">–</b></span><span class="nr"><span id="mx2"></span><span id="cv2"></span></span><small id="plw">&nbsp;</small></button></div>
 </header>
 <div class="field">
 <div id="mapbox"><svg id="map" role="img" aria-label="Map of the hole. Drag the target, or tap to move it. Pinch to zoom."><g id="mapGround"></g><g id="mapRead"></g><g id="mapMarks"></g><g id="mapShot"></g></svg>
@@ -106,15 +110,19 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <div class="views" id="views" role="group" aria-label="Map view"><button data-v="hole">Hole</button><button data-v="green">Green</button></div><button id="pinb" hidden>Pin</button><button id="slb" hidden aria-label="Show all slopes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18L3 7z"/><path d="M12 5l7 4.700M19 5.500v4.200h-4.200"/></svg></button>
  <div id="psh" hidden><button id="poff" aria-label="Yards from the middle of the green. Tap to change"></button><b id="pdep"></b><b id="ppos"><button id="pon" aria-label="Yards on. Tap to change"></button><button id="plr" aria-label="Yards from the nearer side. Tap to change"></button></b></div>
  <small id="ped" hidden></small>
+ <div id="shb" hidden role="group" aria-label="Chip or pitch"><button id="shchip"><span id="shchipt"></span></button><button id="shpitch"><span id="shpitcht"></span></button></div>
+ <button id="fndb" hidden aria-label="Find the green, for a blind shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20 21H4Z" fill="#ff8a00" stroke="#0b1f26" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="fndt">Find green</span></button>
+ <div id="fbar" hidden><p>Tap something on the map that you can see, such as a bunker.</p><p class="m">Or, if you can see your target now but won't later:</p><button id="fsight" style="width:100%;margin-bottom:8px"></button><div class="pr eq"><button id="fcomp">Compass only</button><button id="fcancel">Cancel</button></div></div>
+ <div id="askb" hidden role="alertdialog" aria-labelledby="askt"><p id="askt"></p><div class="pr eq"><button id="asklaser">My laser</button><button id="asksheet">Pin sheet</button></div></div>
+ <button id="smt" hidden><span id="smtt"></span><small id="smts"></small></button>
  <button id="zout" hidden>Zoom out</button><button id="puttb" hidden>Putt</button>
- <div id="ptop" hidden>Slide to move the ball. Touch the flag to move the pin.</div>
- <div id="pbar" hidden><button id="pgps" aria-live="polite"><i class="dot" id="pgdot"></i><span id="pgpst"></span></button><div class="pbr"><button id="pdistb"><b><span id="pdistv"></span><i id="pdistl" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i></b><small id="pdists"></small></button><button id="plock"><i id="plk1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i><i id="plk2" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V6.500a4 4 0 0 1 7.700-1.500"/></svg></i><span id="plockt">Lock</span></button><button id="pclose">Close</button></div><button id="pread">Read putt</button></div>
+ <div id="ptop" hidden>Slide to move the ball. Touch the pin to move it.</div>
+ <div id="pbar" hidden><div class="pgr"><button id="pgps" aria-live="polite"><i class="dot" id="pgdot"></i><span id="pgpst"></span></button><button id="pclose">Cancel</button></div><div class="pbr"><div class="ptile" id="tpin"><button class="pnum" id="ppinb" aria-label="Pin. Tap to type your rangefinder distance"><small>Pin</small><b id="ppinv"></b></button><button class="plk" id="ppinl"><i class="shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i><i class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V6.500a4 4 0 0 1 7.700-1.500"/></svg></i></button></div><div class="ptile" id="tball"><button class="pnum" id="pdistb" aria-label="Ball, paces from the pin. Tap to type"><small>Ball</small><b id="pdistv"></b></button><button class="plk" id="plock"><i class="shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i><i class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V6.500a4 4 0 0 1 7.700-1.500"/></svg></i></button></div></div><button id="pread">Read putt</button></div>
  <button id="mini" hidden aria-label="Whole green. Tap to move the ball or pin"><svg id="minis" viewBox="0 0 92 104"></svg></button>
  <div id="pvb" hidden><button id="pvback">Move ball or pin</button><button id="pvdone">Done</button></div></div>
-<div id="pinp" hidden><small><i class="dot" id="pinlt"></i>Yards to flag</small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the flag"><button data-y="-1" aria-label="One yard closer">−</button>
+<div id="pinp" hidden><small><i class="dot" id="pinlt"></i>Yards to pin<i id="pdl" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i></small><button data-y="1" aria-label="One yard farther">+</button><input id="pd" type="number" inputmode="decimal" enterkeyhint="done" aria-label="Yards to the pin"><button data-y="-1" aria-label="One yard closer">−</button>
  <small>Across the green</small><div class="pr eq"><button data-t=".17" aria-label="Left">L</button><button data-t=".5" aria-label="Middle">M</button><button data-t=".83" aria-label="Right">R</button></div>
- <small class="fr">Fingers in from</small><div class="pr eq fr" id="pside"><button data-s="-1">Left</button><button data-s="1">Right</button></div><div class="pr fr"><button data-f="-.5" aria-label="Half a finger less">−</button><b id="pf"></b><button data-f=".5" aria-label="Half a finger more">+</button></div>
- <button id="pclr">Remove</button><button id="pdone">Done</button></div>
+ <button id="pclr">Clear pin</button><button id="pdone">Done</button></div>
 <div class="rail">
  <button id="wbtn" aria-label="Wind"><i class="dot" id="wdot"></i><svg viewBox="-22 -22 44 44"><path id="warr" d="M0 -19 L11 4 L3.5 1 L3.5 19 L-3.5 19 L-3.5 1 L-11 4 Z" fill="var(--dirt)"/></svg><b id="wspd"></b><small id="wtxt"></small></button>
  <button id="mT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Target</button>
@@ -125,7 +133,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 </div></div></div>
 <div id="sheets">
 <dialog id="dPL" aria-label="Plays like"><div class="sh"><div class="hd"><h2 id="plh">Plays like</h2><button data-close>Done</button></div>
- <div id="brk"></div><button id="gsgo" hidden style="width:100%;margin:12px 0 0"></button><div id="win"></div><h3>Where to aim</h3><div id="aimb"></div><label class="chk"><input type="checkbox" id="bias2"> Allow for my usual miss</label><h3>Clubs either side</h3><div id="alts"></div>
+ <div id="brk"></div><button id="gsgo" hidden style="width:100%;margin:12px 0 0"></button><div id="win"></div><h3 id="aimhd">Where to aim</h3><div id="aimb"></div><label class="chk"><input type="checkbox" id="bias2"> Allow for my usual miss</label><h3 id="althd">Clubs either side</h3><div id="alts"></div>
  <h3>Wind and temperature</h3><p id="wxline" class="m"></p>
  <div class="f"><label>Wind speed, mph<input id="ws" type="number" inputmode="decimal" min="0" max="60"></label>
  <label>Blowing from<select id="wf"></select></label>
@@ -142,6 +150,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
 <details><summary>My clubs</summary><p class="m">Carry on a calm day at your normal temperature. Changing one updates every recommendation.</p><div id="bag"></div><button id="add">Add a club</button>
  <h3>My putting standard</h3><div class="f"><label>Paces on a stimp 10 green<input id="toe" type="number" inputmode="decimal" min="6" max="20" step="0.5"></label></div><p class="m">How far the ball rolls on the level when the putter goes back to the tip of your right foot. One pace is 3 feet. Putts are shown in these paces, so that stroke is always the same number, whatever the green speed.</p>
  <h3>Wedge swings</h3><div id="wed"></div><p class="m">Yards for each swing length. Leave one blank to skip it.</p>
+ <h3>Chips and pitches</h3><div id="rolls" class="f"></div><p class="m">Paces of roll for each pace of carry, on a level green at stimp 10. These start from the rule of 12: take the club's number from 12, with PW as 10 and the 50° as 11. To set your own, hit five of each from the same spot, pace the carry and the roll, and divide roll by carry.</p>
  <label class="chk"><input type="checkbox" id="bias"> Allow for my usual miss</label><p class="m">Adds your usual miss to the aim when your launch monitor shots clearly lean one way. Off means the aim is for wind only. Right now that is 5 wood, 7, 8 and 9 iron, all left. The 5 wood and 8 iron ovals lean the way your other clubs do, because a few odd shots had turned them the wrong way.</p>
  <div class="f"><label>Normal temperature, °F<input id="bt" type="number" inputmode="numeric" min="30" max="110"></label><label>Normal altitude, feet<input id="ba" type="number" inputmode="numeric" min="-300" max="12000"></label></div></details>
 <details><summary>Finger aiming</summary>
@@ -154,23 +163,17 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;padding:14px
  <p class="m">The Rules of Golf don't allow a device to suggest a club or line for your position. Turn this on for competitions and any round you post for handicap.</p>
  <button id="fix">Save my spot as this green's middle</button> <button id="unfix">Undo</button>
  <p class="m" id="fixline">Stand in the middle of the green first.</p></details>
-<details id="notes"><summary>Version 1.6 <small>Release notes</small></summary><h3>1.6 <small>Dec 30–31, 2026</small></h3><ul><li>Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.</li><li>Lock the paces to the hole: a padlock and a dashed ring show the distance is held, and Unlock lets the ball slide freely again.</li><li>Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.</li><li>Calls out double breaks, and putts that go uphill then downhill or the reverse.</li><li>Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.</li><li>Pin panel moved to the right side. Tap any of the three pin numbers to change it.</li><li>Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.</li><li>Cover and Max are shown both as actual yards and as they play.</li><li>The app has its own number pad, with the old number already selected.</li><li>Only the map zooms, with a Zoom out button.</li><li>The GPS light shows how fresh your numbers are: green is a recent, good reading, amber is over 20 seconds old or weak, red is none. Press GPS for a new reading.</li><li>GPS updates more often, and nearly all the time close to the green. In your iPhone’s Low Power Mode it reads when you open the app and then only when you press GPS.</li><li>The aim line and cross are white with a dark edge, so they stand out on every map.</li><li>5 wood and 8 iron ovals lean the same way as most of your other clubs.</li><li>Kiahuna: slopes and lies on every fairway.</li><li>A course map can be updated without changing the app.</li><li>These release notes.</li></ul><h3>1.5 <small>Dec 29, 2026, updated Dec 30</small></h3><ul><li>First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.</li><li>False fronts, tiers, split greens, and drop-offs beside the green.</li><li>Putting reads: aim, pace, and how far a long putt could run.</li><li>Green speed for each course, by stimp or by your own standard stroke.</li><li>Peninsula Golf &amp; Country Club added.</li><li>Princeville Makai added, then its fairway slopes and lies.</li><li>Manage courses: pick which courses are kept on the phone for use with no signal.</li><li>Faster on the course.</li><li>Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.</li><li>Fixed false slopes at Princeville caused by small gaps in the survey.</li></ul><h3>1.4 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>False fronts, tiers and split greens, found from a close-up survey of every green.</li><li>Slope arrows focused around your target.</li><li>Putting reads, with distances in paces and aim in finger widths.</li><li>Green speed for each course.</li><li>Drop-offs beside greens, and a warning when a long putt could run away.</li></ul><h3>1.3 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>First trial of Peninsula Golf &amp; Country Club, surveyed in detail.</li><li>Lies and slope arrows on all 18 of its holes.</li><li>Roll follows the slope where the ball lands.</li><li>Drag the flag freely. Practice pins last one day.</li><li>Tries again sooner when the weather can’t be reached.</li></ul><h3>1.2 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>Cover and Max: how far you must carry the ball, and how far is too far.</li><li>Club choice takes that window into account.</li></ul><h3>1.1 <small>Dec 28, 2026</small></h3><ul><li>Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.</li><li>Find my ball: the distance from your ball to the flag, measured from where you stand.</li><li>Green view with a 5-yard grid.</li><li>Par 3s open on the green.</li><li>Following shot: the club you would have left.</li><li>Distances shown on the map.</li><li>Kiahuna’s greens redrawn, with true middles.</li><li>3 wood removed from the suggestions.</li></ul><h3>1.0 <small>Dec 27, 2026</small></h3><ul><li>First version, with Kiahuna Golf Club.</li><li>GPS distance to the target and the green, and what it plays like with wind, temperature and hills.</li><li>Suggested club and where to aim, with live wind.</li><li>Your shot pattern for each club, from your launch monitor.</li><li>Aiming in finger widths.</li><li>Your clubs, wedge swings, and handicap strokes for each hole.</li><li>Tournament mode shows distance only.</li><li>Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim.</li></ul></details>
+<details id="notes"><summary>Version 1.7 <small>Release notes</small></summary><h3>1.7 <small>Jan 1, 2027</small></h3><ul><li>Chips and pitches: inside 50 yards, a green bull’s-eye shows where to land it, with the flight, the roll along the slope, and which shot is better, a chip or a pitch. Clubs follow the rule of 12, and you can set your own roll for each club in the menu.</li><li>Smart target: on approach shots, a green bull’s-eye shows a better place to aim than the pin when there is one. It weighs your shot pattern against short-siding, water, sand and long putts. Tap to use it.</li><li>Find green: for a blind shot, pick a bunker on the map, slide the arrow to the edge you can see, point the phone at it, then turn until the arrow goes green. Or point at your target while you can see it, walk on with the phone in your hand, and tap Find target to be shown where it is. Compass only is the fallback.</li><li>Placing the pin with your rangefinder: the first distance draws a dashed arc that the pin slides along. A second, from another spot, locks the pin where the two arcs cross. Tap an arc to replace it. If your laser and the pin sheet disagree, you choose.</li><li>Putt screen: Pin and Ball side by side. Tap a number to type it, tap its padlock to hold it or let it go, and drag the flag or the ball. The flag keeps to your rangefinder arc, and the ball to the paces you lock.</li><li>The front of the green is always at the bottom of the screen, except when reading a putt.</li><li>Pin button on the hole view: type your rangefinder distance straight away, and Done brings you back.</li><li>A distance you type always stays. It shows in a white box with a padlock until you tap Unlock, press GPS or go to the next hole. If GPS disagrees by a lot, the app asks; it never changes your number.</li><li>Tap the big distance on the main screen to type your rangefinder number.</li><li>Max is at the top right of the distance box and Cover at the bottom right, with the front, middle and back of the green underneath.</li><li>Ball: point at the pin and press Enter, then point at your ball and press Enter. Each press takes the distance and the direction together.</li><li>Done after a putt read moves on to the next hole.</li><li>Fixed: the “don’t go long” warning on putts from off the green ignored the slow grass, so it warned about putts that would not run away.</li><li>The green stays the same size wherever the pin is.</li><li>Weather and course updates are checked less often, to save battery.</li><li>The green no longer zooms out when the pin moves inside 50 yards of you, and + and − change the distance from where you stand now.</li><li>“Hard to get close” shows only when no chip or pitch can stop as near as your handicap usually gets from that distance.</li></ul><h3>1.6 <small>Dec 30–31, 2026</small></h3><ul><li>Putt button near the green. Step 1 fills the screen with the green: GPS places your ball, or pace it off, slide it, or drag the flag. Step 2 reads the putt, with a small map of the green in the corner.</li><li>Lock the paces to the hole: a padlock and a dashed ring show the distance is held, and Unlock lets the ball slide freely again.</li><li>Putts are paced to finish 12 inches past the hole. Fringe counts as half the speed of the green.</li><li>Calls out double breaks, and putts that go uphill then downhill or the reverse.</li><li>Ball: flag distance, Enter, ball distance, Enter, then straight to pointing the phone.</li><li>Pin panel moved to the right side. Tap any of the three pin numbers to change it.</li><li>Two rangefinder readings now always place the pin and say how good the spot is. Before, good readings were often turned away as “too nearly in line”.</li><li>Cover and Max are shown both as actual yards and as they play.</li><li>The app has its own number pad, with the old number already selected.</li><li>Only the map zooms, with a Zoom out button.</li><li>The GPS light shows how fresh your numbers are: green is a recent, good reading, amber is over 20 seconds old or weak, red is none. Press GPS for a new reading.</li><li>GPS updates more often, and nearly all the time close to the green. In your iPhone’s Low Power Mode it reads when you open the app and then only when you press GPS.</li><li>The aim line and cross are white with a dark edge, so they stand out on every map.</li><li>5 wood and 8 iron ovals lean the same way as most of your other clubs.</li><li>Kiahuna: slopes and lies on every fairway.</li><li>A course map can be updated without changing the app.</li><li>These release notes.</li></ul><h3>1.5 <small>Dec 29, 2026, updated Dec 30</small></h3><ul><li>First live version with slopes: arrows on fairways and greens, and lies that change your aim and distance.</li><li>False fronts, tiers, split greens, and drop-offs beside the green.</li><li>Putting reads: aim, pace, and how far a long putt could run.</li><li>Green speed for each course, by stimp or by your own standard stroke.</li><li>Peninsula Golf &amp; Country Club added.</li><li>Princeville Makai added, then its fairway slopes and lies.</li><li>Manage courses: pick which courses are kept on the phone for use with no signal.</li><li>Faster on the course.</li><li>Slope arrows follow one rule in every view: off the green, 2° or more is an arrow and less is a dot.</li><li>Fixed false slopes at Princeville caused by small gaps in the survey.</li></ul><h3>1.4 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>False fronts, tiers and split greens, found from a close-up survey of every green.</li><li>Slope arrows focused around your target.</li><li>Putting reads, with distances in paces and aim in finger widths.</li><li>Green speed for each course.</li><li>Drop-offs beside greens, and a warning when a long putt could run away.</li></ul><h3>1.3 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>First trial of Peninsula Golf &amp; Country Club, surveyed in detail.</li><li>Lies and slope arrows on all 18 of its holes.</li><li>Roll follows the slope where the ball lands.</li><li>Drag the flag freely. Practice pins last one day.</li><li>Tries again sooner when the weather can’t be reached.</li></ul><h3>1.2 <small>Dec 29, 2026, test page only, released in 1.5</small></h3><ul><li>Cover and Max: how far you must carry the ball, and how far is too far.</li><li>Club choice takes that window into account.</li></ul><h3>1.1 <small>Dec 28, 2026</small></h3><ul><li>Place the pin: drag it, use a rangefinder distance, combine two readings, or load a pin sheet.</li><li>Find my ball: the distance from your ball to the flag, measured from where you stand.</li><li>Green view with a 5-yard grid.</li><li>Par 3s open on the green.</li><li>Following shot: the club you would have left.</li><li>Distances shown on the map.</li><li>Kiahuna’s greens redrawn, with true middles.</li><li>3 wood removed from the suggestions.</li></ul><h3>1.0 <small>Dec 27, 2026</small></h3><ul><li>First version, with Kiahuna Golf Club.</li><li>GPS distance to the target and the green, and what it plays like with wind, temperature and hills.</li><li>Suggested club and where to aim, with live wind.</li><li>Your shot pattern for each club, from your launch monitor.</li><li>Aiming in finger widths.</li><li>Your clubs, wedge swings, and handicap strokes for each hole.</li><li>Tournament mode shows distance only.</li><li>Later that day: new 50°, 54° and 60° wedge distances, and a breakdown of where to aim.</li></ul></details>
 <p class="m" style="margin-top:22px">Holes traced from <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a>. Weather by <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a>. Distances are carry; the driver pattern also shows roll. Elevation from the U.S. Geological Survey. Greens checked against Esri World Imagery.</p>
 <p class="m" id="gpsline"></p><p class="m" id="lpline"></p></div></dialog>
-<dialog id="dBall" aria-label="Find my ball"><svg id="bptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2>Find my ball's distance</h2><button data-close>Close</button></div>
- <div id="b0"><div class="f"><label>You to flag, yards<input id="bfl" type="number" inputmode="decimal"></label><label>You to ball, yards<input id="bbl" type="number" inputmode="decimal"></label></div>
-  <p class="m" id="bfn"></p><p class="m">Use the actual distance, not the slope-adjusted one.</p>
-  <button class="big" id="bgo">Measure the angle</button><button id="bskip" style="width:100%">Place it on the map instead</button></div>
- <div id="b1" hidden><p class="bs">1. Point the orange arrow at the flag</p><p class="m">Step away from the cart and stand still. Hold the phone flat, like a TV remote.</p><button class="big" id="bf">On the flag</button></div>
- <div id="b2" hidden><p class="bs">2. Turn and point the arrow at your ball</p><p id="bturn"></p><button class="big" id="bb">On the ball</button></div>
- <div id="b3" hidden><div id="bres"></div><p id="bdet"></p><button class="big" id="bmap">Show it on the map</button><button id="bagain" style="width:100%">Point again</button></div>
- <p id="bmsg" role="status"></p></div></dialog>
 <dialog id="dCourses" aria-label="Manage courses"><div class="sh"><div class="hd"><h2>Manage courses</h2><button data-close>Done</button></div>
  <p class="m">Switch a course on to show it on the start page and keep its map on this phone, so it works with no signal. Switch it off to hide it and remove its map. Your tee, green speed and green fixes for it are kept.</p>
  <div id="clist"></div><p class="m" id="cuse"></p></div></dialog>
-<dialog id="dPad" aria-label="Enter a number"><div class="sh"><div class="hd"><h2 id="padt"></h2><button data-close>Cancel</button></div>
+<dialog id="dPad" aria-label="Enter a number"><svg id="bptr" class="ptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2 id="padt"></h2><button data-close>Cancel</button></div>
+ <p id="padh" hidden></p>
  <div class="padr"><span id="padv"></span><i class="dot" id="paddot"></i><span id="padu" class="m"></span></div><div id="pads" class="pr eq"><button data-s="L">From the left</button><button data-s="R">From the right</button></div>
- <div id="padg"></div><div class="pr eq"><button id="padm"></button><button id="padc"></button></div><button class="big" id="padd">Done</button></div></dialog>
+ <div id="padg"></div><div class="pr eq"><button id="padm"></button><button id="padc"></button></div><p id="padmsg" role="status"></p><button class="big" id="padd">Done</button></div></dialog>
+<dialog id="dFind" class="aiming" aria-label="Find the green"><svg class="ptr" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 4 196 236H4Z" class="ptrf" fill="#ff8a00" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M100 34V236" stroke="#fff" stroke-width="4"/></svg><div class="sh"><div class="hd"><h2 id="ft"></h2><button data-close>Done</button></div><p id="fh"></p><svg id="fedge" viewBox="0 0 320 190" hidden aria-label="Slide the arrow along the arc to the part of the bunker you can see"></svg><p id="fbig"></p><p class="m" id="fnote"></p><p id="fmsg" role="status"></p><button class="big" id="fgo">Enter</button><button id="fagain" style="width:100%;margin-bottom:8px">Point at it again</button><button id="fdot" style="width:100%"></button></div></dialog>
 <dialog id="dTee" aria-label="Tee"><div class="sh"><div class="hd"><h2>Playing from</h2><button data-close>Done</button></div><div id="tees2"></div></div></dialog>
 </div>
 <script>
@@ -456,6 +459,7 @@ const DEF = {
   stimp: 10,
   speeds: { pgcc: { by: "s", v: 10 } },
   toe: 12,
+  rolls: {}, // paces of roll for each pace of carry, by short-game shot, where he has measured his own: see short.js
   finger: 0.7,
   arm: 24,
   shots: "",
@@ -468,8 +472,14 @@ const DEF = {
   round: 0,
   wx: null,
   pins: {},
-  reads: {},
+  reads: {}, // rangefinder distances to the pin, by hole: see laser.js
+  numbers: {},
+  chose: {},
+  hold: {}, // by hole: "hand" = he locked the pin where it is, "free" = he unlocked a pin-sheet pin
   sheet: null,
+  sight: null, // the target he asked Find green to remember: { hole, course, p, name, at }
+  cal: null, // how far out his compass was when he last pointed at something known: { off, at, course }
+  lock: null, // a typed distance that is still held: see held.js
 };
 const TEST = /\/test\//.test(location.pathname),
   KEY = TEST ? PAGE_KEY + "test" : PAGE_KEY; // the test page starts from the live settings, then keeps its own
@@ -539,9 +549,8 @@ let COURSE,
   playing = false,
   lock = null,
   ball = null,
-  mid = false,
-  side = 1;
-// S.pins[hole] = where the flag is this round. lock = your spot when you typed a rangefinder number, held so GPS wobble can't change it.
+  mid = false;
+// S.pins[hole] = where the flag is this round. lock = a distance you typed, held until you unlock it: see held.js.
 // ball = {o: where you stood, d: yards, b: bearing}; mid = target the middle even though a pin is set
 // target = exactly where the target dot sits, where the ball should finish; me = a spot picked by hand
 // ===== dom.js =====
@@ -845,8 +854,11 @@ const atCourse = (p) => dist(p, COURSE.center) < 2600,
   here = () => (gps && atCourse(gps.p) && !offHole() ? gps.p : null), // over 100 yds from this hole's line = looking at another hole
   base = () => me || here() || path()[0],
   pos = () => {
-    const p = base();
-    return lock && lock.hole === S.hole && dist(p, lock.base) < (me ? 0.5 : 10) ? lock.p : p;
+    if (putting && me) return me; // the ball
+    const h = heldNow(); // held.js
+    if (h) return h.p;
+    const q = nearShot(); // laser.js
+    return q ? q.o : base();
   };
 const flag = () => S.pins[S.hole] || green(),
   goal = () => (mid ? green() : flag()),
@@ -858,6 +870,95 @@ const bag = () =>
     .filter((c) => c[1] >= 10 && c[1] <= 320)
     .sort((a, b) => b[1] - a[1]);
 const isDriver = (c) => /driver|^d$|1 ?w/i.test(c[0]);
+// ===== held.js =====
+// held.js: his distance from the pin (or his red dot), typed on the main screen from the rangefinder and held until he lets go of it.
+// GPS never changes it. Distances that place the pin are another matter: see laser.js.
+// lock (config.js) = { hole, d, base, p, ref }
+//   base = where GPS, the tee or Me had him when he typed it; p = where the number puts him; ref = his red dot, if it was not the pin.
+const heldNow = () => (lock && lock.hole === S.hole && lock.kind !== "pin" && (!me || dist(me, lock.base) < 0.5) ? lock : null),
+  heldTo = (h) => h.ref || flag();
+function setLock(l) {
+  lock = l && { at: Date.now(), ...l };
+  S.lock = lock; // saved, so the number survives the phone reloading the page
+}
+const unlock = () => setLock(null);
+// The pin was moved by hand: a distance to the pin still holds, so he moves with it.
+function pinMoved() {
+  const h = heldNow();
+  if (h && !h.ref) setLock({ ...h, p: move(flag(), bear(flag(), h.p), h.d, 0) });
+}
+// The spot on the hole's line that is d yards from q, looking from the green back to the tee. Used when GPS has no idea.
+function onLine(q, d) {
+  const L = path();
+  for (let i = L.length - 1; i > 0; i--) {
+    const a = xy(L[i]),
+      b = xy(L[i - 1]);
+    for (let k = 0; k <= 1; k += 0.01) {
+      const p = ll([a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1])]);
+      if (dist(p, q) >= d) return move(q, bear(q, p), d, 0);
+    }
+  }
+  return move(q, bear(q, L[0]), d, 0);
+}
+function holdYou(d, ref) {
+  const q = ref || goal(),
+    b = base(),
+    was = dist(b, q),
+    gpsKnows = me || here();
+  setLock({ hole: S.hole, d, base: b, p: gpsKnows ? move(q, bear(q, b), d, 0) : onLine(q, d), ref });
+  save();
+  sel = null;
+  render();
+  if (gpsKnows && Math.abs(was - d) > 60) say(`That is ${n(Math.abs(was - d))} yds from where GPS has you. Check the number and the hole.`);
+  else if (!gpsKnows) say("Locked. Tap Me to slide yourself left or right.");
+}
+// The big number on the main screen: tap it to type what the rangefinder says.
+function askDist() {
+  if (putting === "read") {
+    putting = "place";
+    shown = "";
+    view = null;
+    render();
+    return askPaces();
+  }
+  if (mode === "pin") return;
+  const dot = target && dist(target, goal()) > 1.5 ? target : null,
+    h = heldNow();
+  pad({
+    title: `You to ${dot ? "your red dot" : mid ? "the middle of the green" : "the pin"}, yards`,
+    unit: h ? "locked" : "GPS",
+    val: n(dist(pos(), dot || goal())),
+    gps: true,
+    ok: "Lock it",
+    clear: h ? "Unlock" : "",
+    done: (v) => {
+      if (v == null) return letGo();
+      if (v < 5 || v > 650) return say("Enter from 5 to 650 yards.");
+      holdYou(v, dot || (mid ? green() : null));
+    },
+  });
+}
+function letGo() {
+  unlock();
+  save();
+  render();
+  say("Unlocked. Distances follow GPS again.");
+}
+// GPS has since had a good reading somewhere else, away from both where it had him then and where the number puts him: he has walked on.
+// Say so for a few seconds and let him decide.
+let doubted = { k: "", at: 0 };
+function heldDoubt() {
+  const h = heldNow();
+  if (!h || me || ball || putting || mode !== "target" || !here() || gps.acc > 12) return "";
+  if (dist(here(), h.p) < 30 || dist(here(), h.base) < 30) return "";
+  const k = [h.at, Math.round(dist(here(), h.p) / 40)].join();
+  if (doubted.k !== k) {
+    doubted = { k, at: Date.now() };
+    setTimeout(() => playing && status(), 8100);
+  }
+  return Date.now() - doubted.at < 8000 ? `GPS now has you ${n(dist(here(), heldTo(h)))} yds away. Your ${r1(h.d)} is still locked. Tap to unlock it.` : "";
+}
+$("distbox").onclick = askDist;
 // ===== store.js =====
 // ---- Course files kept on the phone
 // A course that is switched on is saved with the browser's Cache API under its address courses/<id>.json?v=<hash>,
@@ -972,7 +1073,7 @@ async function syncCourses() {
 let indexAsked = 0,
   newMap = false;
 async function checkIndex() {
-  if (COURSES.some(hasData) || Date.now() - indexAsked < 60000) return;
+  if (COURSES.some(hasData) || Date.now() - indexAsked < (playing ? 2e7 : 60000)) return; // once a round
   indexAsked = Date.now();
   try {
     const stop = new AbortController(),
@@ -1332,21 +1433,25 @@ function sheet(p) {
 // Tuned on PGCC, where it finds the false fronts and the tiered greens (8, 12, 14) a member named.
 let gmKey = "",
   gmVal = null;
-// Where a ball ends up after it lands at p, moving away from you fast enough to release d yards on the level.
+// Where a ball ends up after it lands at p, moving away from you fast enough to release d yards on the level of the green. Started off
+// the green, it is slowed by the longer grass until it gets there, the same as in puttAt().
 function release(p, A, d, path) {
   const g = 9.81,
     Y = 0.9144,
     mu = (1.829 * 1.829) / (2 * g * stimp() * 0.3048),
-    t = 0.04;
+    t = 0.04,
+    G = path && greenPoly(),
+    off = !!G && !inside(p, G);
   let x = 0,
     v = Math.sqrt(2 * mu * g * d * Y);
   for (let k = 0; k < (path ? 400 : 150); k++) {
     const q = Math.hypot(x, v);
     if (q < 0.06) break;
+    const m = off && !inside(p, G) ? mu / FRINGE : mu;
     const sx = (elev(move(p, A, 0, 0.7)) - elev(move(p, A, 0, -0.7))) / (1.4 * Y),
       sy = (elev(move(p, A, 0.7, 0)) - elev(move(p, A, -0.7, 0))) / (1.4 * Y);
-    x -= ((mu * g * x) / q + (5 / 7) * g * sx) * t;
-    v -= ((mu * g * v) / q + (5 / 7) * g * sy) * t;
+    x -= ((m * g * x) / q + (5 / 7) * g * sx) * t;
+    v -= ((m * g * v) / q + (5 / 7) * g * sy) * t;
     p = move(p, A, (v * t) / Y, (x * t) / Y);
     if (path) path.push(p);
   }
@@ -2066,6 +2171,225 @@ function puttNotes(path, D) {
   }
   return out;
 }
+// ===== short.js =====
+// short.js: chips and pitches. Where to land it, how it releases, and which shot is the better one.
+// A shot flies `carry` paces to the landing spot, then rolls. On a level stimp 10 green each club rolls a set number of paces for every
+// pace it carries (S.rolls). That is the rule of 12: the club's number taken from 12, with PW as 10 and the 50° as 11. The roll is then
+// run over the real slopes, so uphill, downhill and side slopes change the landing spot and the line.
+const SHORT_MAX = 50, // yards: closer than this, and off the green, is the short game
+  SHORTS = [
+    // id, club, kind, usual roll per pace of carry, how far out the distance tends to be (share of it), degrees offline, and the
+    // strokes that fat and thin ones cost. The last three are judgment, not measured: less loft is more forgiving.
+    ["p60", "60°", "pitch", 0.2, 0.13, 2.6, 0.1],
+    ["p54", "54°", "pitch", 0.35, 0.115, 2.4, 0.08],
+    ["c54", "54°", "chip", 0.8, 0.095, 2, 0.05],
+    ["c50", "50°", "chip", 1, 0.093, 2, 0.045],
+    ["cPW", "PW", "chip", 2, 0.088, 2, 0.03],
+    ["c9", "9 iron", "chip", 3, 0.085, 2, 0.02],
+    ["c8", "8 iron", "chip", 4, 0.085, 2, 0.02],
+  ],
+  KNOWN = 0.03, // strokes another club must save before it is suggested over the 54°, the one he chips with
+  // putts to hole out from so many feet, for a player around a 10 handicap
+  PUTTS = [[0, 1], [3, 1.08], [5, 1.3], [8, 1.55], [10, 1.65], [15, 1.82], [20, 1.92], [30, 2.06], [40, 2.17], [60, 2.38], [90, 2.7]];
+// How close players usually finish, in feet. By distance in yards: scratch players from the rough (Arccos; under 10 and over 40 yards are
+// filled in). By handicap: the average from inside 50 yards (Shot Scope), used to scale that.
+const CLOSE = [[0, 2], [5, 4], [10, 6.1], [15, 7.8], [20, 10], [25, 12.5], [30, 15.2], [35, 16.5], [40, 17.7], [50, 20]],
+  CLOSE_HCP = [[0, 10.6], [5, 13.2], [10, 14.8], [15, 17.8], [20, 19.5], [25, 22.5]],
+  usualFt = (D) => (curve(CLOSE, D) * curve(CLOSE_HCP, Math.max(0, S.hi))) / CLOSE_HCP[0][1];
+const curve = (T, x) => {
+    for (let i = 1; i < T.length; i++)
+      if (x <= T[i][0]) return T[i - 1][1] + ((T[i][1] - T[i - 1][1]) * (x - T[i - 1][0])) / (T[i][0] - T[i - 1][0]);
+    return T[T.length - 1][1];
+  },
+  rollsFor = (q) => (Number.isFinite(S.rolls[q[0]]) ? S.rolls[q[0]] : q[3]),
+  lying = (p) => {
+    const at = (k) => BOX.some((b) => b[0] === k && inside(p, b[1]));
+    return inside(p, greenPoly()) ? "green" : at("water") ? "water" : at("bunker") ? "sand" : "grass";
+  };
+// Strokes still to come from where the ball stops
+function toCome(p, h) {
+  const l = lying(p),
+    s = curve(PUTTS, dist(p, h) * 3);
+  return l === "green" ? s : l === "grass" ? s + 0.25 : l === "sand" ? Math.max(s, 1.7) + 0.9 : 3.6;
+}
+// One shot: carry c along bearing A, then release. Returns where it lands, its roll and where it stops.
+function playShort(p, A, c, ratio) {
+  const land = move(p, A, c, 0),
+    l = lying(land);
+  if (l === "sand" || l === "water") return { land, end: land, path: [land], dead: true };
+  const path = [land],
+    like = ratio * c, // paces it would roll on a level stimp 10 green
+    end = release(land, A, (like * stimp()) / 10, path);
+  return { land, end, path, like };
+}
+function shortShot(p, h, q) {
+  const D = dist(p, h),
+    b = bear(p, h),
+    ratio = rollsFor(q),
+    G = greenPoly();
+  let A = b,
+    lo = null;
+  for (let c = 1; c < D + 12; c += 0.5)
+    if (inside(move(p, b, c, 0), G) && inside(move(p, b, Math.max(0, c - 1.5), 0), G)) {
+      lo = c; // at least a pace and a half onto the green, so a slight miss still lands on it
+      break;
+    }
+  if (lo == null) return null;
+  // finish a foot past. Each try also turns the line by what the last one missed by
+  const want = D + 1 / 3,
+    go = (c) => {
+      const s = playShort(p, A, c, ratio),
+        e = bear(p, s.end),
+        d = dist(p, s.end),
+        t = turn(b, e);
+      if (d > 2 && Math.abs(t) < 50) A = b + turn(b, A) - t * 0.8;
+      return { ...s, far: d * Math.cos(t * DEG) - want };
+    };
+  let hi = D + 6,
+    s = null;
+  go(lo);
+  if (go(lo).far < 0) {
+    let a = lo;
+    for (let i = 0; i < 11; i++) {
+      const c = (a + hi) / 2;
+      go(c).far > 0 ? (hi = c) : (a = c);
+    }
+    lo = (a + hi) / 2;
+  }
+  go(lo);
+  let line = A;
+  // at least a pace and a half onto the green, so a slight miss still lands on it
+  const fits = (a, c) => lying(move(p, a, c, 0)) === "green" && inside(move(p, a, c - 1.5, 0), G),
+    miss = (a, c) => (fits(a, c) ? dist(playShort(p, a, c, ratio).end, h) : 1e9);
+  // On a tilted green the sums above can settle on a poor answer, so look around it for a better one
+  let m = miss(line, lo);
+  if (m > 0.7 && !drag)
+    for (const [a0, c0] of [[line, lo], [b, lo]]) {
+      let a = a0,
+        c = c0,
+        mm = miss(a, c);
+      for (let da = 4, dc = 2; da > 0.4; ) {
+        let moved = false;
+        for (const [x, y] of [[da, 0], [-da, 0], [0, dc], [0, -dc]]) {
+          const k = Math.abs(turn(b, a + x)) > 35 ? 1e9 : miss(a + x, c + y);
+          if (k < mm - 0.02) {
+            mm = k;
+            a += x;
+            c += y;
+            moved = true;
+          }
+        }
+        if (!moved) {
+          da /= 2;
+          dc /= 2;
+        }
+      }
+      if (mm < m) {
+        m = mm;
+        line = a;
+        lo = c;
+      }
+    }
+  if (m > 1e8) return null;
+  s = playShort(p, line, lo, ratio);
+  const out = (q[4] * D + 0.3) / (1 + ratio); // the whole shot is out by a share of its length, and the carry by its part of that
+  // nine shots either side of that one: a little short, long, left and right
+  let sum = 0;
+  for (const [x, wx1] of [[-1.2, 0.3], [0, 0.4], [1.2, 0.3]])
+    for (const [y, wy] of [[-1.2, 0.3], [0, 0.4], [1.2, 0.3]]) {
+      const z = playShort(p, line + y * q[5], Math.max(0.5, lo + x * out), ratio);
+      sum += wx1 * wy * toCome(z.end, h);
+    }
+  const leave = dist(s.end, h);
+  return {
+    id: q[0],
+    club: q[1],
+    kind: q[2],
+    ratio,
+    carry: lo,
+    roll: dist(s.land, h),
+    like: s.like,
+    land: s.land,
+    path: s.path,
+    end: s.end,
+    leave,
+    off: D * Math.tan(turn(b, line) * DEG), // yards right of the pin that the shot starts toward
+    strokes: sum + q[6],
+  };
+}
+let shortMemo = {};
+function shortGame(p, h) {
+  const key = [!!drag, COURSE.id, S.hole, stimp(), JSON.stringify(S.rolls), p.map((x) => x.toFixed(5)), h].join("|");
+  if (shortMemo.key === key) return shortMemo.v;
+  const L = SHORTS.map((q) => shortShot(p, h, q)).filter(Boolean),
+    cost = (s) => s.strokes + (s.club === "54°" ? 0 : KNOWN),
+    best = (k) => L.filter((s) => s.kind === k).sort((a, b) => cost(a) - cost(b))[0] || null,
+    pitch = best("pitch"),
+    chip = best("chip"),
+    first = pitch && chip ? (cost(pitch) < cost(chip) ? pitch : chip) : pitch || chip;
+  const v = first ? { all: L, pitch, chip, first } : null;
+  shortMemo = { key, v };
+  return v;
+}
+let shortPick = ""; // "pitch" or "chip" once he taps one; "" = the better one
+// The card and boxes for a chip or pitch. Called by render() after the usual ones have been filled in.
+function shortCard(r) {
+  const on = !!r.short;
+  setHidden($("shb"), !on || mode === "pin" || !!putting);
+  $("puttb").classList.toggle("hi", on); // clear of the Chip and Pitch buttons
+  setText("pll", on ? "Land it" : "Plays like");
+  setText("althd", on ? "Your options" : "Clubs either side");
+  setHidden($("aimhd"), on);
+  setHidden($("bias2").parentNode, on);
+  if (!on) return;
+  const { pitch, chip, first } = r.short,
+    s = r.shot,
+    other = s === pitch ? chip : pitch,
+    pc = (x) => paces(Math.max(1, x)),
+    ft = (x) => `${Math.max(1, n(x * 3))} ft`,
+    off = Math.abs(s.off * 3),
+    side = s.off > 0 ? "right" : "left",
+    name = (x) => `${x.club} ${x.kind}`,
+    // a warning only when no shot at all can be expected to stop as close as his handicap usually gets from here
+    usual = usualFt(r.dg),
+    bestFt = Math.min(...r.short.all.map((x) => x.leave)) * 3,
+    hard = bestFt > usual;
+  for (const [k, x] of [["chip", chip], ["pitch", pitch]]) {
+    const e = $("sh" + k);
+    setHidden(e, !x);
+    if (x) setAttr(e, "aria-pressed", x === s);
+    if (x) setText("sh" + k + "t", `${k[0].toUpperCase() + k.slice(1)} ${x.club}`);
+  }
+  setHTML("pl", pc(s.carry).replace(/ (pace\w*)/, " <span class=u>$1</span>"));
+  setText("plw", `then rolls ${pc(s.roll)}`);
+  setText("sl", s === first ? "Better shot" : "Other shot");
+  setText("sg", name(s));
+  setText("aim", off < 0.75 ? "At the pin" : `${off < 1.5 ? "1 ft" : `${n(off)} ft`} ${side}`);
+  // up or down to the landing spot: a pitch comes down at about 45 degrees and a chip flatter, so height costs a chip more
+  const climb = ((elev(s.land) - elev(r.p)) * YD) * (s.kind === "pitch" ? 1 : 1.6);
+  setText("fing", Math.abs(climb) >= 1 ? `Fly it like ${n(s.carry + climb)}` : "");
+  const d = other ? other.strokes - s.strokes : 0;
+  setText("why", `Releases like a ${paces(Math.max(0.5, s.like)).replace(/ paces?/, "")}-pace putt.` + (hard ? ` Hard to get close: about ${ft(bestFt / 3)} away is the best there is.` : ""));
+  setText("lie", !other
+    ? ""
+    : Math.abs(d) < 0.05
+      ? `Little to choose between this and the ${name(other)}`
+      : d > 0
+        ? `Safer than the ${name(other)}`
+        : `The ${name(other)} is safer here`);
+  $("why").style.display = "";
+  sheetHTML("win", "");
+  sheetHTML("aimb", "");
+  setText("plh", "Chip or pitch");
+  sheetHTML("brk", row("Lands", `${pc(s.carry)} away`) + row("Rolls", `${pc(s.roll)} to the pin`) + row("Releases like", `a level ${paces(Math.max(0.5, s.like)).replace(/ paces?/, "")}-pace putt`) + row(`Usual for a ${hiText()} handicap from here`, `${n(usual)} ft away`) + row("Starts toward", off < 0.75 ? "the pin" : `${n(off)} ft ${side} of it`));
+  sheetHTML("alts", r.short.all.map((x) => row(`${esc(name(x))}: ${x.leave > 4 ? "runs too far" : `carry ${n(x.carry)}, roll ${n(x.roll)}`}`, `${(x.strokes + 1).toFixed(2)} strokes`)).join("") +
+    `<p class="m">Strokes to finish the hole, averaged over your usual small misses. This is an estimate: it allows for the slope and speed of the green, but not for your lie, the grass or the wind. Set how much each club rolls in the menu, under My clubs.</p>`);
+}
+for (const k of ["chip", "pitch"])
+  $("sh" + k).onclick = () => {
+    shortPick = k;
+    render();
+  };
 // ===== shot.js =====
 // shot.js: each club's pattern, the safe window at a green, and solve(): the club, aim and plays-like number for the shot.
 const norm = (c) => c.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -2290,6 +2614,11 @@ function solve(noPick, quick) {
       };
     }
   }
+  // off the green and close: a chip or a pitch, unless he has picked a club or a spot of his own
+  if (!own && !target && !S.tour && !oldTests() && patch() && dist(p, g) <= SHORT_MAX && lying(p) !== "water") {
+    const q = shortGame(p, g);
+    if (q) return { p, g, dg, t: g, D: dg, b: bear(p, g), kind: "green", close: true, short: q, shot: q[shortPick] || q.first };
+  }
   if (D < 8) return { p, g, dg, t, D, b, kind, close: true };
   const all = clubs.map((x) => ({ x, ...sim(x, c) }));
   const w = dist(t, g) < 30 ? safeWindow(p, t) : null,
@@ -2374,17 +2703,145 @@ function solve(noPick, quick) {
     over: fin - D,
   };
 }
+// ===== smart.js =====
+// smart.js: the smarter target. Every shot is a spread, not a line, so this finds the spot to aim at that leaves the fewest strokes
+// on average, allowing for short-siding, sand, water, drop-offs, three-putts and the usual miss short.
+const SM = {
+    cell: 1.5, // yards between points of the strokes map
+    half: 75, // yards covered either side of the pin
+    wide: 1.15, // he spreads the ball a little more on the course than on the launch monitor
+    fat: 0.15, // share of shots struck poorly
+    fatShort: 0.1, // and how far short they finish, as a share of the distance
+    gain: 0.04, // strokes it must save before it is worth showing
+    move: 3, // and yards it must be from the pin
+  },
+  // strokes to hole out for a player around a 10 handicap. Judgment built on published strokes-gained tables, not his own rounds
+  ROUGH = [[0, 2.2], [3, 2.25], [10, 2.45], [20, 2.62], [30, 2.72], [50, 2.85], [100, 3.05], [150, 3.3]],
+  GAUSS = [[-2.2, 0.03], [-1.4, 0.11], [-0.7, 0.21], [0, 0.3], [0.7, 0.21], [1.4, 0.11], [2.2, 0.03]];
+// What a ball at p costs from here on, and why: [strokes, sand, water, short side, long putt]
+function costAt(p, h, G) {
+  const d = dist(p, h);
+  if (inside(p, G)) {
+    const up = (elev(p) - elev(h)) * YD, // yards above the hole: downhill putts are harder to leave close
+      tilt = d > 2 ? Math.max(-0.05, Math.min(0.15, (up / d) * 3)) : 0,
+      s = curve(PUTTS, d * 3) + tilt;
+    return [s, 0, 0, 0, Math.max(0, s - 2)];
+  }
+  const at = (k) => BOX.some((b) => b[0] === k && inside(p, b[1]));
+  if (at("water")) return [1 + curve(ROUGH, Math.max(25, d + 10)), 1, 1, 0, 0].map((x, i) => (i === 1 ? 0 : x));
+  // green to work with: from the edge to the pin, on the line he would chip on
+  const b = bear(p, h);
+  let e = 0;
+  while (e < d && !inside(move(p, b, e, 0), G)) e += 1.5;
+  const tight = Math.max(0, 10 - (d - e)) * 0.035,
+    deep = patch() && d < 45 && (elev(green()) - elev(p)) * 3.281 > DROP ? 0.1 : 0,
+    sand = at("bunker") ? 0.35 : 0;
+  return [curve(ROUGH, d) + tight + deep + sand, sand, 0, tight + deep, 0];
+}
+let smMap = {},
+  smMemo = {};
+function strokesMap(h) {
+  const key = [COURSE.id, S.hole, h].join();
+  if (smMap.key === key) return smMap;
+  const N = Math.round((2 * SM.half) / SM.cell) + 1,
+    G = greenPoly(),
+    V = [];
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) V.push(costAt(move(h, 0, j * SM.cell - SM.half, i * SM.cell - SM.half), h, G));
+  return (smMap = { key, N, V });
+}
+function smartTarget(r) {
+  const h = flag(),
+    G = greenPoly();
+  if (S.tour || putting || mid || !G || !r.pat || r.dg > 235 || dist(r.p, h) < 40 || inside(r.p, G)) return null;
+  const key = [COURSE.id, S.hole, h, r.p.map((x) => x.toFixed(5)), S.bias, wx.at, S.bag, S.wedges].join("|");
+  if (smMemo.key !== key) {
+    // the club for the pin itself sets the spread, so the answer doesn't change when he takes it
+    const t0 = target;
+    target = null;
+    const q = t0 || r.own ? solve(true, true) : r;
+    target = t0;
+    smMemo = { key, v: q.c && q.pat && q.kind === "green" ? findSmart(q, h, G) : null };
+  }
+  const v = smMemo.v;
+  return v && { ...v, on: !!target && dist(target, v.p) < 0.5 };
+}
+function findSmart(r, h, G) {
+  const M = strokesMap(h),
+    D = dist(r.p, h),
+    b = bear(r.p, h),
+    sa = Math.sin(b * DEG),
+    ca = Math.cos(b * DEG),
+    f = r.pat,
+    L11 = Math.sqrt(f.vv) * r.k * SM.wide,
+    L21 = (f.vs / Math.sqrt(f.vv)) * r.k * SM.wide,
+    L22 = Math.sqrt(Math.max(f.ss - f.vs ** 2 / f.vv, 0.01)) * r.k * SM.wide,
+    look = (y, x) => {
+      // y yards past the pin, x yards right of it, seen from the ball
+      const i = Math.round((y * sa + x * ca + SM.half) / SM.cell),
+        j = Math.round((y * ca - x * sa + SM.half) / SM.cell);
+      return M.V[Math.max(0, Math.min(M.N - 1, j)) * M.N + Math.max(0, Math.min(M.N - 1, i))];
+    },
+    value = (y, x) => {
+      const S0 = [0, 0, 0, 0, 0];
+      for (const [u, wu] of GAUSS)
+        for (const [w, ww] of GAUSS) {
+          const long = L11 * u,
+            side = L21 * u + L22 * w,
+            a = look(y + long, x + side),
+            c = look(y - SM.fatShort * D + 1.4 * long, x + 1.4 * side),
+            k = wu * ww;
+          for (let i = 0; i < 5; i++) S0[i] += k * ((1 - SM.fat) * a[i] + SM.fat * c[i]);
+        }
+      return S0;
+    };
+  const at0 = value(0, 0);
+  let best = [at0[0], 0, 0];
+  for (let y = -16; y <= 16; y += 2)
+    for (let x = -18; x <= 18; x += 2) {
+      if (!inside(move(h, b, y, x), G)) continue;
+      const s = value(y, x)[0] + Math.hypot(x, y) * 1e-4;
+      if (s < best[0]) best = [s, y, x];
+    }
+  const [s, y, x] = best,
+    gain = at0[0] - s;
+  if (gain < SM.gain || Math.hypot(x, y) < SM.move) return null;
+  const v = value(y, x),
+    why = [[at0[2] - v[2], "less water"], [at0[1] - v[1], "less sand"], [at0[3] - v[3], "avoids the short side"], [at0[4] - v[4], "shorter putts"]].sort((a, c) => c[0] - a[0])[0];
+  return { p: move(h, b, y, x), y, x, gain, why: why[0] > 0.01 ? why[1] : "safer miss" };
+}
+function smartUI(r) {
+  const q = mode === "target" && !r.short ? r.smart : null;
+  setHidden($("smt"), !q);
+  if (!q) return;
+  const t = [Math.abs(q.x) >= 1 && `${n(Math.abs(q.x))} ${q.x > 0 ? "right" : "left"}`, Math.abs(q.y) >= 1 && `${n(Math.abs(q.y))} ${q.y > 0 ? "long" : "short"}`].filter(Boolean).join(", ");
+  setText("smtt", q.on ? "Smart target on" : `Smart target: ${t}`);
+  setText("smts", q.on ? "Tap to go back to the pin" : `${q.why[0].toUpperCase() + q.why.slice(1)}. Tap to use it`);
+  $("smt").classList.toggle("on", q.on);
+  $("smt").classList.toggle("g", zoom === "green");
+}
+$("smt").onclick = () => {
+  const q = last && last.smart;
+  if (!q) return;
+  target = q.on ? null : q.p;
+  sel = null;
+  render();
+};
 // ===== pad.js =====
 // pad.js: the app's own number pad. Used instead of the phone's keyboard for every number, for two reasons: the number that is
 // already there starts selected, so the first key replaces it; and the phone never records typing, so shaking it in a pocket
 // does not bring up "Undo Typing".
 let padNow = null;
 // o = { title, val, unit, sign: "-" or "+" when the number may carry one, side: "L"/"R" to offer a side as well, ok: the wording on the big button, gps: show the GPS light, clear: a label
-//       for a button that returns null, done: (number or null, side) => {} }
+//       for a button that returns null, aim: true to show the arrow along the top of the phone with a hint under the title,
+//       check: (number) => "" or what is wrong, in which case the pad stays open, done: (number or null, side) => {} }
 function pad(o) {
   padNow = { ...o, buf: o.val == null || o.val === "" ? "" : String(o.val), fresh: true };
   $("padt").textContent = o.title;
   $("padu").textContent = o.unit || "";
+  $("dPad").classList.toggle("aiming", !!o.aim);
+  $("padh").hidden = !o.aim;
+  $("padh").textContent = o.hint || "";
+  padSay("");
   $("paddot").hidden = !o.gps;
   $("pads").hidden = !o.side;
   $("padc").hidden = !o.clear;
@@ -2398,6 +2855,12 @@ function pad(o) {
   padShow();
   if (!$("dPad").open) $("dPad").showModal();
 }
+const padSay = (t) => {
+    $("padmsg").textContent = t;
+  },
+  setAim = (t) => {
+    if ($("padh").textContent !== t) $("padh").textContent = t;
+  };
 function padShow() {
   const p = padNow;
   $("padv").textContent = p.buf.replace("-", "−") || " ";
@@ -2425,6 +2888,8 @@ function padDone(cleared) {
   const p = padNow,
     v = parseFloat(p.buf);
   if (!cleared && !Number.isFinite(v)) return;
+  const wrong = !cleared && p.check ? p.check(v) : "";
+  if (wrong) return padSay(wrong);
   padNow = null;
   $("dPad").close();
   p.done(cleared ? null : v, p.side, p.buf);
@@ -2442,6 +2907,9 @@ $("pads").onclick = (e) => {
 };
 $("padd").onclick = () => padDone(false);
 $("padc").onclick = () => padDone(true);
+$("dPad").addEventListener("close", () => {
+  if (!$("dPad").open) stopTurn(); // closed for good, not just moving to the next number
+});
 addEventListener("keydown", (e) => {
   // a real keyboard, when the page is open on a computer
   if (!padNow || !$("dPad").open) return;
@@ -2480,58 +2948,359 @@ if (!oldTests()) {
     });
   });
 }
-// ===== pins.js =====
-// pins.js: placing the flag from rangefinder readings, pin sheets (links), and the Pin panel.
-// Put the flag D yards away. The flag must be on the green, so if GPS disagrees by a little, your spot moves instead of the flag.
-function setPin(D, b) {
-  const p = pos() === (lock && lock.p) ? lock.base : base(),
-    o0 = p,
-    F = frontBack(o0, green());
-  if (!F || !(D >= 5)) return false;
-  const V = greenPoly().map((q) => dist(o0, q)),
+// ===== laser.js =====
+// laser.js: placing the pin with the rangefinder.
+// A typed distance belongs to the pin and to the spot it was shot from, so it is an arc on the green. He walks on freely.
+//   one arc:  the pin slides along it
+//   two arcs: the pin is where they cross, and is locked until he unlocks it. A third distance replaces the older one.
+// S.reads[hole] = up to two { id, at: where he stood, o: the middle of the arc, d: yards, s: how sure, pm/line/gap/alt on the newest }
+// S.numbers[hole] = a pin typed from a pin sheet; S.chose[hole] = true once he has settled laser or sheet on this hole
+const SAME_SPOT = 10, // yards: typed again from this close, it corrects the earlier distance
+  FITS = 5, // yards the laser and the pin sheet may differ before he is asked
+  MISS_MAX = 8; // yards two arcs may miss each other before the new one is refused
+const readings = () => S.reads[S.hole] || [],
+  // from the pin sheet and not moved or unlocked since
+  sheetHeld = () => !readings().length && !oldTests() && !S.hold[S.hole] && !!sheetPin() && !!S.pins[S.hole] && dist(flag(), sheetPin()) < 0.3,
+  pinLocked = () => readings().length > 1 || S.hold[S.hole] === "hand" || sheetHeld(),
+  setHold = (v) => {
+    const q = { ...S.hold };
+    if (v) q[S.hole] = v;
+    else delete q[S.hole];
+    S.hold = q;
+  },
+  setReads = (L) => {
+    S.reads = { ...S.reads, [S.hole]: L };
+  },
+  putPin = (p) => {
+    S.pins = { ...S.pins, [S.hole]: p };
+    pinMoved();
+  },
+  shotFrom = () => {
+    const h = heldNow();
+    return h ? h.p : base();
+  },
+  // still standing where he shot one of them? Then the number he typed is the one to show, however GPS wobbles
+  nearShot = () => {
+    const b = base(),
+      L = readings();
+    for (let i = L.length - 1; i >= 0; i--) if (dist(b, L[i].at) < (me ? 0.5 : SAME_SPOT)) return L[i];
+    return null;
+  },
+  sheetPin = () => S.numbers[S.hole] || (sheetOn() ? sheetOn().pins[S.hole] : null) || null;
+let pinAsk = null; // { hole, text } while he has to choose between the laser and the pin sheet
+// The pin must be on the green. If the distance falls a little outside it, GPS is out, so the spot he shot from moves instead.
+function fitSpot(D, at) {
+  const G = greenPoly();
+  if (!G || !(D >= 5)) return null;
+  const V = G.map((q) => dist(at, q)),
     lo = Math.min(...V) + 1.5,
     hi = Math.max(...V) - 1.5,
     miss = D < lo ? D - lo : D > hi ? D - hi : 0;
-  if (Math.abs(miss) > 20) return false;
-  const o = miss ? move(o0, bear(o0, green()), -miss, 0) : o0,
-    t = b ?? bear(o, flag()),
-    A = arc(o, D, t);
-  if (!A) return false;
-  lock = { hole: S.hole, base: p, p: o };
-  S.pins = { ...S.pins, [S.hole]: move(o, clampB(t, A), D, 0) };
-  mid = false;
-  target = null;
-  sel = null;
-  save();
-  return { miss };
+  if (Math.abs(miss) > 20) return null;
+  return { o: miss ? move(at, bear(at, green()), -miss, 0) : at, miss };
 }
-function reading(D) {
-  // a distance typed from your rangefinder: remember it with where you stood, and cross it with earlier ones
-  const o = pos() === (lock && lock.p) ? lock.base : base(),
-    s = Math.hypot(1, me ? 4 : here() ? Math.max(2.5, (gps.acc * YD) / 1.5) : 5),
-    L = (S.reads[S.hole] || []).filter((q) => dist(q.o, o) > 15).slice(-3),
-    A = [...L, { o, d: D, s }];
-  const x = setPin(D);
-  if (!x) return x;
-  S.reads = { ...S.reads, [S.hole]: A };
-  let c = null;
-  if (L.length) {
-    c = cross(A);
-    // use the best spot whatever its accuracy, and say how good it is and what limits it
-    if (c && c.fit < 2.2) {
-      const y = setPin(D, bear(pos(), c.p));
-      if (y) {
-        c.used = true;
-        A[A.length - 1].pm = c.pm;
-        A[A.length - 1].res = c.pm <= PM ? "" : spread(A, c.p) < LINE_DEG ? "line" : "gps";
-      }
-    } else if (c && c.fit >= 2.2) c.bad = true;
-    if (!(c && c.used)) A[A.length - 1].res = c && c.bad ? "bad" : "line";
-    if (c) c.res = A[A.length - 1].res;
+// Where two arcs cross, on the green or just off its edge
+function crossings(a, b) {
+  const A = xy(a.o),
+    B = xy(b.o),
+    R = a.d / YD,
+    r = b.d / YD,
+    dx = B[0] - A[0],
+    dy = B[1] - A[1],
+    L = Math.hypot(dx, dy);
+  if (L < 1 || L > R + r || L < Math.abs(R - r)) return [];
+  const x = (L * L + R * R - r * r) / (2 * L),
+    y = Math.sqrt(Math.max(0, R * R - x * x));
+  return [1, -1]
+    .map((s) => ll([A[0] + (x * dx - s * y * dy) / L, A[1] + (x * dy + s * y * dx) / L]))
+    .filter((p) => dist(p, onGreen(p)) < 3);
+}
+// Put the pin where the arcs say. Returns null, or { bad: yards } when two arcs miss each other by too much.
+function solvePin() {
+  const L = readings(),
+    q = L[L.length - 1],
+    near = sheetPin() || flag();
+  if (!q) return null;
+  for (const k of ["pm", "line", "gap", "alt"]) delete q[k];
+  if (L.length === 1) {
+    const b = bear(q.o, flag()),
+      A = arc(q.o, q.d, b);
+    if (A) putPin(move(q.o, clampB(b, A), q.d, 0));
+    return null;
+  }
+  const X = crossings(L[0], q).sort((a, b) => dist(a, near) - dist(b, near)),
+    c = cross(L);
+  let p = X[0];
+  if (!p) {
+    if (!c) return { bad: 99 };
+    const gap = Math.max(...L.map((r) => Math.abs(dist(r.o, c.p) - r.d)));
+    if (gap > MISS_MAX) return { bad: gap };
+    p = c.p;
+    q.gap = gap;
+  }
+  q.pm = c ? Math.max(2, Math.ceil(c.pm)) : 5;
+  q.line = spread(L, p) < LINE_DEG;
+  q.alt = X[1] && dist(X[1], p) > 4 ? X[1] : null;
+  putPin(p);
+  return null;
+}
+// A distance from the rangefinder. slot = the arc he tapped to replace; spot = where from, if not where he stands now.
+// Returns false when it can't reach this green from there.
+function takeShot(D, slot, spot, quietly) {
+  const old = readings(),
+    was = slot == null ? null : old[slot];
+  let at = spot || shotFrom();
+  if (was && dist(was.at, at) < SAME_SPOT) at = was.at; // the same shot, typed again
+  const f = fitSpot(D, at);
+  if (!f) return false;
+  const q = { id: Date.now(), at, o: f.o, d: D, s: Math.hypot(1, me ? 4 : here() ? Math.max(2.5, (gps.acc * YD) / 1.5) : 5) },
+    L = old.filter((r, i) => i !== slot && dist(r.at, at) > SAME_SPOT).map((r) => ({ ...r })),
+    pin0 = S.pins;
+  setReads([...L, q].slice(-2));
+  const hold0 = S.hold;
+  setHold("");
+  const x = solvePin();
+  target = null;
+  mid = false;
+  sel = null;
+  if (x) {
+    setReads(old);
+    S.pins = pin0;
+    S.hold = hold0;
+    save();
+    render();
+    say(`That misses your other arc by ${n(Math.min(x.bad, 99))} yds, so it was not used. Check the number, or shoot it again.`);
+    return true;
+  }
+  sheetCheck();
+  save();
+  render();
+  tellShot(quietly);
+  return true;
+}
+function shotText() {
+  const L = readings(),
+    q = L[L.length - 1],
+    fits = sheetPin() ? " It agrees with the pin sheet." : "";
+  if (!q) return "";
+  if (L.length < 2) return `The pin is on your ${r1(q.d)}-yard arc.${fits || " Shoot it again from well off to one side to pin it down."}`;
+  return `Pin locked from ${r1(L[0].d)} and ${r1(q.d)}, good to about ${q.pm} yds.${q.gap ? " The arcs don't quite meet, so it is at the closest point." : ""}${q.line ? " Your two spots were nearly in line with it, so left and right are the least sure." : ""}${fits}`;
+}
+// The Pin screen already says all this at the top, unless there is a pin sheet to agree with or the arcs did not quite meet
+function tellShot(quietly) {
+  const q = readings()[readings().length - 1];
+  if (!quietly && !pinAsk && q && (mode !== "pin" || sheetPin() || q.gap || q.line)) say(shotText());
+}
+// Does the laser agree with the pin sheet? If not, he chooses.
+function sheetCheck() {
+  const p = sheetPin(),
+    L = readings(),
+    q = L[L.length - 1];
+  pinAsk = null;
+  if (!p || !q || S.chose[S.hole]) return;
+  const gap = L.length > 1 ? dist(flag(), p) : Math.abs(dist(q.o, p) - q.d),
+    slack = Math.max(FITS, L.length > 1 ? q.pm + 1 : !me && here() ? gps.acc * YD + 1 : FITS);
+  if (gap <= slack) return;
+  pinAsk = {
+    hole: S.hole,
+    text:
+      L.length > 1
+        ? `Your laser puts the pin ${n(gap)} yards from where the pin sheet has it.`
+        : `You shot ${r1(q.d)}, but the pin sheet's pin is ${n(dist(q.o, p))} from there.`,
+  };
+}
+function choosePin(laser) {
+  pinAsk = null;
+  if (laser) S.chose = { ...S.chose, [S.hole]: true };
+  else {
+    setReads([]);
+    putPin(sheetPin());
+    setHold("");
   }
   save();
-  return { ...x, c };
+  render();
+  say(laser ? shotText() : "Using the pin sheet. Your laser arcs are cleared.");
 }
+function freePin() {
+  setReads([]);
+  setHold(sheetPin() ? "free" : "");
+  const c = { ...S.chose };
+  delete c[S.hole];
+  S.chose = c;
+  pinAsk = null;
+  save();
+  render();
+  say("Pin unlocked. It stays there until you move it.");
+}
+const lockedSay = () =>
+  say(
+    readings().length > 1
+      ? `The pin is locked by your two distances. ${putting ? "Tap its padlock" : "Tap Unlock"} to move it freely, or tap an arc to change it.`
+      : `The pin is locked ${sheetHeld() ? "from the pin sheet" : "where you put it"}. ${putting ? "Tap its padlock" : "Tap Unlock"} to move it.`,
+  );
+// Slide the pin to q: along its arc if it has one, otherwise anywhere on the green. False when it is locked.
+function slidePin(q) {
+  const L = readings();
+  if (pinLocked()) return false;
+  if (L.length) {
+    const w = bear(L[0].o, q),
+      A = arc(L[0].o, L[0].d, w);
+    if (A) putPin(move(L[0].o, clampB(w, A), L[0].d, 0));
+  } else putPin(onGreen(q));
+  return true;
+}
+// Type the rangefinder's distance to the pin
+function askLaser() {
+  const q = nearShot();
+  pad({
+    title: "You to the pin, yards",
+    unit: q ? "shot from here" : me ? "from your spot" : "GPS",
+    val: q ? r1(q.d) : n(dist(pos(), flag())),
+    gps: true,
+    ok: "Enter",
+    done: (v) => shoot(v),
+  });
+}
+// Tap an arc in the Pin screen: change that distance, or shoot it afresh from where he is now
+function askArc(i) {
+  const q = readings()[i];
+  if (!q) return;
+  const same = dist(q.at, shotFrom()) < SAME_SPOT;
+  pad({
+    title: "Replace this distance",
+    unit: same ? "yds, same spot" : "yds, from where you are",
+    val: r1(q.d),
+    ok: "Replace it",
+    gps: !same,
+    clear: "Remove this arc",
+    done: (v) => {
+      if (v == null) {
+        setReads(readings().filter((r, j) => j !== i));
+        solvePin();
+        sheetCheck();
+        save();
+        return render();
+      }
+      shoot(v, i);
+    },
+  });
+}
+// The number counts at once. Where he stands matters too, so a careful GPS fix follows and the arc is redrawn from there.
+function shoot(v, slot) {
+  const old = slot == null ? null : readings()[slot],
+    settled = me || heldNow() || !here() || oldTests() || (old && dist(old.at, shotFrom()) < SAME_SPOT),
+    done = takeShot(v, slot, null, !settled);
+  const fail = () => {
+    // GPS must be well out. He trusts the rangefinder, so the pin stays and he moves
+    if (S.pins[S.hole] && Math.abs(dist(shotFrom(), flag()) - v) < 80) {
+      setLock({ hole: S.hole, d: v, base: base(), p: move(flag(), bear(flag(), base()), v, 0) });
+      save();
+      render();
+      say("GPS looks well out, so the pin stayed and your spot moved to match.");
+    } else {
+      render();
+      say(`${r1(v)} yds doesn't reach this green from here. Check the number and the hole.`);
+    }
+  };
+  if (settled) return done || fail();
+  const hole = S.hole,
+    mine = done ? readings()[readings().length - 1] : null;
+  pdWait = done ? null : v;
+  pdChecking = true;
+  render();
+  gpsFix(6000).then((f) => {
+    pdChecking = false;
+    pdWait = null;
+    const L = readings(),
+      k = mine ? L.findIndex((r) => r.id === mine.id && r.d === v) : -1;
+    if (!playing || S.hole !== hole) return;
+    if (mine && k < 0) return render(); // changed or cleared meanwhile
+    if (f && !me && dist(f.p, mine ? mine.at : base()) < 60) {
+      if (mine) setReads(L.filter((r, i) => i !== k));
+      if (takeShot(v, null, f.p)) return;
+      if (mine) setReads(L);
+    }
+    if (mine) {
+      solvePin();
+      sheetCheck();
+      save();
+      render();
+      tellShot();
+    } else fail();
+  });
+}
+// ---- drawing
+let arcTags = []; // where the yardage tags are on the map, for tapping: [x, y, which arc]
+function arcMarks(P, k, W, Q, TOP, BOT) {
+  let o = "";
+  arcTags = [];
+  readings().forEach((q, i, L) => {
+    const E2 = sides(q.o),
+      pad8 = Math.min(40, 7 / q.d / DEG),
+      w = ((turn(E2[0], E2[1]) + 360) % 360) + 2 * pad8,
+      pts = [];
+    for (let j = 0; j <= 60; j++) pts.push(P(move(q.o, E2[0] - pad8 + (w * j) / 60, q.d, 0)));
+    const d = pts.map(J).join("L"),
+      on = pts.filter((a) => a[0] > 22 && a[0] < W - 22 && a[1] > TOP + 4 && a[1] < Q - BOT - 4),
+      f = P(flag()),
+      clear = on.filter((a) => Math.hypot(a[0] - f[0], a[1] - f[1]) > 42), // not on top of the flag
+      t = clear.length ? (i ? clear[clear.length - 1] : clear[0]) : null,
+      faint = L.length > 1 && !i ? 0.75 : 1;
+    o += `<g class="arc" opacity="${faint}"><path d="M${d}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><path d="M${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/></g>`;
+    if (t) {
+      const s = r1(q.d),
+        hw = s.length * 4.6 + 9;
+      arcTags.push([t[0], t[1], i]);
+      o += `<g class="arctag"><rect x="${t[0] - hw}" y="${t[1] - 12}" width="${2 * hw}" height="24" rx="7" fill="#fff" stroke="#0b1f26" stroke-width="1.5"/><text x="${t[0]}" y="${t[1] + 5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#0a3d4a">${s}</text></g>`;
+    }
+  });
+  return o;
+}
+const ghostFlag = (x, y, t) =>
+  `<g class="ghost" opacity=".8"><circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#0b1f26" stroke-width="1.5"/><path d="M${x} ${y}V${y - 30}" stroke="#0b1f26" stroke-width="2"/><path d="M${x} ${y - 30}l18 6-18 6z" fill="#fff" stroke="#0b1f26" stroke-width="1.5"/>${t ? `<text x="${x}" y="${y + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#0b1f26" stroke="#fff" stroke-width="3.5" paint-order="stroke">${t}</text>` : ""}</g>`;
+// What a tap in the Pin screen landed on: the other crossing, a yardage tag, or an arc away from the flag
+function tapArc(e) {
+  const L = readings(),
+    q = L[L.length - 1],
+    b = $("map").getBoundingClientRect(),
+    x = e.clientX - b.left,
+    y = e.clientY - b.top,
+    px = (p) => {
+      const a = wrap(p, view.v);
+      return [(a[0] - view.x0) / view.k, (a[1] - view.y0) / view.k];
+    },
+    far = (a) => Math.hypot(a[0] - x, a[1] - y);
+  if (!q) return false;
+  const tag = arcTags.map((t) => [far(t), t[2]]).sort((a, c) => a[0] - c[0])[0];
+  if (tag && tag[0] < 26) {
+    askArc(tag[1]);
+    return true;
+  }
+  if (q.alt && far(px(q.alt)) < 26) {
+    const p = flag();
+    putPin(q.alt);
+    q.alt = p;
+    sheetCheck();
+    save();
+    render();
+    return true;
+  }
+  if (far(px(flag())) < 26) return false;
+  const p = at(e),
+    hit = L.map((r, i) => [Math.abs(dist(p, r.o) - r.d) / YD / view.k, i]).sort((a, c) => a[0] - c[0])[0];
+  if (hit[0] > 16) return false;
+  askArc(hit[1]);
+  return true;
+}
+function askUI() {
+  const on = !!pinAsk && pinAsk.hole === S.hole && putting !== "read" && (mode === "pin" || zoom === "green");
+  setHidden($("askb"), !on);
+  if (on) setText("askt", pinAsk.text + " Which one?");
+}
+$("asklaser").onclick = () => choosePin(true);
+$("asksheet").onclick = () => choosePin(false);
+// ===== pins.js =====
+// pins.js: placing the flag from rangefinder readings, pin sheets (links), and the Pin panel.
 // The widest angle at the flag between any two of the spots you shot it from. Opposite sides of the flag (180°) are in line too.
 const spread = (R, p) => {
   let w = 0;
@@ -2541,10 +3310,6 @@ const spread = (R, p) => {
       w = Math.max(w, Math.min(t, 180 - t));
     }
   return w;
-};
-const LIMIT = {
-  line: " Your spots were nearly in line, so left and right are the least sure.",
-  gps: " GPS is weak here, which limits it.",
 };
 // ---- where the flag must be, given every rangefinder reading on this hole. Each spot on the green is weighed by how well it fits
 // all the distances, allowing for GPS error. Returns the best spot and how far off it could be in its least certain direction.
@@ -2696,7 +3461,9 @@ function readSheet(t) {
   if (playing && sheetOn()) {
     S.pins = { ...S.pins, ...pins };
     S.reads = {};
-    lock = null;
+    S.chose = {};
+    S.hold = {};
+    unlock();
     target = null;
     mid = false;
   }
@@ -2787,67 +3554,44 @@ const hashPins = () => {
   takeSheet(t);
 };
 addEventListener("hashchange", hashPins);
-const pinAt = (D, b, typed) => {
-  const was = S.pins,
-    x = typed ? reading(D) : setPin(D, b);
-  if (x && !typed) {
-    const L = S.reads[S.hole];
-    if (L && L.length && L[L.length - 1].pm) {
-      L[L.length - 1].slid = true;
-      save();
-    }
-  }
-  if (!x) say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);
-  else if (x.c && x.c.used) {
-    say(
-      `Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2, Math.ceil(x.c.pm))} yds.${LIMIT[x.c.res] || ""} Slide it if you see better.`,
-    );
-  } else if (x.c && x.c.bad)
-    say("These distances don't agree with each other. Check the numbers, or remove the pin and start again.");
-  else if (x.c) say("Your spots are too nearly in line to tell left from right. Shoot again from farther to the side.");
-  else if (Math.abs(x.miss) >= 3) say(`GPS was about ${n(Math.abs(x.miss))} yds off, so your spot moved to match.`);
+// The pin D yards from him on the bearing b, or as near as the green allows. Not a reading: only moves the pin.
+function setPin(D, b) {
+  const q = readings()[0],
+    o = q ? q.o : pos(),
+    f = fitSpot(D, o);
+  if (!f) return false;
+  const t = b ?? bear(f.o, flag()),
+    A = arc(f.o, D, t);
+  if (!A) return false;
+  putPin(move(f.o, clampB(t, A), D, 0));
+  target = null;
+  mid = false;
+  sel = null;
+  save();
   render();
-  return x;
-};
-const FA = () => Math.atan(S.finger / S.arm) / DEG;
+  return true;
+}
 function pinUI() {
-  const o = pos(),
-    p = flag(),
-    D = dist(o, p),
-    b = bear(o, p),
-    A = arc(o, D, b),
-    E2 = sides(o);
-  if (document.activeElement !== $("pd")) $("pd").value = n(D);
-  $("pside")
-    .querySelectorAll("button")
-    .forEach((e) => e.setAttribute("aria-pressed", +e.dataset.s === side));
-  $("pinp").classList.toggle("near", (turn(E2[0], E2[1]) + 360) % 360 > 35);
-  const f = n((Math.abs(turn(side < 0 ? E2[0] : E2[1], b)) / FA()) * 2) / 2;
-  $("pf").textContent = f % 1 ? (f > 1 ? Math.floor(f) : "") + "½" : f;
-  $("pf").dataset.v = f;
-  const R = S.reads[S.hole] || [],
-    z = R[R.length - 1],
-    here2 = pos() === (lock && lock.p) ? lock.base : base(),
-    mv = z ? dist(z.o, here2) : 0;
-  const q = !z
-    ? ""
-    : z.pm
-      ? z.slid
-        ? `Placed from ${R.length} readings, then moved by you.`
-        : `Placed from ${R.length} readings, good to about ${Math.max(2, Math.ceil(z.pm))} yds.${LIMIT[z.res] || ""}`
-      : z.res === "bad"
-        ? "Your distances don't agree. Check the numbers, or remove the pin and start again."
-        : z.res === "line"
-          ? "Not placed yet: your spots are too nearly in line. Shoot again from farther to the side."
-          : "1 reading so far. Shoot again from well off to one side to place it.";
-  $("ped").textContent = !z
-    ? "Drag the flag to where you see it, or type your rangefinder distance."
-    : mv > 15
-      ? z.pm
-        ? q + " Shoot again from here to double-check it."
-        : `You have moved ${n(mv)} yds. Shoot the flag again and type it to cross-check.`
-      : q;
-  $("ped").classList.toggle("ok", !!(z && z.pm && !z.slid));
+  const L = readings(),
+    last1 = L[L.length - 1],
+    h = heldNow(),
+    here1 = nearShot(),
+    v = String(pdWait != null ? r1(pdWait) : here1 ? r1(here1.d) : h && !h.ref ? r1(h.d) : n(dist(pos(), flag())));
+  if ($("pd").value !== v && !pdTyped) $("pd").value = v;
+  setHidden($("pdl"), !pinLocked());
+  $("pclr").textContent = L.length || pinLocked() ? "Unlock" : "Clear pin";
+  setHidden($("pclr"), !L.length && !S.pins[S.hole]);
+  $("pinp").classList.toggle("fixed", pinLocked());
+  $("ped").textContent = pdChecking
+    ? "Checking where you stand, hold still…"
+    : !L.length && pinLocked()
+      ? `${sheetHeld() ? "Pin locked from the pin sheet" : "Pin locked where you put it"}. Type your rangefinder distance to check it, or Unlock to move it.`
+      : !L.length
+      ? "Drag the pin to where you see it, or type your rangefinder distance."
+      : L.length < 2
+        ? `The pin slides along your ${r1(last1.d)}-yard arc. Shoot it again from well off to one side to pin it down. Tap the arc to change it.`
+        : `Pin locked from ${r1(L[0].d)} and ${r1(last1.d)}, good to about ${last1.pm} yds.${last1.line ? " Left and right are the least sure." : ""} ${last1.alt ? "It could also be at the white flag: tap it to switch." : "Tap an arc to change it."}`;
+  $("ped").classList.toggle("ok", pinLocked());
 }
 $("slb").onclick = () => {
   S.full = !S.full;
@@ -2855,46 +3599,48 @@ $("slb").onclick = () => {
   render();
   say(S.full ? "Slopes: all" : `Slopes: within ${zoom === "green" ? 10 : 30} yds of your target`);
 };
+// From the hole view, Pin goes straight to typing the distance, and Done goes back there
+let pinFrom = "green";
 $("pinb").onclick = () => {
-  if (mode === "pin") {
-    mode = "target";
-    render();
-    return;
-  }
+  if (mode === "pin") return $("pdone").onclick();
+  pinFrom = zoom;
+  zoom = "green";
   mode = "pin";
   shown = "";
   target = null;
   mid = false;
   render();
   if (!S.pins[S.hole]) {
-    const D = dist(pos(), green());
-    pinAt(D);
+    S.pins = { ...S.pins, [S.hole]: [...green()] };
+    save();
   }
   render();
+  if (pinFrom === "hole" && !oldTests()) askLaser();
 };
 $("pdone").onclick = () => {
   mode = "target";
+  if (pinFrom === "hole" && zoom === "green") zoom = "hole";
+  pinFrom = "green";
   shown = "";
   render();
 };
 $("pclr").onclick = () => {
-  const q = { ...S.pins };
-  delete q[S.hole];
-  S.pins = q;
-  {
-    const w = { ...S.reads };
-    delete w[S.hole];
-    S.reads = w;
+  if (readings().length || pinLocked()) return freePin();
+  for (const k of ["pins", "numbers"]) {
+    const q = { ...S[k] };
+    delete q[S.hole];
+    S[k] = q;
   }
-  lock = null;
   mode = "target";
   shown = "";
   save();
   render();
-  say("Flag is back in the middle of the green.");
+  say("The pin is back in the middle of the green.");
 };
 $("pd").addEventListener("focus", () => $("pd").select());
-let pdTyped = false;
+let pdTyped = false,
+  pdChecking = false, // a careful GPS fix is under way for the number just typed
+  pdWait = null; // ...and that number can't be placed until it arrives
 $("pd").addEventListener("input", () => {
   pdTyped = true;
 });
@@ -2903,26 +3649,23 @@ const pdTake = () => {
   pdTyped = false;
   const v = parseFloat($("pd").value);
   if (!Number.isFinite(v)) return render();
-  // where you stand matters as much as the distance, so take a careful fix first rather than use one that may be half a minute old
-  if (me || !here() || oldTests()) {
-    pinAt(v, null, true);
-    return render();
-  }
-  const hole = S.hole;
-  $("ped").textContent = "Checking where you stand. Hold still…";
-  gpsFix(6000).then((f) => {
-    if (f === undefined || S.hole !== hole || mode !== "pin") return;
-    pinAt(v, null, true);
-    render();
-  });
+  shoot(v);
 };
 // The three numbers under the green, as on the pro shop's pin sheet: yards from the middle, yards on, yards from the nearer side.
 function pinByNumbers(on, u, sd) {
   const x = fromSheet(on, 0, Math.max(0, u), sd);
   if (!x) return say("That spot could not be found on this green.");
-  S.pins = { ...S.pins, [S.hole]: x.p };
-  S.reads = { ...S.reads, [S.hole]: [] };
-  lock = null;
+  S.numbers = { ...S.numbers, [S.hole]: x.p };
+  const c = { ...S.chose };
+  delete c[S.hole];
+  S.chose = c;
+  // numbers from a pin sheet, after the laser: if they disagree, he chooses
+  if (readings().length) sheetCheck();
+  if (!pinAsk) {
+    setReads([]);
+    putPin(x.p);
+    setHold("");
+  }
   target = null;
   mid = false;
   sel = null;
@@ -2974,19 +3717,32 @@ $("pd").addEventListener("keydown", (e) => {
 $("pinp").addEventListener("click", (e) => {
   const t = e.target.closest("button");
   if (!t) return;
-  const o = pos(),
-    D = dist(o, flag()),
+  const L = readings(),
+    q = nearShot(),
+    o = L.length === 1 ? L[0].o : pos(),
+    D = L.length === 1 ? L[0].d : dist(o, flag()),
     A = arc(o, D, bear(o, flag()));
-  if (t.dataset.y) pinAt(Math.round(D) + +t.dataset.y);
-  else if (t.dataset.t && A) pinAt(D, A[0] + ((turn(A[0], A[1]) + 360) % 360) * t.dataset.t);
-  else if (t.dataset.s) {
-    side = +t.dataset.s;
-    render();
-  } else if (t.dataset.f && A) {
-    const v = Math.max(0, +$("pf").dataset.v + +t.dataset.f),
-      E2 = sides(o);
-    pinAt(D, side < 0 ? E2[0] + v * FA() : E2[1] - v * FA());
+  // + and − change the number in the box, which is always from where he stands now. If he shot it from here, that distance changes.
+  // From a new spot it becomes a new distance. With none yet, they just move the pin a yard.
+  if (t.dataset.y) {
+    const d = +t.dataset.y;
+    if (q) return takeShot(Math.round(q.d) + d, L.indexOf(q), q.at, true);
+    if (!L.length && pinLocked()) return lockedSay();
+    const now = Math.round(dist(pos(), flag())) + d;
+    return L.length ? shoot(now) : setPin(now);
   }
+  if (!t.dataset.t) return;
+  if (pinLocked()) return lockedSay();
+  if (!A) return;
+  // Left and right as on the screen, with the front of the green at the bottom, wherever he stands
+  const w = (turn(A[0], A[1]) + 360) % 360,
+    across = (a) => {
+      const q = move(o, a, D, 0),
+        g = green();
+      return dist(g, q) * Math.sin(turn(axis(), bear(g, q)) * DEG);
+    },
+    f = across(A[0]) <= across(A[0] + w) ? +t.dataset.t : 1 - t.dataset.t;
+  setPin(D, A[0] + w * f);
 });
 // ===== draw.js =====
 // draw.js: the map.
@@ -3051,11 +3807,14 @@ function greenFitPoints() {
 function fitGreen(r, W, Q, TOP, BOT, pt) {
   const keep = mode === "me" && !pt && view && view.z === "green" && view.hole === S.hole && !!view.pt === !!pt,
     place = putting === "place",
-    v = { b: place ? pv.b : keep ? view.v.b : pt ? r.b : bear(r.p, green()), o: xy(green()) },
+    // The front of the green, where the fairway comes in, is always at the bottom. Only the close view of a putt turns, to run up the screen
+    v = { b: pt ? r.b : !oldTests() ? axis() : keep ? view.v.b : bear(r.p, green()), o: xy(green()) },
+    // Close in, the ball is shown too. Measured to the middle of the green, never to the pin: moving the pin must not change the view
+    ballToo = mode !== "pin" && !S.tour && !oldTests() && !pt && !inside(r.p, greenPoly() || []) && dist(r.p, green()) <= SHORT_MAX + 10,
     AV = Math.max(150, Q - TOP - BOT),
     fit0 = greenFitPoints(),
     GP = fit0.GP,
-    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : r.t && !pt && GP.some((g) => dist(g, r.t) < 25) ? [...fit0.pts, r.t] : fit0.pts).map((p) => wrap(p, v));
+    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : ballToo ? [...fit0.pts, r.p] : fit0.pts).map((p) => wrap(p, v));
   let l = Infinity,
     e = -Infinity,
     t = Infinity,
@@ -3066,14 +3825,9 @@ function fitGreen(r, W, Q, TOP, BOT, pt) {
     if (a[1] < t) t = a[1];
     if (a[1] > f) f = a[1];
   }
-  // show the aim cross too, unless that would shrink the green much
-  const A0 = r.aim && !pt ? wrap(r.aim, v) : null,
-    k0 = Math.max(24 / W, (e - l + 4) / W, (f - t + 4) / AV),
-    l2 = A0 ? Math.min(l, A0[0] - 2) : l,
-    e2 = A0 ? Math.max(e, A0[0] + 2) : e,
-    fit = (e2 - l2 + 4) / W < k0 * 1.2,
-    k = fit ? Math.max(k0, (e2 - l2 + 4) / W) : k0,
-    x = fit ? (l2 + e2) / 2 : (l + e) / 2,
+  // the same size wherever the pin and the aim are, so the green doesn't jump about as they move
+  const k = Math.max(24 / W, (e - l + 4) / W, (f - t + 4) / AV),
+    x = (l + e) / 2,
     y = (t + f) / 2;
   const fitted = { v, k, x0: x - (W * k) / 2, y0: y - (TOP + (Q - TOP - BOT) / 2) * k, pt };
   if (pt) {
@@ -3120,6 +3874,10 @@ function fitHole(r, pts, W, Q, TOP, BOT) {
   return { v, k, x0: (bx[0] + bx[1]) / 2 - (W * k) / 2, y0: (bx[2] + bx[3]) / 2 - (TOP + (Q - TOP - BOT) / 2) * k };
 }
 
+// The green bull's-eye: where to send the ball. The landing spot of a chip or pitch, or the smarter target on a longer shot
+const bull = (x, y) =>
+  `<g id="bull"><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="#0b1f26" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="11" fill="#0c8a3e"/><circle cx="${x}" cy="${y}" r="6.5" fill="#fff"/><circle cx="${x}" cy="${y}" r="3" fill="#0c8a3e"/></g>`;
+
 function draw(r) {
   const box = $("map"),
     W = box.clientWidth,
@@ -3129,13 +3887,17 @@ function draw(r) {
     z = zoom,
     TOP =
       mode === "pin"
-        ? $("ped").offsetHeight + 50
+        ? oldTests()
+          ? $("ped").offsetHeight + 50
+          : 138 // room for four lines of text and the flag, always, so the green keeps its size
         : putting === "place"
           ? $("ptop").offsetHeight + 34
         : S.tour
           ? 16
-          : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
-    BOT = putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
+          : z === "green" && !r.ong && !oldTests()
+            ? 150 // the same whatever the card says
+            : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
+    BOT = mode === "find" ? 212 : putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && mode !== "pin" && !r.ong && !S.tour && !oldTests() ? 178 /* room for Chip/Pitch or Smart target, always, so the green keeps its size */ : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
   press("views", z);
   const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin" && putting !== "place",
     sz = z + (pt ? "p" : "");
@@ -3341,21 +4103,34 @@ function draw(r) {
   o = "";
   const [gx, gy] = P(flag()),
     [mx, my] = P(r.p);
+  if (z === "green" && putting !== "read") o += arcMarks(P, k, W, Q, TOP, BOT);
+  {
+    const q = readings()[readings().length - 1];
+    if ((mode === "pin" || putting === "place") && q && q.alt) o += ghostFlag(...P(q.alt), "");
+    if (pinAsk && pinAsk.hole === S.hole && z === "green" && putting !== "read" && sheetPin()) o += ghostFlag(...P(sheetPin()), "Sheet");
+  }
   if (mode === "pin") {
-    const O = pos(),
-      D = dist(O, flag());
-    for (const A of (S.reads[S.hole] || []).length ? arcs(O, D) : []) {
-      const w = (turn(A[0], A[1]) + 360) % 360,
-        q = [];
-      for (let i = 0; i <= 24; i++) q.push(J(P(move(O, A[0] + (w * i) / 24, D, 0))));
-      o += `<path d="M${q.join("L")}" fill="none" stroke="#0b1f26" stroke-width="7" stroke-linecap="round" stroke-opacity=".35"/><path d="M${q.join("L")}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
-    }
     o += `<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
   }
   if (ball) {
     const [ox, oy] = P(ball.o),
       R = ball.d / YD / k;
-    o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0a3d4a" stroke-width="2.5" stroke-dasharray="3 6"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
+    o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
+  }
+  const hl = heldNow();
+  if (hl && mode !== "pin" && !putting && !S.tour) {
+    // a short piece of the ring he is held on, or half of it while he slides himself around
+    const c = heldTo(hl),
+      b = bear(c, hl.p),
+      w = mode === "me" ? 90 : Math.min(60, 25 / hl.d / DEG),
+      q = [];
+    for (let i = -24; i <= 24; i++) q.push(J(P(move(c, b + (w * i) / 24, hl.d, 0))));
+    o += `<path d="M${q.join("L")}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><path id="hring" d="M${q.join("L")}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
+  }
+  if (putting === "place") {
+    const s = sheet(green()),
+      [x, y] = P(move(green(), axis(), s ? s.lo - 3.5 : -18, s ? s.mx : 0));
+    o += `<text id="front" x="${Math.min(x, $("map").clientWidth - 195)}" y="${y}" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-opacity=".8" stroke-width="3.5" paint-order="stroke">Front of green</text>`;
   }
   if (putting === "place" && pv.lock) {
     const R = dist(r.p, flag()) / k;
@@ -3401,6 +4176,15 @@ function draw(r) {
       o += `<path class="lng" d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#fff" stroke-width="6" stroke-opacity=".7" stroke-linecap="round"/><path d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#e0101f" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#fff" stroke="#e0101f" stroke-width="2.5"/>`;
     }
     o += `${aimLine(mx, my, ax, ay)}<path d="M${q}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${aimCross(ax, ay, 8)}`;
+  } else if (r.shot && !putting) {
+    // flight: a curve that rises off the straight line, with a shadow. Then the roll. The green bull's-eye is where to land it
+    const [lx, ly] = P(r.shot.land),
+      up = Math.hypot(lx - mx, ly - my) * (r.shot.kind === "pitch" ? 0.42 : 0.2),
+      sx = lx > mx ? -1 : 1,
+      roll = r.shot.path.map((p) => J(P(p))).join("L"),
+      fly = `M${mx} ${my}Q${(mx + lx) / 2 + sx * up} ${(my + ly) / 2 - up * 0.3} ${lx} ${ly}`;
+    o += `<path d="M${mx} ${my}L${lx} ${ly}" stroke="#0b1f26" stroke-opacity=".3" stroke-width="3" fill="none"/><path d="${fly}" fill="none" stroke="#0b1f26" stroke-opacity=".75" stroke-width="5.5" stroke-dasharray="1 9" stroke-linecap="round"/><path class="fly" d="${fly}" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/><path class="rol" d="M${roll}" fill="none" stroke="#0b1f26" stroke-opacity=".6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${roll}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    o += bull(lx, ly);
   } else if (T) {
     o += `<line x1="${mx}" y1="${my}" x2="${T[0]}" y2="${T[1]}" stroke="#fff" stroke-width="3"/>`;
     hc = r.close ? null : T;
@@ -3430,6 +4214,13 @@ function draw(r) {
     }
     if (Math.hypot(E3[0] - mx, E3[1] - my) > 70) lab(B[0], B[1] + 10, "" + n(hit));
   }
+  if (mode === "find")
+    for (const p of landmarks()) {
+      const [x, y] = P(p);
+      o += `<circle class="lmk" cx="${x}" cy="${y}" r="15" fill="none" stroke="#0b1f26" stroke-width="6"/><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#ff8a00" stroke-width="3.5"/>`;
+    }
+  // the smarter target, until he takes it
+  if (r.smart && !r.smart.on && mode === "target") o += bull(...P(r.smart.p));
   const on = sh && set && r.t && dist(r.t, flag()) < 1.5;
   if (T && mode !== "pin")
     o += on
@@ -3437,6 +4228,8 @@ function draw(r) {
       : `<circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="7.5" fill="#d2391a" stroke="#fff" stroke-width="2.5"/>`;
   if (sh && set)
     o += `<ellipse id="hole" cx="${gx}" cy="${gy}" rx="5" ry="3.6" fill="#000" stroke="#fff" stroke-width="1"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#0b1f26" stroke-width="2"/><path d="M${gx} ${gy - 38}l22 7.500-22 7.500z" fill="#d2391a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
+  if (z === "green" && !S.tour && pinLocked() && putting !== "read")
+    o += `<g id="plkd" transform="translate(${gx + 13} ${gy - 3})"><rect x="-2" y="-4" width="17" height="21" rx="4" fill="#fff" stroke="#0b1f26" stroke-width="1"/><path d="M3.500 5.500V3.500a3 3 0 0 1 6 0V5.500" fill="none" stroke="#0a3d4a" stroke-width="1.8"/><rect x="2" y="5.500" width="9" height="7.500" rx="1.5" fill="#0a3d4a"/></g>`;
   if (mode === "me" || mode === "ball" || putting === "place")
     o += `<circle cx="${mx}" cy="${my}" r="22" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
   o += ball
@@ -3506,6 +4299,7 @@ function render() {
     r = solve(false, quick),
     sug = sel ? solve(true, quick) : r,
     T = S.tour;
+  if (r.c && !oldTests()) r.smart = quick ? last && last.smart : smartTarget(r);
   last = r;
   if (sug.auto) r.auto = sug.auto;
   {
@@ -3522,7 +4316,7 @@ function render() {
     setAttr($("slb"), "aria-pressed", S.full);
     $("pinb").classList.toggle("mv", on);
   }
-  setHidden($("pinb"), zoom !== "green");
+  setHidden($("pinb"), (zoom !== "green" && oldTests()) || mode === "find");
   $("app").classList.toggle("pinning", mode === "pin");
   setAttr($("pinb"), "aria-pressed", mode === "pin");
   setHidden($("pinp"), mode !== "pin");
@@ -3532,22 +4326,28 @@ function render() {
   const nearG = r.t && dist(r.t, r.g) < 30,
     F = frontBack(r.p, r.g);
   const pinOff = S.pins[S.hole] && r.t && dist(r.t, flag()) > 1.5;
+  const h0 = heldNow(),
+    // is the number on show the one he typed?
+    shot0 = h0 ? null : nearShot(),
+    typed0 = h0 || shot0,
+    mine0 = !!typed0 && !r.ong && !!r.t && Math.abs(r.D - typed0.d) < 0.6 && dist(r.t, h0 ? heldTo(h0) : flag()) < 1.5;
+  distCell(mine0, (mine0 && dist(r.t, flag()) < 1.5 ? "To pin" : "To target"));
+  if (mine0) setText("dist", r1(typed0.d));
+  if (h0) setHidden($("dlk"), false); // his spot is held, even while the number shown is for something else
   setText("fb", nearG
     ? F
-      ? pinOff
-        ? `F ${n(F[0])} · Pin ${n(dist(r.p, flag()))} · B ${n(F[1])}`
-        : `Front ${n(F[0])} · Back ${n(F[1])}`
+      ? `F ${n(F[0])} · ${pinOff && !mine0 ? `Pin ${n(dist(r.p, flag()))}` : `M ${n(dist(r.p, green()))}`} · B ${n(F[1])}`
       : "On the green"
     : `${n(r.dg)} to ${S.pins[S.hole] && !mid ? "pin" : "green"}`);
   const w = r.t && !r.close && dist(r.t, r.g) < 30 ? (r.w !== undefined ? r.w : safeWindow(r.p, r.t)) : null;
-  setText("cm", w
-    ? w.short || w.long
-      ? `Cover ${n(w.cover)} · Max ${n(w.max)}`
-      : "No trouble in line"
-    : "\u00a0");
   // the same two numbers as they play, beside the plays-like distance
   const adj = w && r.c && r.PL ? [n(playsAt(r.p, r.t, w.cover)), n(playsAt(r.p, r.t, w.max))] : null;
-  setText("cm2", adj ? (w.short || w.long ? `Cover ${adj[0]} · Max ${adj[1]}` : `Front ${adj[0]} · Back ${adj[1]}`) : "\u00a0");
+  // Max above, Cover below, beside the distance. Bold when trouble sets the number; otherwise it is just the edge of the green.
+  const cmx = (k, x, on) => (w && x != null ? `<small>${k}</small>${on ? "<b>" : "<i>"}${n(x)}${on ? "</b>" : "</i>"}` : "");
+  setHTML("mx", cmx("Max", w && w.max, w && w.long));
+  setHTML("cv", cmx("Cover", w && w.cover, w && w.short));
+  setHTML("mx2", adj ? cmx("Max", adj[1], w.long) : "");
+  setHTML("cv2", adj ? cmx("Cover", adj[0], w.short) : "");
   const both = (x, i) => (adj && adj[i] !== n(x) ? `${n(x)}, plays ${adj[i]}` : n(x));
   sheetHTML("win", w
     ? "<h3>Safe window</h3>" +
@@ -3738,14 +4538,24 @@ function render() {
     setText("dpt", L.length ? "Drop-off: " + L.map((x) => `${x[0]} ${x[1]} ft`).join(", ") : "");
   }
   puttCard(r);
+  shortCard(r);
+  smartUI(r);
+  findUI(r);
+  askUI();
   puttUI(r);
   flushText(); // before draw() measures the card
   draw(r);
   status();
 }
+// The distance box: white with a padlock while it shows a number he typed
+function distCell(on, label) {
+  setText("dl", label);
+  setHidden($("dlk"), !on);
+  $("distbox").classList.toggle("held", on);
+}
 function puttCard(r) {
   const on = !!r.ong;
-  setText("dl", on ? (putting && pv.lock ? "To hole, locked" : "To hole") : "To target");
+  if (on) distCell(putting && !!pv.lock, "To hole");
   setHidden($("gsgo"), !on);
   if (!on) return;
   const q = r.putt,
@@ -3803,7 +4613,7 @@ function puttCard(r) {
   setText("why", a < 1 ? `Little or no break. Hit it ${pc(Z)}` : `Breaks ${q.off > 0 ? "left" : "right"}${q.swing >= 1 ? `, then back ${side} at the hole` : ""}. Hit it ${pc(Z)}`);
   setText("lie", q.long
     ? `Don't go long: ${q.long.off ? "it runs off the green" : `it runs ${n(q.long.past)} paces past`}`
-    : (me || lock) && !(putting && pv.state === "weak")
+    : (me || heldNow()) && !(putting && pv.state === "weak")
       ? ""
       : gps
         ? `GPS is only good to ${Math.max(1, n(gps.acc))} yds: ${putting ? "check the ball" : "tap Me, slide to ball"}`
@@ -3886,16 +4696,26 @@ function status() {
     m = "This course's map was updated. Tap to use it now.";
     toastAct = useNewMap;
   }
+  const doubt = !m && heldDoubt();
+  if (doubt) {
+    m = doubt;
+    toastAct = letGo;
+  }
   if (say.until > Date.now()) {
     m = say.text;
-    toastAct = null;
+    toastAct = say.act;
   }
   setText("toast", m);
   setHidden($("toast"), !m);
   flushText();
 }
-const say = (t) => {
+// act: what tapping the message does
+const say = (t, act) => {
   say.text = t;
+  say.act = () => {
+    say.until = 0;
+    act ? act() : status();
+  };
   say.until = Date.now() + 4500;
   status();
   setTimeout(() => {
@@ -3944,7 +4764,7 @@ async function weather() {
   } catch (e) {
     if (id !== COURSE.id) return;
     $("live").textContent = "Could not reach the weather. Try again";
-    const d = Math.min(15e3 * 2 ** fails++, 12e4);
+    const d = Math.min(15e3 * 2 ** fails++, 6e5); // up to 10 minutes apart; a returning signal tries at once
     tried = Date.now() - 12e4 + d;
     again = setTimeout(() => {
       if (active() && wx.src !== "manual" && age() > 8) weather();
@@ -3993,7 +4813,10 @@ function gpsBurst() {
         gps.at = Date.now();
       }
       if (first) status();
-    } else status();
+    } else {
+      if (!gps && !gpsErr) gpsErr = "No GPS fix yet. Shots start from the tee.";
+      status();
+    }
     gpsRest();
     gpsLight();
   };
@@ -4182,6 +5005,7 @@ function wake() {
   clearInterval(lightT);
   clearInterval(powerT);
   if (!active()) {
+    if (dropFix) dropFix();
     gpsOff();
     clearTimeout(nextGps);
     gpsAsked = 0;
@@ -4200,7 +5024,11 @@ function wake() {
   gpsBurst();
 }
 document.addEventListener("visibilitychange", wake);
+addEventListener("online", () => {
+  if (fails && active() && wx.src !== "manual") weather();
+});
 addEventListener("pagehide", () => {
+  if (dropFix) dropFix();
   gpsOff();
   clearTimeout(nextGps);
   clearInterval(tick);
@@ -4210,7 +5038,10 @@ addEventListener("pagehide", () => {
 const clearShot = () => {
   putting = "";
   pv.run++;
-  target = me = sel = ball = lock = null;
+  target = me = sel = ball = null;
+  shortPick = "";
+  listen(false); // and stop following a remembered target
+  unlock();
   mid = false;
 };
 const go = (d) => {
@@ -4240,6 +5071,7 @@ $("mM").onclick = () => {
 };
 $("usegps").onclick = () => {
   me = ball = null;
+  unlock();
   if (mode === "me" || mode === "ball") mode = "target";
   render();
   gpsAsk();
@@ -4327,7 +5159,6 @@ $("club").onchange = () => {
     if (t.n === 2) {
       if (drag) {
         if (typeof held === "function") held();
-        else if (drag === "me") me = held;
         else target = held;
         drag = null;
         render();
@@ -4385,7 +5216,9 @@ $("map").onclick = (e) => {
   let from = null,
     wait = 0;
   const to = (q) => {
-    me = q;
+    const h = heldNow();
+    if (h) setLock({ ...h, p: move(heldTo(h), bear(heldTo(h), q), h.d, 0) }); // he knows how far, so he only slides around
+    else me = q;
     ball = null;
     gpsOff();
     if (target && dist(target, green()) > 40) target = null;
@@ -4394,7 +5227,11 @@ $("map").onclick = (e) => {
   el.addEventListener("pointerdown", (e) => {
     if (mode !== "me" || !e.isPrimary || e.button) return;
     drag = "me";
-    held = me;
+    const was = [me, lock];
+    held = () => {
+      me = was[0];
+      setLock(was[1]);
+    };
     from = [e.clientX, e.clientY];
     el.setPointerCapture(e.pointerId);
   });
@@ -4455,14 +5292,7 @@ function onGreen(q) {
   const step = (e) => {
     const q = add(k.p, k.a, at(e));
     if (k.m === "pin") {
-      const L = S.reads[S.hole],
-        w = bear(k.o, q),
-        A = L && L.length ? arc(k.o, k.d, w) : null;
-      if (L && L.length) L[L.length - 1].slid = true;
-      if (!A && !(L && L.length)) {
-        S.pins = { ...S.pins, [S.hole]: onGreen(q) };
-      }
-      if (A) S.pins = { ...S.pins, [S.hole]: move(k.o, clampB(w, A), k.d, 0) };
+      if (!slidePin(q)) return;
     } else {
       ball = { ...ball, b: bear(ball.o, q) };
       me = move(ball.o, ball.b, ball.d, 0);
@@ -4472,13 +5302,13 @@ function onGreen(q) {
   el.addEventListener("pointerdown", (e) => {
     if ((mode !== "pin" && mode !== "ball") || !e.isPrimary || e.button) return;
     if (mode === "pin") {
-      if (!S.pins[S.hole]) pinAt(dist(pos(), flag()));
-      const o = pos(),
-        p = flag(),
-        was = S.pins;
-      k = { m: "pin", o, p, d: dist(o, p), a: at(e) };
+      const p = flag(),
+        was = S.pins,
+        l0 = lock;
+      k = { m: "pin", p, a: at(e), xy: [e.clientX, e.clientY] };
       held = () => {
         S.pins = was;
+        setLock(l0);
       };
     } else {
       const b = ball,
@@ -4510,8 +5340,19 @@ function onGreen(q) {
     }
   };
   el.addEventListener("pointerup", (e) => {
+    const from = k && drag === k.m && k.xy,
+      far = from ? Math.hypot(e.clientX - from[0], e.clientY - from[1]) : 0,
+      was = held;
+    if (from && far < 8) {
+      // a tap, not a slide
+      if (typeof was === "function") was();
+      end(e);
+      tapArc(e);
+      return;
+    }
     if (k && drag === k.m) step(e);
     end(e);
+    if (from && pinLocked()) lockedSay();
   });
   el.addEventListener("pointercancel", end);
 }
@@ -4546,12 +5387,23 @@ for (const id of ["hC", "hA"]) {
     render();
   };
 }
-// ===== ball.js =====
-// ball.js: Find my ball: two distances plus the angle the phone turns between flag and ball.
-// Ball finder: two distances and the angle you turn between them
-let yaw = [],
+// ===== compass.js =====
+// compass.js: which way the phone points. Used to measure the turn from one thing to another (Ball, Find green).
+// Turning is measured by the motion sensor, which is good to a degree or two. North comes from the compass, which can be well out.
+let yaw = [], // the last second and a half of [time, heading]
+  north = null, // the iPhone's own compass: { h: degrees from magnetic north, acc: how far out it may be, t }
+  norths = [], // its readings over the last 0.7 s, averaged into north
   listening = false,
-  bf = {};
+  listenT = 0,
+  onTurn = null,
+  onSleep = null; // what to tell him when it stops by itself
+// walk: he pointed at a target and is walking with the phone in his hand. { h: the sensor's heading then, b: the true bearing, at }
+// The sensor keeps its place only while it runs without a break, so it is left on, and the screen kept awake, for up to WALK_MS.
+let walk = null,
+  awake = null;
+const WALK_MS = 6 * 60000,
+  LISTEN_MS = 120000,
+  SHAKE = 6; // degrees the phone may wobble in the half second before a tap
 // Which way the phone points: the top edge, so tilting it side to side doesn't matter. Only when it stands nearly upright, the back camera.
 function heading(a, b, g) {
   a *= DEG;
@@ -4567,18 +5419,48 @@ const onYaw = (e) => {
   const t = Date.now();
   yaw.push([t, heading(e.alpha, e.beta, e.gamma || 0)]);
   while (yaw.length && t - yaw[0][0] > 1500) yaw.shift();
-  if (bf.step === 2) {
-    const d = turn(bf.f, yaw[yaw.length - 1][1]);
-    $("bturn").textContent =
-      Math.abs(d) < 1.5 ? "Lined up with the flag" : `Turned ${n(Math.abs(d))}° ${d > 0 ? "right" : "left"}`;
+  if (e.webkitCompassHeading != null && e.webkitCompassAccuracy >= 0) {
+    norths.push([t, e.webkitCompassHeading]);
+    while (t - norths[0][0] > 700) norths.shift();
+    const d = norths.map((a) => turn(norths[0][1], a[1]));
+    north = { h: (norths[0][1] + d.reduce((a, x) => a + x, 0) / d.length + 360) % 360, acc: e.webkitCompassAccuracy, t };
   }
+  if (onTurn) onTurn(yaw[yaw.length - 1][1]);
 };
-const listen = (on) => {
+const listen = (on, each) => {
+  onTurn = on ? each || null : null;
+  clearTimeout(listenT);
+  // never left running: it stops by itself after two minutes, and whenever the phone is locked
+  if (on) listenT = setTimeout(() => {
+      listen(false);
+      if (onSleep) onSleep();
+    }, walk && Date.now() - walk.at < WALK_MS ? Math.max(1000, walk.at + WALK_MS - Date.now()) : LISTEN_MS);
   if (on === listening) return;
   listening = on;
+  if (!on) endWalk();
   yaw = [];
+  north = null;
+  norths = [];
   (on ? addEventListener : removeEventListener)("deviceorientation", onYaw);
 };
+// A screen that used the sensor is done with it: off, unless it is following him to his next spot
+const stopTurn = () => {
+  if (walk) onTurn = null;
+  else listen(false);
+};
+async function startWalk(h, b) {
+  walk = { h, b, at: Date.now() };
+  listen(true);
+  try {
+    awake = await navigator.wakeLock.request("screen");
+    if (!walk) endWalk();
+  } catch (e) {} // older iPhones: he has to keep the screen on himself
+}
+function endWalk() {
+  walk = null;
+  if (awake) awake.release().catch(() => {});
+  awake = null;
+}
 // average heading just before the tap, so the tap itself doesn't move it
 function steady() {
   const t = Date.now();
@@ -4586,32 +5468,323 @@ function steady() {
   if (q.length < 3) q = yaw.slice(-5);
   if (!q.length) return null;
   const d = q.map((a) => turn(q[0][1], a[1]));
-  return { h: q[0][1] + d.reduce((a, x) => a + x, 0) / d.length, wob: Math.max(...d) - Math.min(...d) };
+  return { at: t, h: q[0][1] + d.reduce((a, x) => a + x, 0) / d.length, wob: Math.max(...d) - Math.min(...d) };
 }
-const third = (a, b, t) => Math.sqrt(Math.max(0, a * a + b * b - 2 * a * b * Math.cos(t * DEG)));
-function bStep(k, msg) {
-  bf.step = k;
-  $("dBall").classList.toggle("aiming", k === 1 || k === 2);
-  for (let i = 0; i < 4; i++) $("b" + i).hidden = i !== k;
-  $("bmsg").textContent = msg || "";
-  if (k === 2) $("bturn").textContent = "Lined up with the flag";
-  if (k === 0 || k === 3) listen(false);
-}
-function bNums() {
-  const f = parseFloat($("bfl").value),
-    b = parseFloat($("bbl").value);
-  if (!(f >= 5 && f <= 600)) {
-    $("bmsg").textContent = "Type the distance to the flag.";
-    return false;
+// iPhones share the motion sensor only after a tap, so call this from inside one. Resolves to "" or what went wrong.
+async function askMotion() {
+  try {
+    if (typeof DeviceOrientationEvent === "undefined") return "none";
+    if (DeviceOrientationEvent.requestPermission && (await DeviceOrientationEvent.requestPermission()) !== "granted") return "off";
+  } catch (e) {
+    return e && e.name === "NotAllowedError" ? "off" : "none";
   }
-  if (!(b >= 2 && b <= 350)) {
-    $("bmsg").textContent = "Type the distance to the ball.";
-    return false;
-  }
-  bf.fd = f === bf.pre ? bf.exact : f;
-  bf.bd = b;
-  return true;
+  return "";
 }
+const MOTION = {
+  off: "Motion access is off, so the phone can't measure the angle.",
+  none: "This phone isn't reporting which way it points.",
+};
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden || !listening) return;
+  listen(false);
+  if (onSleep) onSleep(); // it loses its place while the phone is locked
+});
+// ===== find.js =====
+// find.js: Find green. For a shot where the green is out of sight: the phone shows which way it is.
+// 1. Best: point at something in view that is on the map, such as the left edge of a bunker, then turn until it says so. Turning is
+//    measured well by the motion sensor, for as long as the screen stays on.
+// 2. Remember a target while it is in view: point at it, walk on, and be shown where it is. The motion sensor forgets when the phone
+//    locks, but pointing at a known target also shows how far out the compass is, and that correction is kept (S.cal).
+// 3. Compass alone, with that correction if there is a recent one.
+// mode "find" = choosing on the map. Then the dFind screen: step "aim" (point at a landmark), "sight" (point at the target to remember),
+// "turn" (find the green or the target).
+let fnd = {}; // { mark, step, goal: "green" | "dot" | "sight", h: the sensor's heading at the landmark, at }
+const FIND_MIN = 60, // yards: nearer than this nobody needs it
+  LANDMARK_FAR = 100, // a landmark nearer than this lets a small GPS error throw the line off
+  ON_LINE = 1.5, // degrees
+  CAL_MS = 45 * 60000, // a compass correction is used for this long
+  CAL_ERR = 5, // degrees the corrected compass is taken to be good to. Judgment, until he has tried it on the course
+  // How far magnetic north lies east of true north in 2027: [lat, lng, degrees]. World Magnetic Model. Add a row with a course elsewhere.
+  DECL = [[21.9, -159.5, 9.2], [19.8, -156, 9.3], [37.5, -122.3, 12.8]];
+const declination = () => {
+    const c = COURSE.center,
+      q = DECL.map((d) => [Math.hypot(d[0] - c[0], d[1] - c[1]), d[2]]).sort((a, b) => a[0] - b[0])[0];
+    return q[0] < 3 ? q[1] : null;
+  },
+  // bunkers he might see: on this hole's side of things and far enough off to point at
+  landmarks = () => COURSE.feat.bunker.map(middleOf).filter((p) => dist(pos(), p) > 40 && dist(pos(), p) < 350 && nearPath(p, path())[0] < 70);
+function middleOf(q) {
+  const s = q.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]);
+  return [s[0] / q.length, s[1] / q.length];
+}
+// What he tapped: a bunker if it is on or beside one, otherwise just that spot
+function pickMark(p) {
+  const b = COURSE.feat.bunker.find((q) => inside(p, q)) || COURSE.feat.bunker.map((q) => [dist(middleOf(q), p), q]).filter((x) => x[0] < 15).sort((a, c) => a[0] - c[0]).map((x) => x[1])[0];
+  return b ? { p: middleOf(b), name: "the bunker", edge: b, f: 0.5 } : { p, name: "that spot" };
+}
+// The bunker as he sees it from here: the bearings of its left and right edges
+function edgesOf(q, o) {
+  const c = bear(o, middleOf(q)),
+    T = q.map((p) => turn(c, bear(o, p)));
+  return { c, l: Math.min(...T), r: Math.max(...T) };
+}
+// Where the landmark is, seen from o. On a bunker, f runs from 0 at its left edge to 1 at its right
+function markBear(m, o) {
+  if (!m.edge) return bear(o, m.p);
+  const e = edgesOf(m.edge, o);
+  return e.c + e.l + (e.r - e.l) * m.f;
+}
+const sightNow = () => (S.sight && S.sight.hole === S.hole && S.sight.course === CUR.id && Date.now() - S.sight.at < 72e5 ? S.sight : null),
+  calNow = () => (S.cal && S.cal.course === CUR.id && Date.now() - S.cal.at < CAL_MS ? S.cal : null);
+// He is pointing at something whose true bearing is b: note how far out the compass is
+function calibrate(b) {
+  if (north) S.cal = { off: turn(north.h, b), at: Date.now(), course: CUR.id };
+}
+function findUI(r) {
+  const on = mode === "find",
+    d = dist(pos(), green());
+  setHidden($("fndb"), S.tour || putting || mode !== "target" || zoom !== "hole" || !!r.short || d < FIND_MIN || !(me || here() || heldNow()));
+  setText("fndt", sightNow() ? "Find target" : "Find green");
+  $("fndb").classList.toggle("on", !!walk);
+  setHidden($("fbar"), !on);
+  if (on) {
+    setHidden($("sugg"), true);
+    setText("fsight", r.t && dist(r.t, flag()) > 1.5 ? "Remember my red dot" : S.pins[S.hole] ? "Remember the pin" : "Remember the green");
+  }
+}
+$("fndb").onclick = () => {
+  if (sightNow()) return startFind(null, "sight");
+  findPick();
+};
+// Point at the red dot or pin now, while he can see it, to be shown the way to it later
+$("fsight").onclick = () => {
+  const t = (last && last.t) || flag();
+  fnd = {};
+  startFind({ p: [...t], name: dist(t, flag()) > 1.5 ? "your red dot" : S.pins[S.hole] ? "the pin" : "the middle of the green", keep: true });
+};
+function findPick() {
+  mode = "find";
+  shown = "";
+  render();
+}
+$("fcancel").onclick = () => {
+  mode = "target";
+  shown = "";
+  render();
+};
+$("map").addEventListener("click", (e) => {
+  if (mode !== "find" || Date.now() - quiet < 350) return;
+  const m = pickMark(at(e)),
+    d = dist(pos(), m.p);
+  if (d < 20) return say("That is too close to point at. Tap something farther away.");
+  startFind(m);
+});
+$("fcomp").onclick = () => startFind(null);
+async function startFind(mark, goal) {
+  fnd = { mark, step: !mark ? "turn" : mark.keep ? "sight" : "aim", goal: goal || "green" };
+  mode = "target";
+  shown = "";
+  render();
+  $("fmsg").textContent = "";
+  $("dFind").showModal();
+  document.activeElement.blur();
+  findStep();
+  const mine = fnd,
+    bad = await askMotion(); // still inside the tap
+  if (fnd !== mine || !$("dFind").open) return;
+  if (bad) {
+    fnd.bad = true;
+    $("fmsg").textContent = MOTION[bad];
+    return;
+  }
+  listen(true, findTurn);
+  setTimeout(() => {
+    if (fnd !== mine || !$("dFind").open) return;
+    if (!yaw.length) $("fmsg").textContent = MOTION.none;
+    else if (!mark && !north && !walk) $("fmsg").textContent = "This phone doesn't share its compass here. Go back and pick something you can see.";
+  }, 2500);
+}
+const findGoal = () => (fnd.goal === "sight" && sightNow() ? sightNow().p : fnd.goal === "dot" && target ? target : green()),
+  goalName = () => (fnd.goal === "sight" && sightNow() ? sightNow().name : fnd.goal === "dot" ? "your red dot" : "the middle of the green");
+function findStep() {
+  const aim = fnd.step !== "turn",
+    m = fnd.mark,
+    o = pos(),
+    other = aim ? "" : fnd.goal !== "green" ? "Show the middle of the green" : sightNow() ? `Show ${sightNow().name}` : target && dist(target, green()) > 5 ? "Show my red dot" : "";
+  $("ft").textContent = fnd.step === "sight" ? `Point at ${m.name}` : aim ? m.edge ? "1. Which part can you see?" : "1. Point at " + m.name : `${m ? "2. " : ""}Turn to ${goalName()}`;
+  $("fh").textContent = !aim
+    ? ""
+    : m.edge
+      ? "Slide the arrow to the part you can see. Then point the phone at it and press Enter."
+      : `${n(dist(o, m.p))} yards away. Hold it flat, top edge at it, and press Enter.${m.keep ? " Then walk with the phone in your hand and this app on the screen. In a pocket it still works, by compass, but less exactly." : ""}`;
+  $("fbig").textContent = aim ? "" : "…";
+  $("fgo").hidden = !aim;
+  $("fedge").toggleAttribute("hidden", !(aim && m.edge));
+  $("dFind").classList.toggle("edge", !!(aim && m.edge));
+  $("fagain").hidden = aim || !(m || sightNow());
+  $("fagain").textContent = m ? "Point at it again" : "Use something else";
+  $("fdot").hidden = !other;
+  $("fdot").textContent = other;
+  $("fnote").textContent = aim
+    ? dist(o, m.p) < LANDMARK_FAR && !m.keep
+      ? "This is close, so a small GPS error matters more. Something over 100 yards away works better."
+      : ""
+    : findNote(o, findGoal());
+  if (aim && m.edge) edgeDraw();
+}
+// The bunker turned the way he looks at it, with an arc from its left edge to its right and a small arrow that slides along it
+const EW = 320,
+  EH = 190;
+function edgeDraw() {
+  const o = pos(),
+    m = fnd.mark,
+    e = edgesOf(m.edge, o),
+    D = dist(o, m.p),
+    // across = the angle from him, as yards at that distance; up = how far away it is
+    Q = m.edge.map((p) => [Math.tan(turn(e.c, bear(o, p)) * DEG) * D, dist(o, p) - D]),
+    x0 = Math.tan(e.l * DEG) * D,
+    x1 = Math.tan(e.r * DEG) * D,
+    y0 = Math.min(...Q.map((q) => q[1])),
+    y1 = Math.max(...Q.map((q) => q[1])),
+    R = (EW - 70) / 2,
+    k = Math.min((2 * R) / Math.max(1, x1 - x0), 74 / Math.max(1, y1 - y0)),
+    kx = (2 * R) / Math.max(1, x1 - x0), // the arc always spans the full width, so the small ones are easy to slide on too
+    cx = EW / 2,
+    base = EH - 46,
+    X = (x) => cx + (x - (x0 + x1) / 2) * kx,
+    Y = (y) => base + 18 - (y - y0) * Math.min(k, kx),
+    t = 2 * m.f - 1, // -1 left, 1 right
+    ax = cx + R * t,
+    ay = base - Math.sqrt(Math.max(0, 1 - t * t)) * 92,
+    len = Math.hypot(t * R, base - ay) || 1,
+    ux = (ax - cx) / len,
+    uy = (ay - base) / len;
+  const s = `<path d="M${Q.map((q) => J([X(q[0]), Y(q[1])])).join("L")}Z" fill="${FILL.bunker}" stroke="#a88d4e" stroke-width="2" stroke-linejoin="round"/><path d="M${cx - R} ${base}A${R} 92 0 0 1 ${cx + R} ${base}" fill="none" stroke="#0b1f26" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/><path d="M${cx - R} ${base}A${R} 92 0 0 1 ${cx + R} ${base}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M${ax} ${ay}V${EH - 4}" stroke="#ff8a00" stroke-width="3" stroke-dasharray="5 5"/><g id="fedg" transform="translate(${ax} ${ay})"><circle r="21" fill="#fff" stroke="#0b1f26" stroke-width="2"/><path d="M0 11L-9 -5H9Z" fill="#ff8a00" stroke="#0b1f26" stroke-width="1.5" stroke-linejoin="round"/></g><text x="6" y="${EH - 6}" font-size="14" font-weight="700" fill="currentColor">Left edge</text><text x="${EW - 6}" y="${EH - 6}" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">Right edge</text>`;
+  $("fedge").innerHTML = s;
+}
+{
+  const el = $("fedge");
+  let on = false;
+  const slide = (e) => {
+    const b = el.getBoundingClientRect(),
+      R = (EW - 70) / 2,
+      x = ((e.clientX - b.left) / b.width) * EW;
+    fnd.mark.f = Math.max(0, Math.min(1, (x - (EW / 2 - R)) / (2 * R)));
+    edgeDraw();
+  };
+  el.addEventListener("pointerdown", (e) => {
+    if (!fnd.mark || !fnd.mark.edge || !e.isPrimary) return;
+    on = true;
+    el.setPointerCapture(e.pointerId);
+    slide(e);
+  });
+  el.addEventListener("pointermove", (e) => on && slide(e));
+  for (const t of ["pointerup", "pointercancel"]) el.addEventListener(t, () => (on = false));
+}
+// How far to either side the line could be at the green
+function findNote(o, g) {
+  const D = dist(o, g),
+    a = gps && !me ? Math.min(20, gps.acc * YD) : 3,
+    c = calNow(),
+    err = fnd.mark ? Math.hypot(2, (a / dist(o, fnd.mark.p)) / DEG, (a / D) / DEG) : walk ? Math.hypot(2 + (Date.now() - walk.at) / 60000, (a / D) / DEG) : c ? Math.hypot(CAL_ERR, (a / D) / DEG) : Math.max(5, (north && north.acc) || 10),
+    how = fnd.mark ? "" : walk ? "Followed since you pointed. " : c ? `By compass, corrected when you pointed ${Date.now() - c.at < 60000 ? "a moment" : ago(c.at)} ago. ` : "By compass only. ";
+  return `${n(D)} yards to ${goalName()}. ${how}Good to about ${n(D * Math.tan(err * DEG))} yards either side. When it is on line, pick a tree or cloud above it to aim at.`;
+}
+onSleep = () => {
+  if (!$("dFind").open || fnd.step !== "turn") return;
+  fnd.on = false;
+  $("dFind").classList.remove("online");
+  $("fbig").textContent = "";
+  $("fmsg").textContent = "The pointer went to sleep to save the battery.";
+  $("fagain").hidden = false;
+  $("fagain").textContent = fnd.mark ? "Point at it again" : "Wake it up";
+};
+function findTurn(h) {
+  if (fnd.step !== "turn") return;
+  const o = pos(),
+    want = bear(o, findGoal());
+  let d;
+  if (fnd.mark) d = turn(h, fnd.h + turn(fnd.b, want));
+  else if (walk) {
+    d = turn(h, walk.h + turn(walk.b, want));
+    // a second opinion from the corrected compass
+    const c = calNow();
+    if (c && north && Math.abs(turn(turn(h, walk.h + turn(walk.b, 0)), turn(north.h + c.off, 0))) > 12 && !$("fmsg").textContent)
+      $("fmsg").textContent = "The compass disagrees with the turn sensor by more than 12°. If you can see something on the map, point at that instead.";
+  } else {
+    const c = calNow(),
+      e = c ? c.off : declination();
+    if (!north || e == null) return;
+    d = turn(north.h + e, want);
+    if (fnd.acc !== north.acc) {
+      fnd.acc = north.acc;
+      $("fnote").textContent = findNote(o, findGoal());
+    }
+  }
+  const on = Math.abs(d) < (fnd.on ? ON_LINE * 1.6 : ON_LINE), // a little slack once there, so it doesn't flicker
+    t = on ? "On line" : `Turn ${n(Math.max(1, Math.abs(d)))}° ${d > 0 ? "right" : "left"}`;
+  fnd.on = on;
+  if ($("fbig").textContent !== t) $("fbig").textContent = t;
+  $("dFind").classList.toggle("online", on);
+  if (fnd.mark && Date.now() - fnd.at > 60000 && !$("fmsg").textContent) $("fmsg").textContent = "It has been a minute. Point at " + fnd.mark.name + " again to be sure.";
+}
+$("fgo").onclick = () => {
+  if (fnd.bad) return;
+  if (!listening) {
+    listen(true, findTurn);
+    $("fmsg").textContent = "The pointer had gone to sleep. Point again, then press Enter.";
+    return;
+  }
+  const s = steady();
+  $("fmsg").textContent = !s ? MOTION.none : s.wob > SHAKE ? "The phone was moving. Hold it still and press Enter again." : "";
+  if (!s || s.wob > SHAKE) return;
+  fnd.b = markBear(fnd.mark, pos());
+  calibrate(fnd.b);
+  if (fnd.step === "sight") {
+    const m = fnd.mark;
+    S.sight = { hole: S.hole, course: CUR.id, p: m.p, name: m.name, at: Date.now() };
+    save();
+    startWalk(s.h, fnd.b);
+    $("dFind").close();
+    return say(`Got it. Keep the phone in your hand with this screen on, then tap Find target and I'll point you to ${m.name}.`);
+  }
+  save();
+  fnd.h = s.h;
+  fnd.at = Date.now();
+  fnd.step = "turn";
+  fnd.on = false;
+  listen(true, findTurn);
+  findStep();
+};
+$("fagain").onclick = () => {
+  $("fmsg").textContent = "";
+  $("dFind").classList.remove("online");
+  if (!listening && !fnd.mark) return listen(true, findTurn), findStep(); // it was only asleep
+  if (!fnd.mark) {
+    S.sight = null;
+    listen(false);
+    save();
+    $("dFind").close();
+    return findPick();
+  }
+  fnd.step = "aim";
+  listen(true, findTurn);
+  findStep();
+};
+$("fdot").onclick = () => {
+  fnd.goal = fnd.goal !== "green" ? "green" : sightNow() ? "sight" : "dot";
+  fnd.on = false;
+  findStep();
+};
+$("dFind").addEventListener("close", () => {
+  stopTurn();
+  $("dFind").classList.remove("online");
+  fnd = {};
+});
+// ===== ball.js =====
+// ball.js: Ball. How far is my ball from the pin? Two distances from where he stands, and the angle the phone turns between them.
+// Two presses: point at the pin and press Enter, point at the ball and press Enter. Each press takes the number and the direction together.
+let bf = {};
 $("mB").onclick = () => {
   if (ball) {
     mode = mode === "ball" ? "target" : "ball";
@@ -4619,120 +5792,112 @@ $("mB").onclick = () => {
     return;
   }
   me = null;
-  if (mode !== "target") mode = "target";
+  mode = "target";
   render();
-  bf = {};
-  $("bfl").value = n(dist(pos(), flag()));
-  $("bbl").value = 60; // his usual distance to the ball when he finds it this way
-  $("bfn").textContent = S.pins[S.hole]
-    ? "From your pin. Type over it if you shoot it again."
-    : "GPS to the middle of the green. Type over it if you shoot the flag.";
-  bStep(0);
-  bf.pre = +$("bfl").value;
-  bf.exact = dist(pos(), flag());
-  $("dBall").showModal();
-  document.activeElement.blur();
-  if (!oldTests()) askFlag();
+  bf = { exact: dist(pos(), flag()), sensor: "wait" };
+  bf.pre = n(bf.exact);
+  askFlag();
+  // still inside the tap, which the iPhone needs before it shares the motion sensor
+  const mine = bf;
+  askMotion().then((bad) => {
+    if (bf !== mine) return;
+    bf.sensor = bad;
+    if (bad) padSay(`${MOTION[bad]} Use the map instead.`);
+    else if ($("dPad").open) listen(true, showTurn);
+  });
 };
-// The usual way through: flag distance, Enter, ball distance, Enter, then straight to pointing the phone. Each number starts selected, so
-// Enter alone accepts it. Cancel leaves both numbers on the screen behind, to change either one or to place the ball on the map instead.
+const showTurn = (h) => {
+    if (bf.f == null || !padNow || !padNow.aim) return;
+    const d = turn(bf.f, h);
+    setAim(Math.abs(d) < 1.5 ? "Lined up with the pin" : `Turned ${n(Math.abs(d))}° ${d > 0 ? "right" : "left"}`);
+  },
+  // The direction at this press, or a reason to press again
+  pointNow = () => {
+    if (bf.sensor) return bf.sensor === "wait" ? "Starting the sensor. Press Enter again." : `${MOTION[bf.sensor]} Use the map instead.`;
+    if (!listening) {
+      listen(true, showTurn); // it had stopped to save the battery
+      if (bf.f != null) setTimeout(askFlag, 0);
+      return "The pointer had gone to sleep. Point again, then press Enter.";
+    }
+    const s = steady();
+    if (!s) return `${MOTION.none} Use the map instead.`;
+    return s.wob > SHAKE ? "The phone was moving. Hold it still and press Enter again." : s;
+  };
 function askFlag() {
   const mine = bf;
+  bf.f = null;
   pad({
-    title: "You to flag, yards",
-    unit: S.pins[S.hole] ? "from your pin" : "GPS, middle of green",
-    val: $("bfl").value,
+    title: "1. Point at the pin",
+    unit: S.pins[S.hole] ? "yds, you to pin" : "yds, middle of green",
+    val: (bf.shown = heldNow() || nearShot() ? +r1(bf.exact) : bf.pre),
     ok: "Enter",
     gps: true,
-    done: (v) => {
-      $("bfl").value = v;
-      askBall();
+    aim: true,
+    hint: "Hold it flat, top edge at the pin",
+    clear: "Use map instead",
+    check: (v) => {
+      if (!(v >= 5 && v <= 600)) return "Enter from 5 to 600 yards to the pin.";
+      const s = pointNow();
+      if (typeof s === "string") return s;
+      bf.f = s.h;
+      bf.at = Date.now();
+      return "";
     },
-  });
-  const mineOpen = padNow;
-  // the last GPS fix can be half a minute old, so take a new one while he looks at the number
-  gpsFix(5000, () => {
-    if (bf !== mine || padNow !== mineOpen || !padNow.fresh || !$("dPad").open) return;
-    bf.exact = dist(pos(), flag());
-    bf.pre = n(bf.exact);
-    $("bfl").value = bf.pre;
-    padNow.buf = String(bf.pre);
-    padShow();
-  });
-}
-function askBall() {
-  pad({
-    title: "You to ball, yards",
-    val: $("bbl").value,
-    ok: "Enter",
-    clear: "Place on map instead",
     done: (v, side, text) => {
-      $("bbl").value = parseFloat(text) || "";
-      $(v == null ? "bskip" : "bgo").onclick(); // still inside the tap, which the iPhone needs before it shares the motion sensor
+      const d = v ?? parseFloat(text);
+      bf.fd = !(d >= 5) || d === bf.shown ? bf.exact : d; // not changed: keep the pin where it is
+      askBall(v == null);
+    },
+  });
+  const open = padNow;
+  // the last GPS fix can be half a minute old, so take a new one while he points
+  if (!heldNow() && !nearShot())
+    gpsFix(5000, () => {
+      if (bf !== mine || padNow !== open || !padNow.fresh || !$("dPad").open) return;
+      bf.exact = dist(pos(), flag());
+      bf.pre = n(bf.exact);
+      bf.shown = bf.pre;
+      padNow.buf = String(bf.pre);
+      padShow();
+    });
+}
+function askBall(byMap) {
+  pad({
+    title: byMap ? "You to your ball, yards" : "2. Point at your ball",
+    unit: byMap ? "" : "yds, you to ball",
+    val: bf.bd || 60, // his usual distance to the ball when he finds it this way
+    ok: byMap ? "Show on map" : "Enter",
+    aim: !byMap,
+    hint: "Lined up with the pin",
+    clear: byMap ? "" : "Use map instead",
+    check: (v) => {
+      if (!(v >= 2 && v <= 350)) return "Enter from 2 to 350 yards to your ball.";
+      if (byMap) return "";
+      const s = pointNow();
+      if (typeof s === "string") return s;
+      if (Date.now() - bf.at > 60000) {
+        setTimeout(() => {
+          askFlag();
+          padSay("That took over a minute. Point at the pin again.");
+        }, 0);
+        return "That took over a minute.";
+      }
+      bf.t = turn(bf.f, s.h);
+      return "";
+    },
+    done: (v, side, text) => {
+      bf.bd = v ?? (parseFloat(text) || 60);
+      stopTurn();
+      toMap(v == null || byMap ? null : bf.t);
     },
   });
 }
-$("bgo").onclick = async () => {
-  if (!bNums()) return;
-  try {
-    if (typeof DeviceOrientationEvent === "undefined") throw 0;
-    if (DeviceOrientationEvent.requestPermission && (await DeviceOrientationEvent.requestPermission()) !== "granted")
-      throw 1;
-  } catch (e) {
-    $("bmsg").textContent =
-      e === 1 || (e && e.name === "NotAllowedError")
-        ? 'Motion access is off, so the phone can\'t measure the angle. Use "Place it on the map" instead.'
-        : 'This device can\'t measure the angle. Use "Place it on the map" instead.';
-    return;
-  }
-  listen(true);
-  bStep(1);
-  setTimeout(() => {
-    if (bf.step === 1 && !yaw.length)
-      bStep(0, 'The phone isn\'t reporting which way it points. Use "Place it on the map" instead.');
-  }, 2500);
-};
-$("bf").onclick = () => {
-  const s = steady();
-  if (!s) return;
-  if (s.wob > 6) {
-    $("bmsg").textContent = "The phone was moving. Hold still and tap again.";
-    return;
-  }
-  bf.f = s.h;
-  bf.at = Date.now();
-  bStep(2);
-};
-$("bb").onclick = () => {
-  const s = steady();
-  if (!s) return;
-  if (s.wob > 6) {
-    $("bmsg").textContent = "The phone was moving. Hold still and tap again.";
-    return;
-  }
-  if (Date.now() - bf.at > 60000) {
-    bStep(1, "That took over a minute. Point at the flag again.");
-    return;
-  }
-  const t = turn(bf.f, s.h);
-  bf.t = t;
-  bStep(3);
-  $("bres").textContent = `${n(third(bf.fd, bf.bd, t))} yds`;
-  $("bdet").textContent =
-    `from your ball to the flag. The ball is ${n(Math.abs(t))}° ${t > 0 ? "right" : "left"} of the flag from where you stand.`;
-  $("bmsg").textContent = "";
-};
-$("bagain").onclick = () => {
-  listen(true);
-  bStep(1);
-};
 function toMap(t) {
-  // the flag first: a new distance moves the pin, then the ball goes at the measured angle from it
+  // the pin first: a new distance moves the pin, then the ball goes at the measured angle from it
   if (bf.fd !== bf.exact) {
-    const x = reading(bf.fd);
+    const x = takeShot(bf.fd, null, null, true);
     if (!x) {
-      $("bmsg").textContent =
-        `A flag ${n(bf.fd)} yds away isn't on hole ${S.hole + 1}'s green from here, so the ball can't go on the map.`;
+      say(`A pin ${n(bf.fd)} yds away isn't on hole ${S.hole + 1}'s green from here. Check the number and the hole.`);
       return;
     }
   }
@@ -4754,31 +5919,19 @@ function toMap(t) {
   mode = "ball";
   zoom = "hole";
   shown = "";
-  $("dBall").close();
   render();
   say(
     t == null
       ? "Slide the ball around the circle to where it lies."
-      : "If the ball looks wrong, slide it around the circle.",
+      : `Ball placed, ${n(Math.abs(t))}° ${t > 0 ? "right" : "left"} of the pin. If it looks wrong, slide it around the circle.`,
   );
 }
-$("bmap").onclick = () => toMap(bf.t);
-$("bskip").onclick = () => {
-  if (bNums()) toMap(null);
-};
-$("dBall").addEventListener("close", () => listen(false));
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && (bf.step === 1 || bf.step === 2) && $("dBall").open) {
-    yaw = [];
-    bStep(1, "Point at the flag again.");
-  }
-});
 // ===== puttview.js =====
 // puttview.js: the Putt button and its two steps.
 // "place": the whole green on the whole screen. GPS puts the ball down, and you may pace it, slide it, or slide the flag.
 // "read":  the close view of the putt, with a small map of the green in the corner that goes back to "place".
 // putting (config.js) says which step is on, or "" when neither is. While it is on, the ball is `me`, so GPS leaves it alone.
-let pv = { run: 0, state: "", acc: 0, lock: null, b: null, fit: null };
+let pv = { run: 0, state: "", acc: 0, lock: null, fit: null };
 // He stands about 2 feet behind the ball when he taps Putt, so the ball is that much nearer the flag than the phone.
 const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_BACK, 0) : p),
   // half paces up to 10, whole ones beyond; a locked distance is shown exactly as it is held
@@ -4792,8 +5945,9 @@ const ballFrom = (p) => (dist(p, flag()) > 1.5 ? move(p, bear(p, flag()), STAND_
     return !!p && dist(p, green()) < PUTT_NEAR;
   };
 function startPutt() {
-  pv = { run: pv.run + 1, state: "reading", acc: 0, lock: null, b: axis(), fit: null };
-  target = sel = ball = lock = null;
+  pv = { run: pv.run + 1, state: "reading", acc: 0, lock: null, fit: null };
+  target = sel = ball = null;
+  unlock();
   mid = false;
   putting = "place";
   mode = "putt";
@@ -4824,9 +5978,8 @@ async function locateBall() {
     pv.acc = f.acc * YD;
     put(f.p);
     pv.state = pv.acc <= 5 ? "good" : "weak";
-    // now that the spot is known, turn the map so the putt runs up the screen, and leave it so while things are adjusted
+    // now that the spot is known, make sure it is on the screen, and leave the map so while things are adjusted
     if (putting === "place") {
-      if (dist(me, flag()) > 1) pv.b = bear(me, flag());
       pv.fit = me;
       shown = "";
     }
@@ -4888,14 +6041,17 @@ function puttUI(r) {
   setHidden($("pvb"), !read);
   setHidden($("mini"), !read);
   if (!putting) return;
+  // two boxes, pin and ball. White with a closed padlock = held: the pin on its arc or at its spot, the ball at its paces
+  const L = readings(),
+    fixed = pinLocked(),
+    pinOn = fixed || L.length > 0;
+  setText("ppinv", fixed ? (sheetHeld() ? "Sheet" : "Locked") : L.length ? `${r1(L[0].d)} yds` : "Free");
   setText("pdistv", pv.lock ? paces(pv.lock, true) : paces(dist(pos(), flag())));
-  setText("pdists", pv.lock ? "Locked. Tap to change" : "To hole. Tap to enter paces");
-  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : "Slide to move the ball. Touch the flag to move the pin.");
-  $("pdistb").classList.toggle("on", !!pv.lock);
-  setHidden($("pdistl"), !pv.lock);
-  setHidden($("plk1"), !!pv.lock);
-  setHidden($("plk2"), !pv.lock);
-  setText("plockt", pv.lock ? "Unlock" : "Lock");
+  $("tpin").classList.toggle("on", pinOn);
+  $("tball").classList.toggle("on", !!pv.lock);
+  setAttr($("ppinl"), "aria-label", pinOn ? "Unlock the pin" : "Lock the pin here");
+  setAttr($("plock"), "aria-label", pv.lock ? "Unlock the ball's distance" : "Lock the ball's distance");
+  setText("ptop", `${fixed ? "Pin locked." : L.length ? "Flag slides on its arc." : pv.lock ? "Drag the flag." : "Drag the flag or the ball."} ${pv.lock ? "Ball slides on its ring." : fixed || L.length ? "Drag the ball." : ""}`.trim());
   const a = Math.max(1, n(pv.acc)),
     [dot, t] =
       pv.state === "reading"
@@ -4942,9 +6098,24 @@ function miniMap(r) {
   if (miniMap.m !== m) $("minis").innerHTML = miniMap.m = m;
 }
 $("puttb").onclick = startPutt;
-$("pclose").onclick = $("pvdone").onclick = endPutt;
+$("pclose").onclick = endPutt;
+// Done with the read: on to the next hole, with a way back for a moment. The last hole stays put.
+$("pvdone").onclick = () => {
+  endPutt();
+  const was = S.hole;
+  if (was === N() - 1) return say("That was the last hole.");
+  go(1);
+  say(`Hole ${was + 2}. Tap here to go back to hole ${was + 1}.`, () => go(was - S.hole));
+};
 $("pdistb").onclick = askPaces;
 $("plock").onclick = toggleLock;
+$("ppinb").onclick = askLaser;
+$("ppinl").onclick = () => {
+  if (pinLocked() || readings().length) return freePin();
+  setHold("hand");
+  save();
+  render();
+};
 $("pgps").onclick = () => {
   // read again from where he stands now; a paced distance is kept
   pv.run++;
@@ -4966,7 +6137,8 @@ $("mini").onclick = $("pvback").onclick = () => {
   view = null;
   render();
 };
-// Place: press anywhere and slide to move the ball; start on the flag to move the flag. A paced ball stays at its paces.
+// Place: press anywhere and slide to move the ball; start on the flag to move the flag. The flag keeps to its arc and a paced ball to its
+// paces. A tap on an arc changes its distance.
 {
   const el = $("map");
   let k = null,
@@ -4982,8 +6154,7 @@ $("mini").onclick = $("pvback").onclick = () => {
         B = xy(at(e)),
         q = ll([P[0] + B[0] - A[0], P[1] + B[1] - A[1]]);
       if (k.pin) {
-        S.pins = { ...S.pins, [S.hole]: onGreen(q) };
-        S.reads = { ...S.reads, [S.hole]: [] };
+        if (!slidePin(q)) return;
         if (pv.lock) me = move(flag(), k.from, pv.lock, 0);
       } else {
         me = pv.lock ? move(flag(), bear(flag(), q), pv.lock, 0) : q;
@@ -5000,7 +6171,7 @@ $("mini").onclick = $("pvback").onclick = () => {
       df = Math.min(Math.hypot(c[0] - f[0], c[1] - f[1]), Math.hypot(c[0] - f[0] - 8, c[1] - f[1] + 28)),
       pin = df < 30 && df < Math.hypot(c[0] - m[0], c[1] - m[1]),
       was = [me, S.pins, pv.state];
-    k = { pin, p: pin ? flag() : pos(), a: at(e), from: bear(flag(), pos()) };
+    k = { pin, p: pin ? flag() : pos(), a: at(e), from: bear(flag(), pos()), xy: [e.clientX, e.clientY], far: 0 };
     drag = "putt";
     held = () => {
       [me, S.pins, pv.state] = was;
@@ -5009,7 +6180,9 @@ $("mini").onclick = $("pvback").onclick = () => {
     el.setPointerCapture(e.pointerId);
   });
   el.addEventListener("pointermove", (e) => {
-    if (!k || drag !== "putt" || !e.isPrimary || wait) return;
+    if (!k || drag !== "putt" || !e.isPrimary) return;
+    k.far = Math.max(k.far, Math.hypot(e.clientX - k.xy[0], e.clientY - k.xy[1]));
+    if (wait || k.far < 6) return;
     wait = requestAnimationFrame(() => {
       wait = 0;
       if (k && drag === "putt") step(e);
@@ -5017,10 +6190,14 @@ $("mini").onclick = $("pvback").onclick = () => {
   });
   const end = (e) => {
     if (drag !== "putt" || !e.isPrimary) return;
+    const tap = k && k.far < 6 && e.type === "pointerup",
+      stuck = k && k.pin && pinLocked();
     k = null;
     drag = null;
     save();
     render();
+    if (tap && tapArc(e)) return;
+    if (stuck) lockedSay();
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
@@ -5068,6 +6245,21 @@ function bagUI() {
     )
     .join("");
 }
+function rollsUI() {
+  $("rolls").innerHTML = SHORTS.map(
+    (q) => `<label>${esc(q[1])} ${q[2]}<input data-roll="${q[0]}" type="number" inputmode="decimal" min="0" max="8" step="0.1" value="${r1(rollsFor(q))}"></label>`,
+  ).join("");
+}
+$("rolls").addEventListener("change", (e) => {
+  const id = e.target.dataset.roll,
+    v = parseFloat(e.target.value);
+  if (!id) return;
+  S.rolls = { ...S.rolls };
+  if (v > 0 && v <= 8) S.rolls[id] = v;
+  else delete S.rolls[id];
+  save();
+  rollsUI();
+});
 // sheets
 const open = (id) => {
   fields();
@@ -5313,8 +6505,14 @@ function play(fresh) {
     S.hole = 0;
     S.pins = sheetOn() ? { ...S.sheet.pins } : {};
     S.reads = {};
+    S.numbers = {};
+    S.chose = {};
+  S.hold = {};
   }
+  const keep = !fresh && S.lock && S.lock.hole === S.hole && Date.now() - S.lock.at < 108e5 ? S.lock : null; // 3 hours
   clearShot();
+  setLock(keep);
+  if (keep && keep.ref) target = keep.ref; // the red dot he measured to
   zoom = opening();
   view = null;
   shown = "";
@@ -5345,6 +6543,9 @@ function showCourse(id) {
   S.hole = 0;
   S.pins = {};
   S.reads = {};
+  S.numbers = {};
+  S.chose = {};
+  S.hold = {};
   gps = null;
   clearShot();
   save();
@@ -5494,6 +6695,7 @@ started = true;
 const inHand = loadCourse(CUR.id); // true when the course came with the page; otherwise its file is fetched below
 speedUI();
 bagUI();
+rollsUI();
 fields();
 // test pins are for one day only
 if (S.sheet && S.sheet.date === "test" && S.sheet.at !== today()) {
