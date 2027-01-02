@@ -1,15 +1,9 @@
-// held.js: one distance from the rangefinder, held until he lets go of it. GPS never changes a number he typed.
-// lock (config.js) = { hole, kind, d, base, p, ref }
-//   kind "you": typed on the main screen. The pin (or his red dot) stays, and he stands d yards from it.
-//   kind "pin": typed in the Pin panel. He stays, and the pin is d yards away.
+// held.js: his distance from the pin (or his red dot), typed on the main screen from the rangefinder and held until he lets go of it.
+// GPS never changes it. Distances that place the pin are another matter: see laser.js.
+// lock (config.js) = { hole, d, base, p, ref }
 //   base = where GPS, the tee or Me had him when he typed it; p = where the number puts him; ref = his red dot, if it was not the pin.
-const heldNow = () => (lock && lock.hole === S.hole && (!me || dist(me, lock.base) < 0.5) ? lock : null),
-  heldTo = (h) => h.ref || flag(),
-  // where he really stands, for a new reading: a typed spot is kept while GPS only wobbles, but not once he has walked
-  stood = () => {
-    const h = heldNow();
-    return h && dist(base(), h.base) < 10 ? (h.kind === "you" ? h.p : h.base) : base();
-  };
+const heldNow = () => (lock && lock.hole === S.hole && lock.kind !== "pin" && (!me || dist(me, lock.base) < 0.5) ? lock : null),
+  heldTo = (h) => h.ref || flag();
 function setLock(l) {
   lock = l && { at: Date.now(), ...l };
   S.lock = lock; // saved, so the number survives the phone reloading the page
@@ -18,7 +12,7 @@ const unlock = () => setLock(null);
 // The pin was moved by hand: a distance to the pin still holds, so he moves with it.
 function pinMoved() {
   const h = heldNow();
-  if (h && h.kind === "you" && !h.ref) setLock({ ...h, p: move(flag(), bear(flag(), h.p), h.d, 0) });
+  if (h && !h.ref) setLock({ ...h, p: move(flag(), bear(flag(), h.p), h.d, 0) });
 }
 // The spot on the hole's line that is d yards from q, looking from the green back to the tee. Used when GPS has no idea.
 function onLine(q, d) {
@@ -38,7 +32,7 @@ function holdYou(d, ref) {
     b = base(),
     was = dist(b, q),
     gpsKnows = me || here();
-  setLock({ hole: S.hole, kind: "you", d, base: b, p: gpsKnows ? move(q, bear(q, b), d, 0) : onLine(q, d), ref });
+  setLock({ hole: S.hole, d, base: b, p: gpsKnows ? move(q, bear(q, b), d, 0) : onLine(q, d), ref });
   save();
   sel = null;
   render();
@@ -77,13 +71,18 @@ function letGo() {
   render();
   say("Unlocked. Distances follow GPS again.");
 }
-// GPS has a good reading that puts him somewhere else: say so, and let him decide.
+// GPS has since had a good reading somewhere else, away from both where it had him then and where the number puts him: he has walked on.
+// Say so for a few seconds and let him decide.
+let doubted = { k: "", at: 0 };
 function heldDoubt() {
   const h = heldNow();
-  if (!h || me || ball || putting || mode === "pin" || !here() || gps.acc > 12) return "";
-  const d = dist(here(), heldTo(h));
-  return Math.abs(d - h.d) > 30 || dist(here(), h.base) > 30
-    ? `GPS now has you ${n(d)} yds away. Your ${r1(h.d)} is still locked. Tap to unlock it.`
-    : "";
+  if (!h || me || ball || putting || mode !== "target" || !here() || gps.acc > 12) return "";
+  if (dist(here(), h.p) < 30 || dist(here(), h.base) < 30) return "";
+  const k = [h.at, Math.round(dist(here(), h.p) / 40)].join();
+  if (doubted.k !== k) {
+    doubted = { k, at: Date.now() };
+    setTimeout(() => playing && status(), 8100);
+  }
+  return Date.now() - doubted.at < 8000 ? `GPS now has you ${n(dist(here(), heldTo(h)))} yds away. Your ${r1(h.d)} is still locked. Tap to unlock it.` : "";
 }
 $("distbox").onclick = askDist;

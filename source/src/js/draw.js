@@ -64,7 +64,7 @@ function fitGreen(r, W, Q, TOP, BOT, pt) {
     AV = Math.max(150, Q - TOP - BOT),
     fit0 = greenFitPoints(),
     GP = fit0.GP,
-    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : fit0.pts).map((p) => wrap(p, v));
+    G = (place ? [...fit0.pts, ...(pv.fit && dist(pv.fit, green()) < 45 ? [pv.fit] : [])] : r.short ? [...fit0.pts, r.p] : fit0.pts).map((p) => wrap(p, v));
   let l = Infinity,
     e = -Infinity,
     t = Infinity,
@@ -124,6 +124,10 @@ function fitHole(r, pts, W, Q, TOP, BOT) {
   return { v, k, x0: (bx[0] + bx[1]) / 2 - (W * k) / 2, y0: (bx[2] + bx[3]) / 2 - (TOP + (Q - TOP - BOT) / 2) * k };
 }
 
+// The green bull's-eye: where to send the ball. The landing spot of a chip or pitch, or the smarter target on a longer shot
+const bull = (x, y) =>
+  `<g id="bull"><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="#0b1f26" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="11" fill="#0c8a3e"/><circle cx="${x}" cy="${y}" r="6.5" fill="#fff"/><circle cx="${x}" cy="${y}" r="3" fill="#0c8a3e"/></g>`;
+
 function draw(r) {
   const box = $("map"),
     W = box.clientWidth,
@@ -139,7 +143,7 @@ function draw(r) {
         : S.tour
           ? 16
           : Math.max(80, $("sugg").offsetTop + $("sugg").offsetHeight + 6),
-    BOT = putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
+    BOT = mode === "find" ? 130 : putting === "place" ? $("pbar").offsetHeight + 8 : z === "green" && mode !== "pin" && !r.ong && !S.tour && !oldTests() ? 178 /* room for Chip/Pitch or Smart target, always, so the green keeps its size */ : z === "green" && !(r.ong && mode !== "pin") ? 104 : 66;
   press("views", z);
   const pt = z === "green" && r.ong && r.D > 0.7 && mode !== "pin" && putting !== "place",
     sz = z + (pt ? "p" : "");
@@ -345,15 +349,13 @@ function draw(r) {
   o = "";
   const [gx, gy] = P(flag()),
     [mx, my] = P(r.p);
+  if (z === "green" && !putting) o += arcMarks(P, k, W, Q, TOP, BOT);
+  {
+    const q = readings()[readings().length - 1];
+    if (mode === "pin" && q && q.alt) o += ghostFlag(...P(q.alt), "");
+    if (pinAsk && pinAsk.hole === S.hole && z === "green" && !putting && sheetPin()) o += ghostFlag(...P(sheetPin()), "Sheet");
+  }
   if (mode === "pin") {
-    const O = pos(),
-      D = dist(O, flag());
-    for (const A of heldNow() && heldNow().kind === "pin" ? arcs(O, D) : []) {
-      const w = (turn(A[0], A[1]) + 360) % 360,
-        q = [];
-      for (let i = 0; i <= 24; i++) q.push(J(P(move(O, A[0] + (w * i) / 24, D, 0))));
-      o += `<path d="M${q.join("L")}" fill="none" stroke="#0b1f26" stroke-width="5" stroke-opacity=".7" stroke-dasharray="7 7"/><path d="M${q.join("L")}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/>`;
-    }
     o += `<circle id="pdot" cx="${gx}" cy="${gy}" r="17" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
   }
   if (ball) {
@@ -362,7 +364,7 @@ function draw(r) {
     o += `<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#0b1f26" stroke-opacity=".7" stroke-width="5" stroke-dasharray="7 7"/><circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7"/><circle cx="${ox}" cy="${oy}" r="6" fill="#fff" stroke="#0a3d4a" stroke-width="3"/><text x="${ox + 11}" y="${oy + 5}" font-size="14" font-weight="700" fill="#0b1f26" stroke="#fff" stroke-width="3" paint-order="stroke">You</text>`;
   }
   const hl = heldNow();
-  if (hl && mode !== "pin" && !putting && !S.tour && !(hl.kind === "pin" && mode !== "me")) {
+  if (hl && mode !== "pin" && !putting && !S.tour) {
     // a short piece of the ring he is held on, or half of it while he slides himself around
     const c = heldTo(hl),
       b = bear(c, hl.p),
@@ -415,6 +417,15 @@ function draw(r) {
       o += `<path class="lng" d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#fff" stroke-width="6" stroke-opacity=".7" stroke-linecap="round"/><path d="M${[flag(), ...l].map((p) => J(P(p))).join("L")}" fill="none" stroke="#e0101f" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#fff" stroke="#e0101f" stroke-width="2.5"/>`;
     }
     o += `${aimLine(mx, my, ax, ay)}<path d="M${q}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${aimCross(ax, ay, 8)}`;
+  } else if (r.shot && !putting) {
+    // flight: a curve that rises off the straight line, with a shadow. Then the roll. The green bull's-eye is where to land it
+    const [lx, ly] = P(r.shot.land),
+      up = Math.hypot(lx - mx, ly - my) * (r.shot.kind === "pitch" ? 0.42 : 0.2),
+      sx = lx > mx ? -1 : 1,
+      roll = r.shot.path.map((p) => J(P(p))).join("L"),
+      fly = `M${mx} ${my}Q${(mx + lx) / 2 + sx * up} ${(my + ly) / 2 - up * 0.3} ${lx} ${ly}`;
+    o += `<path d="M${mx} ${my}L${lx} ${ly}" stroke="#0b1f26" stroke-opacity=".3" stroke-width="3" fill="none"/><path d="${fly}" fill="none" stroke="#0b1f26" stroke-opacity=".75" stroke-width="5.5" stroke-dasharray="1 9" stroke-linecap="round"/><path class="fly" d="${fly}" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/><path class="rol" d="M${roll}" fill="none" stroke="#0b1f26" stroke-opacity=".6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${roll}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    o += bull(lx, ly);
   } else if (T) {
     o += `<line x1="${mx}" y1="${my}" x2="${T[0]}" y2="${T[1]}" stroke="#fff" stroke-width="3"/>`;
     hc = r.close ? null : T;
@@ -444,6 +455,13 @@ function draw(r) {
     }
     if (Math.hypot(E3[0] - mx, E3[1] - my) > 70) lab(B[0], B[1] + 10, "" + n(hit));
   }
+  if (mode === "find")
+    for (const p of landmarks()) {
+      const [x, y] = P(p);
+      o += `<circle class="lmk" cx="${x}" cy="${y}" r="15" fill="none" stroke="#0b1f26" stroke-width="6"/><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#ff8a00" stroke-width="3.5"/>`;
+    }
+  // the smarter target, until he takes it
+  if (r.smart && !r.smart.on && mode === "target") o += bull(...P(r.smart.p));
   const on = sh && set && r.t && dist(r.t, flag()) < 1.5;
   if (T && mode !== "pin")
     o += on
@@ -451,6 +469,8 @@ function draw(r) {
       : `<circle id="tdot" cx="${T[0]}" cy="${T[1]}" r="7.5" fill="#d2391a" stroke="#fff" stroke-width="2.5"/>`;
   if (sh && set)
     o += `<ellipse id="hole" cx="${gx}" cy="${gy}" rx="5" ry="3.6" fill="#000" stroke="#fff" stroke-width="1"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M${gx} ${gy}V${gy - 38}" stroke="#0b1f26" stroke-width="2"/><path d="M${gx} ${gy - 38}l22 7.500-22 7.500z" fill="#d2391a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
+  if (z === "green" && pinLocked() && !putting)
+    o += `<g id="plkd" transform="translate(${gx + 13} ${gy - 3})"><rect x="-2" y="-4" width="17" height="21" rx="4" fill="#fff" stroke="#0b1f26" stroke-width="1"/><path d="M3.500 5.500V3.500a3 3 0 0 1 6 0V5.500" fill="none" stroke="#0a3d4a" stroke-width="1.8"/><rect x="2" y="5.500" width="9" height="7.500" rx="1.5" fill="#0a3d4a"/></g>`;
   if (mode === "me" || mode === "ball" || putting === "place")
     o += `<circle cx="${mx}" cy="${my}" r="22" fill="#fff" fill-opacity=".45" stroke="#0a3d4a" stroke-width="2.5"/>`;
   o += ball

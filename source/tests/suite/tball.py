@@ -25,6 +25,9 @@ async def main(b):
   await pg.click('#usegps');ok('GPS goes back',await J("!ball&&!me"))
   # new pin number moves the pin
   await pg.click('#mB');await aim(50);await keys(g-6);await pg.click('#padd');await aim(60);await pg.click('#padd');await pg.wait_for_timeout(200);ok('typed pin distance',abs(await J("dist(ball.o,flag())")-(g-6))<.1 and await J("turn(bear(ball.o,flag()),ball.b)")<-9);await pg.click('#usegps')
+  # a decimal or a red-dot lock, Enter twice: the pin is left alone (Fable, Jan 1, 2027)
+  for setup in ("holdYou(147.5,null)","(target=move(pos(),bear(pos(),green()),90,5),holdYou(90,target))"):
+    await J("clearShot();S.pins={};S.reads={};render()");await J(setup);await pg.click('#mB');await aim(50);await pg.click('#padd');await aim(60);await pg.click('#padd');await pg.wait_for_timeout(150);ok('Ball leaves the pin alone',await J("!S.pins[S.hole]&&!readings().length&&!!ball"));await J("$('usegps').onclick()")
   # shaking, bad numbers, map, cancel, time out, no sensor
   await pg.click('#mB');await aim(50,20,3,30);await pg.click('#padd');ok('moving phone',"moving" in await pg.inner_text('#padmsg') and '1.' in await pg.inner_text('#padt'),await pg.inner_text('#padmsg'));await aim(50);await keys(3);await pg.click('#padd');ok('silly number','5 to 600' in await pg.inner_text('#padmsg'));await keys('')if False else None
   await pg.click('#dPad [data-close]');await pg.wait_for_timeout(100);ok('Cancel stops the sensor',await pg.evaluate("__n")==0 and await J("!ball&&!listening"))

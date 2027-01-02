@@ -40,6 +40,21 @@ function bagUI() {
     )
     .join("");
 }
+function rollsUI() {
+  $("rolls").innerHTML = SHORTS.map(
+    (q) => `<label>${esc(q[1])} ${q[2]}<input data-roll="${q[0]}" type="number" inputmode="decimal" min="0" max="8" step="0.1" value="${r1(rollsFor(q))}"></label>`,
+  ).join("");
+}
+$("rolls").addEventListener("change", (e) => {
+  const id = e.target.dataset.roll,
+    v = parseFloat(e.target.value);
+  if (!id) return;
+  S.rolls = { ...S.rolls };
+  if (v > 0 && v <= 8) S.rolls[id] = v;
+  else delete S.rolls[id];
+  save();
+  rollsUI();
+});
 // sheets
 const open = (id) => {
   fields();

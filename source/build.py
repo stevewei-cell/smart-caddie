@@ -11,8 +11,8 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)));R=lambda f:open(f,encoding=
 def W(f,s):
   os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
 # The app's scripts, in load order. They share one block scope, so order only matters for code that runs at load.
-JS=['config','dom','geo','course','held','store','terrain','green','greenmap','slopes','putt','shot','pad','pins','draw','cards',
-    'weather-gps','input','compass','ball','puttview','settings','start','main']
+JS=['config','dom','geo','course','held','store','terrain','green','greenmap','slopes','putt','short','shot','smart','pad','laser','pins','draw','cards',
+    'weather-gps','input','compass','find','ball','puttview','settings','start','main']
 HOOK='/*TEST-HOOK*/'
 dump=lambda o:json.dumps(o,separators=(',',':'),ensure_ascii=False).replace('</','<\\/')
 courses=[json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob('courses/*.json'))]

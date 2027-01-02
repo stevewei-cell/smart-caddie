@@ -20,6 +20,7 @@ started = true;
 const inHand = loadCourse(CUR.id); // true when the course came with the page; otherwise its file is fetched below
 speedUI();
 bagUI();
+rollsUI();
 fields();
 // test pins are for one day only
 if (S.sheet && S.sheet.date === "test" && S.sheet.at !== today()) {

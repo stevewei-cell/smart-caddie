@@ -17,25 +17,28 @@ async def main(b):
     await pg.click('#padd')
   shot=lambda n:pg.screenshot(path=f'out/{n}.png')
   await J("loadCourse('kiahuna')");await pg.click('#play');await geo(140);await pg.click('#usegps');await pg.wait_for_timeout(4500);await pg.click('#views [data-v=green]');await shot('k0')
-  # Pin panel: the number is there at once, and through GPS that wanders 12 yards
+  # Pin panel: the number is there at once, and through GPS that wanders 8 yards while he stands there
   await pg.click('#pinb');await pg.click('#pd');await keys(147);seen=set()
   for i in range(24):
-    await geo(140+[0,3,-4,12,8][i%5],[0,2,-3][i%3]);seen.add(await pg.input_value('#pd'));await pg.wait_for_timeout(500)
-  ok('typed pin distance never changes',seen=={'147'},seen);ok('and is true on the map',abs(await J("dist(pos(),flag())")-147)<.05);ok('shown as locked',await pg.is_visible('#pdl') and await pg.inner_text('#pclr')=='Unlock');await shot('k1')
-  await pg.click('#pd');await keys(133);await pg.click('#pdone');await pg.wait_for_timeout(300);ok('Done straight after typing keeps it',await pg.inner_text('#dist')=='133');await pg.wait_for_timeout(7000);ok('still there 7 s later',await pg.inner_text('#dist')=='133',await pg.inner_text('#dl'));await shot('k2')
-  await geo(60,10,4);await pg.wait_for_timeout(13000);t=await pg.inner_text('#toast');ok('walked on: it asks, and keeps the number',await pg.inner_text('#dist')=='133' and 'Tap to unlock' in t,t);await shot('k3')
-  await pg.click('#toast');await pg.wait_for_timeout(200);d=await J("dist(here(),flag())");ok('tap unlocks',abs(float(await pg.inner_text('#dist'))-d)<1 and not await J("!!lock"),round(d,1))
-  # second reading from the new spot uses the new spot
-  await pg.click('#pinb');await pg.click('#pd');await keys(round(d)+2);await pg.wait_for_timeout(7000);ok('second reading is from where he stands now',await J("S.reads[S.hole].length")==2 and await J("dist(S.reads[S.hole][1].o,here())")<8,await J("dist(S.reads[S.hole][1].o,here())"));ok('unlock, then clear',await pg.inner_text('#pclr')=='Unlock')
-  await pg.click('#pclr');ok('after unlock',await pg.inner_text('#pclr')=='Clear pin' and await J("!!S.pins[S.hole]"));await pg.click('#pclr');ok('cleared',not await J("!!S.pins[S.hole]"))
+    await geo(140+[0,3,-4,7,5][i%5],[0,2,-3][i%3]);seen.add(await pg.input_value('#pd'));await pg.wait_for_timeout(500)
+  ok('typed pin distance never changes while he stands there',seen=={'147'},seen);await pg.click('#pd');await keys(133);await pg.click('#pdone');await pg.wait_for_timeout(300);ok('Done straight after typing keeps it',await pg.inner_text('#dist')=='133');await pg.wait_for_timeout(7000);ok('still there 7 s later',await pg.inner_text('#dist')=='133' and await pg.is_visible('#dlk'));await shot('k2')
+  await geo(60,10,4);await pg.wait_for_timeout(13000);d=await J("dist(here(),flag())");ok('he walks on: his distance follows, nothing to unlock',abs(float(await pg.inner_text('#dist'))-d)<1 and not await pg.is_visible('#dlk') and 'unlock' not in await pg.inner_text('#toast'),round(d))
   # way off: the number still wins
-  await geo(150,0,4);await pg.click('#usegps');await pg.wait_for_timeout(4500);await pg.click('#pinb');await pg.click('#pd');await keys(195);await pg.wait_for_timeout(7500);ok('GPS 45 yds out: pin stays on the green, he moves',await pg.input_value('#pd')=='195' and await J("inside(flag(),greenPoly())") and abs(await J("dist(pos(),flag())")-195)<.1);await pg.click('#pclr');await pg.click('#pdone')
+  await J("S.reads={};S.pins={};render()");await geo(150,0,4);await pg.click('#usegps');await pg.wait_for_timeout(4500);await pg.click('#pinb');await pg.click('#pd');await keys(195);await pg.wait_for_timeout(7500);ok('GPS 45 yds out: pin stays on the green, he moves',await pg.input_value('#pd')=='195' and await J("inside(flag(),greenPoly())") and abs(await J("dist(pos(),flag())")-195)<.1);await pg.click('#pclr');await pg.click('#pinb') if not await J("mode=='pin'") else None;await pg.click('#pdone');await J("unlock();render()")
   # main screen
   await pg.click('#next');await geo(165,8,30);await pg.click('#usegps');await pg.wait_for_timeout(9000);await pg.click('#distbox');await shot('k4');await keys(152);await pg.wait_for_timeout(200)
   ok('main screen number',await pg.inner_text('#dist')=='152' and await pg.is_visible('#dlk') and abs(await J("dist(pos(),flag())")-152)<.05,(await pg.inner_text('#dl'),await pg.inner_text('#pl')));ok('pin did not move',not await J("!!S.pins[S.hole]"));await shot('k5')
   for i in range(8):
     await geo(160+i,i,25);await pg.wait_for_timeout(1500)
   ok('GPS does not change it',await pg.inner_text('#dist')=='152')
+  # GPS 38 yds out when he types, then good and agreeing with him: nothing to ask. Later he walks on: it asks, for a few seconds
+  await J("clearShot();render()");await geo(190,0,6);await pg.click('#usegps');await pg.wait_for_timeout(9000);await pg.click('#distbox');await keys(152);await geo(151,0,4);await pg.wait_for_timeout(12000);ok('GPS comes to agree: no message','unlock' not in await pg.inner_text('#toast'),await pg.inner_text('#toast'));await geo(90,0,4)
+  for _ in range(60):
+    t=await pg.inner_text('#toast')
+    if 'unlock' in t:break
+    await pg.wait_for_timeout(300)
+  ok('walked on: it asks and keeps the number',await pg.inner_text('#dist')=='152' and 'Tap to unlock' in t,t);await pg.wait_for_timeout(9000);ok('and stops asking after 8 s','unlock' not in await pg.inner_text('#toast') and await pg.inner_text('#dist')=='152')
+  await J("clearShot();render()");await geo(165,8,30);await pg.click('#usegps');await pg.wait_for_timeout(9000);await pg.click('#distbox');await keys(152)
   # slide round
   await pg.click('#mM');b0=await J("bear(flag(),pos())");bx=await pg.locator('#mdot').bounding_box();await pg.mouse.move(bx['x']+9,bx['y']+9);await pg.mouse.down();await pg.mouse.move(bx['x']+60,bx['y']+9,steps=5);await pg.wait_for_timeout(100);await pg.mouse.up();await pg.wait_for_timeout(100)
   ok('Me slides at the same distance',abs(await J("dist(pos(),flag())")-152)<.05 and abs(await J("turn(%f,bear(flag(),pos()))"%b0))>2);await shot('k6');await pg.click('#mT')
@@ -52,6 +55,6 @@ async def main(b):
       await pg.click('#pinb');await pg.click(f'#pinp [data-t="{t}"]');p=await J("view.k");await pg.click('#pdone');K.append((round(p,4),round(await J("view.k"),4)))
     ok(f'green {h+1} keeps its size',len(set(K))==1,K)
   # Done goes to the next hole
-  await J("S.hole=2;clearShot();me=move(flag(),axis()+180,6,0);render()");await pg.click('#puttb');await pg.wait_for_timeout(8600);await pg.click('#pread');await pg.wait_for_timeout(200);await pg.click('#pvdone');await pg.wait_for_timeout(200);ok('Done: next hole',await J("S.hole")==3,await pg.inner_text('#toast'));await shot('k7');await pg.click('#toast');ok('and back',await J("S.hole")==2)
+  await J("S.hole=2;clearShot();me=move(flag(),axis()+180,6,0);render()");await pg.click('#puttb');await pg.wait_for_timeout(8600);await pg.click('#pread');await pg.wait_for_timeout(200);await pg.click('#pvdone');await pg.wait_for_timeout(200);ok('Done: next hole',await J("S.hole")==3,await pg.inner_text('#toast'));await shot('k7');await pg.click('#next');await pg.click('#toast');ok('and back, even after tapping ahead',await J("S.hole")==2)
   ok('page errors',not errs,errs);print('FAILED' if bad else 'errs []',bad)
 run(main)

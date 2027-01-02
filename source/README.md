@@ -16,6 +16,7 @@ src/js/*.js       the app, concatenated in the order listed in build.py into one
   dom             page writes that skip unchanged content (setText, setHTML, flushText)
   geo             lat/lon <-> metres, dist, bear, move, inside (with bounding boxes)
   course          selected course, tees, handicap strokes, hole line, position, bag
+  held            one typed distance, held until he unlocks it (lock in config.js)
   store           course files saved on the phone (Cache API); which courses are switched on
   terrain         elevation, lies, roll            green     green outline, middle, pin-sheet numbers
   greenmap        false fronts, tiers, splits      slopes    slope arrows, drop-offs
@@ -125,3 +126,11 @@ hash: phones fetch the new file when they next have a signal and use the saved o
 `python3 tools/course_update.py <id> <site folder>` checks the course, then writes only `courses/<id>.json` and `courses/index.json` in that folder
 (`test/`, or the top folder for the live page). Commit and push those two files. Phones fetch the index at start and when they wake, and offer the new map
 with one tap. Test: `tests/suite/tidx.py`. The Putt steps, number pad and pin panel are tested by `tests/suite/tview.py`.
+
+## 1.7 additions
+- `held.js`: a distance typed on the main screen moves the player and is never changed by GPS.
+- `laser.js`: distances typed in the Pin screen are arcs (`S.reads`, at most two); two lock the pin at their crossing. `S.numbers` = pins typed from a sheet.
+- `compass.js`: motion sensor and compass, shared by Ball and Find green. It stops by itself after two minutes.
+- `find.js`: Find green. `DECL` holds magnetic declination by region; add a row for a course outside Hawaii or Northern California.
+- `short.js`: chips and pitches inside 50 yards. `SHORTS` holds roll per pace of carry (rule of 12, the 50° as 10) and the judgment-based error sizes.
+- `smart.js`: the smarter target. `ROUGH`, `PUTTS` and `SM` are judgment built on published strokes-gained tables, not his own rounds.

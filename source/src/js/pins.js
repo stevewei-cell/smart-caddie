@@ -1,56 +1,4 @@
 // pins.js: placing the flag from rangefinder readings, pin sheets (links), and the Pin panel.
-// Put the flag D yards away. The flag must be on the green, so if GPS disagrees by a little, your spot moves instead of the flag.
-// from = where he stands; hold = he gave this number, so it stays until he unlocks it
-function setPin(D, b, { from, hold = true } = {}) {
-  const h = heldNow(),
-    o0 = from || (h ? (h.kind === "you" ? h.p : h.base) : base()),
-    F = frontBack(o0, green());
-  if (!F || !(D >= 5)) return false;
-  const V = greenPoly().map((q) => dist(o0, q)),
-    lo = Math.min(...V) + 1.5,
-    hi = Math.max(...V) - 1.5,
-    miss = D < lo ? D - lo : D > hi ? D - hi : 0;
-  if (Math.abs(miss) > 20) return false;
-  const o = miss ? move(o0, bear(o0, green()), -miss, 0) : o0,
-    t = b ?? bear(o, flag()),
-    A = arc(o, D, t);
-  if (!A) return false;
-  S.pins = { ...S.pins, [S.hole]: move(o, clampB(t, A), D, 0) };
-  if (hold) setLock({ hole: S.hole, kind: "pin", d: D, base: base(), p: o });
-  else pinMoved();
-  mid = false;
-  target = null;
-  sel = null;
-  save();
-  return { miss };
-}
-function reading(D) {
-  // a distance typed from your rangefinder: remember it with where you stood, and cross it with earlier ones
-  const o = stood(),
-    s = Math.hypot(1, me ? 4 : here() ? Math.max(2.5, (gps.acc * YD) / 1.5) : 5),
-    L = (S.reads[S.hole] || []).filter((q) => dist(q.o, o) > 15).slice(-3),
-    A = [...L, { o, d: D, s }];
-  const x = setPin(D, undefined, { from: o });
-  if (!x) return x;
-  S.reads = { ...S.reads, [S.hole]: A };
-  let c = null;
-  if (L.length) {
-    c = cross(A);
-    // use the best spot whatever its accuracy, and say how good it is and what limits it
-    if (c && c.fit < 2.2) {
-      const y = setPin(D, bear(pos(), c.p), { from: o });
-      if (y) {
-        c.used = true;
-        A[A.length - 1].pm = c.pm;
-        A[A.length - 1].res = c.pm <= PM ? "" : spread(A, c.p) < LINE_DEG ? "line" : "gps";
-      }
-    } else if (c && c.fit >= 2.2) c.bad = true;
-    if (!(c && c.used)) A[A.length - 1].res = c && c.bad ? "bad" : "line";
-    if (c) c.res = A[A.length - 1].res;
-  }
-  save();
-  return { ...x, c };
-}
 // The widest angle at the flag between any two of the spots you shot it from. Opposite sides of the flag (180°) are in line too.
 const spread = (R, p) => {
   let w = 0;
@@ -60,10 +8,6 @@ const spread = (R, p) => {
       w = Math.max(w, Math.min(t, 180 - t));
     }
   return w;
-};
-const LIMIT = {
-  line: " Your spots were nearly in line, so left and right are the least sure.",
-  gps: " GPS is weak here, which limits it.",
 };
 // ---- where the flag must be, given every rangefinder reading on this hole. Each spot on the green is weighed by how well it fits
 // all the distances, allowing for GPS error. Returns the best spot and how far off it could be in its least certain direction.
@@ -215,6 +159,7 @@ function readSheet(t) {
   if (playing && sheetOn()) {
     S.pins = { ...S.pins, ...pins };
     S.reads = {};
+    S.chose = {};
     unlock();
     target = null;
     mid = false;
@@ -306,42 +251,38 @@ const hashPins = () => {
   takeSheet(t);
 };
 addEventListener("hashchange", hashPins);
-const pinAt = (D, b, typed, hold) => {
-  const h = heldNow(),
-    x = typed ? reading(D) : setPin(D, b, { hold: hold || (!!h && h.kind === "pin") });
-  if (x && !typed) {
-    const L = S.reads[S.hole];
-    if (L && L.length && L[L.length - 1].pm) {
-      L[L.length - 1].slid = true;
-      save();
-    }
-  }
-  if (!x) say(`${n(D)} yds doesn't reach this green from here. Check the number and the hole.`);
-  else if (x.c && x.c.used) {
-    say(
-      `Placed from ${S.reads[S.hole].length} readings, good to about ${Math.max(2, Math.ceil(x.c.pm))} yds.${LIMIT[x.c.res] || ""} Slide it if you see better.`,
-    );
-  } else if (x.c && x.c.bad)
-    say("These distances don't agree with each other. Check the numbers, or clear the pin and start again.");
-  else if (x.c) say("Your spots are too nearly in line to tell left from right. Shoot again from farther to the side.");
-  else if (Math.abs(x.miss) >= 3) say(`GPS was about ${n(Math.abs(x.miss))} yds off, so your spot moved to match.`);
+// The pin D yards from him on the bearing b, or as near as the green allows. Not a reading: only moves the pin.
+function setPin(D, b) {
+  const q = readings()[0],
+    o = q ? q.o : pos(),
+    f = fitSpot(D, o);
+  if (!f) return false;
+  const t = b ?? bear(f.o, flag()),
+    A = arc(f.o, D, t);
+  if (!A) return false;
+  putPin(move(f.o, clampB(t, A), D, 0));
+  target = null;
+  mid = false;
+  sel = null;
+  save();
   render();
-  return x;
-};
+  return true;
+}
 const FA = () => Math.atan(S.finger / S.arm) / DEG;
 function pinUI() {
-  const o = pos(),
-    p = flag(),
-    D = dist(o, p),
-    b = bear(o, p),
+  const L = readings(),
+    last1 = L[L.length - 1],
+    o = L.length === 1 ? last1.o : pos(),
     E2 = sides(o),
-    h = heldNow();
-  // the number he typed, exactly, for as long as it is locked. Otherwise the live distance
-  const v = String(h && !h.ref ? r1(h.d) : n(D));
+    b = bear(o, flag()),
+    h = heldNow(),
+    here1 = nearShot(),
+    v = String(pdWait != null ? r1(pdWait) : here1 ? r1(here1.d) : h && !h.ref ? r1(h.d) : n(dist(pos(), flag())));
   if ($("pd").value !== v && !pdTyped) $("pd").value = v;
-  setHidden($("pdl"), !(h && !h.ref));
-  $("pclr").textContent = h ? "Unlock" : "Clear pin";
-  setHidden($("pclr"), !h && !S.pins[S.hole]);
+  setHidden($("pdl"), !pinLocked());
+  $("pclr").textContent = L.length ? "Unlock" : "Clear pin";
+  setHidden($("pclr"), !L.length && !S.pins[S.hole]);
+  $("pinp").classList.toggle("fixed", pinLocked());
   $("pside")
     .querySelectorAll("button")
     .forEach((e) => e.setAttribute("aria-pressed", +e.dataset.s === side));
@@ -349,30 +290,14 @@ function pinUI() {
   const f = n((Math.abs(turn(side < 0 ? E2[0] : E2[1], b)) / FA()) * 2) / 2;
   $("pf").textContent = f % 1 ? (f > 1 ? Math.floor(f) : "") + "½" : f;
   $("pf").dataset.v = f;
-  const R = S.reads[S.hole] || [],
-    z = R[R.length - 1],
-    mv = z ? dist(z.o, stood()) : 0;
-  const q = !z
-    ? ""
-    : z.pm
-      ? z.slid
-        ? `Placed from ${R.length} readings, then moved by you.`
-        : `Placed from ${R.length} readings, good to about ${Math.max(2, Math.ceil(z.pm))} yds.${LIMIT[z.res] || ""}`
-      : z.res === "bad"
-        ? "Your distances don't agree. Check the numbers, or clear the pin and start again."
-        : z.res === "line"
-          ? "Not placed yet: your spots are too nearly in line. Shoot again from farther to the side."
-          : "1 reading so far. Shoot again from well off to one side to place it.";
   $("ped").textContent = pdChecking
-    ? "Placed. Checking where you stand, hold still…"
-    : !z
-    ? "Drag the pin to where you see it, or type your rangefinder distance."
-    : mv > 15
-      ? z.pm
-        ? q + " Shoot again from here to double-check it."
-        : `You have moved ${n(mv)} yds. Shoot the pin again and type it to cross-check.`
-      : q;
-  $("ped").classList.toggle("ok", !!(z && z.pm && !z.slid));
+    ? "Checking where you stand, hold still…"
+    : !L.length
+      ? "Drag the pin to where you see it, or type your rangefinder distance."
+      : L.length < 2
+        ? `The pin slides along your ${r1(last1.d)}-yard arc. Shoot it again from well off to one side to pin it down. Tap the arc to change it.`
+        : `Pin locked from ${r1(L[0].d)} and ${r1(last1.d)}, good to about ${last1.pm} yds.${last1.line ? " Left and right are the least sure." : ""} ${last1.alt ? "It could also be at the white flag: tap it to switch." : "Tap an arc to change it."}`;
+  $("ped").classList.toggle("ok", pinLocked());
 }
 $("slb").onclick = () => {
   S.full = !S.full;
@@ -403,25 +328,22 @@ $("pdone").onclick = () => {
   render();
 };
 $("pclr").onclick = () => {
-  if (heldNow()) return letGo();
-  const q = { ...S.pins };
-  delete q[S.hole];
-  S.pins = q;
-  {
-    const w = { ...S.reads };
-    delete w[S.hole];
-    S.reads = w;
+  if (readings().length) return freePin();
+  for (const k of ["pins", "numbers"]) {
+    const q = { ...S[k] };
+    delete q[S.hole];
+    S[k] = q;
   }
-  unlock();
   mode = "target";
   shown = "";
   save();
   render();
-  say("Flag is back in the middle of the green.");
+  say("The pin is back in the middle of the green.");
 };
 $("pd").addEventListener("focus", () => $("pd").select());
 let pdTyped = false,
-  pdChecking = false;
+  pdChecking = false, // a careful GPS fix is under way for the number just typed
+  pdWait = null; // ...and that number can't be placed until it arrives
 $("pd").addEventListener("input", () => {
   pdTyped = true;
 });
@@ -430,42 +352,22 @@ const pdTake = () => {
   pdTyped = false;
   const v = parseFloat($("pd").value);
   if (!Number.isFinite(v)) return render();
-  // The number counts at once. Where he stands matters too, so a careful GPS fix follows and the pin is placed again from there; the
-  // number itself never changes.
-  const before = [S.pins, S.reads, lock],
-    put = () => {
-      const x = pinAt(v, null, true);
-      // GPS must be well out: he trusts the rangefinder, so keep the pin and move him
-      if (!x && Math.abs(dist(stood(), flag()) - v) < 80) {
-        setLock({ hole: S.hole, kind: "you", d: v, base: base(), p: move(flag(), bear(flag(), base()), v, 0) });
-        say("GPS looks well out, so the pin stayed and your spot moved to match.");
-      }
-      render();
-    };
-  const stay = me || !here() || oldTests();
-  put();
-  if (stay) return;
-  const hole = S.hole,
-    mine = lock;
-  pdChecking = true;
-  pinUI();
-  gpsFix(6000).then((f) => {
-    pdChecking = false;
-    if (f && mine && lock === mine && S.hole === hole && !drag) {
-      S.pins = before[0];
-      S.reads = before[1];
-      setLock(before[2] && before[2].kind === "pin" && dist(f.p, before[2].base) > 10 ? null : before[2]);
-      put();
-    } else if (playing) render();
-  });
+  shoot(v);
 };
 // The three numbers under the green, as on the pro shop's pin sheet: yards from the middle, yards on, yards from the nearer side.
 function pinByNumbers(on, u, sd) {
   const x = fromSheet(on, 0, Math.max(0, u), sd);
   if (!x) return say("That spot could not be found on this green.");
-  S.pins = { ...S.pins, [S.hole]: x.p };
-  S.reads = { ...S.reads, [S.hole]: [] };
-  unlock();
+  S.numbers = { ...S.numbers, [S.hole]: x.p };
+  const c = { ...S.chose };
+  delete c[S.hole];
+  S.chose = c;
+  // numbers from a pin sheet, after the laser: if they disagree, he chooses
+  if (readings().length) sheetCheck();
+  if (!pinAsk) {
+    setReads([]);
+    putPin(x.p);
+  }
   target = null;
   mid = false;
   sel = null;
@@ -517,17 +419,24 @@ $("pd").addEventListener("keydown", (e) => {
 $("pinp").addEventListener("click", (e) => {
   const t = e.target.closest("button");
   if (!t) return;
-  const o = pos(),
-    D = dist(o, flag()),
+  const L = readings(),
+    q = L[L.length - 1],
+    o = L.length === 1 ? q.o : pos(),
+    D = L.length === 1 ? q.d : dist(o, flag()),
     A = arc(o, D, bear(o, flag()));
-  if (t.dataset.y) pinAt(Math.round(D) + +t.dataset.y, null, false, true);
-  else if (t.dataset.t && A) pinAt(D, A[0] + ((turn(A[0], A[1]) + 360) % 360) * t.dataset.t);
-  else if (t.dataset.s) {
+  // + and −: a yard on the newest distance, from the spot it was shot; with no distance yet, just move the pin a yard
+  if (t.dataset.y) return q ? takeShot(Math.round(q.d) + +t.dataset.y, L.length - 1, q.at, true) : setPin(Math.round(D) + +t.dataset.y);
+  if (t.dataset.s) {
     side = +t.dataset.s;
-    render();
-  } else if (t.dataset.f && A) {
+    return render();
+  }
+  if (!t.dataset.t && !t.dataset.f) return;
+  if (pinLocked()) return lockedSay();
+  if (!A) return;
+  if (t.dataset.t) setPin(D, A[0] + ((turn(A[0], A[1]) + 360) % 360) * t.dataset.t);
+  else {
     const v = Math.max(0, +$("pf").dataset.v + +t.dataset.f),
       E2 = sides(o);
-    pinAt(D, side < 0 ? E2[0] + v * FA() : E2[1] - v * FA());
+    setPin(D, side < 0 ? E2[0] + v * FA() : E2[1] - v * FA());
   }
 });

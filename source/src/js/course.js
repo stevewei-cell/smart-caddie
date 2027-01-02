@@ -200,7 +200,9 @@ const atCourse = (p) => dist(p, COURSE.center) < 2600,
   base = () => me || here() || path()[0],
   pos = () => {
     const h = heldNow(); // held.js
-    return h ? h.p : base();
+    if (h) return h.p;
+    const q = nearShot(); // laser.js
+    return q ? q.o : base();
   };
 const flag = () => S.pins[S.hole] || green(),
   goal = () => (mid ? green() : flag()),

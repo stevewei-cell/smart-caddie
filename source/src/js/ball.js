@@ -45,7 +45,7 @@ function askFlag() {
   pad({
     title: "1. Point at the pin",
     unit: S.pins[S.hole] ? "yds, you to pin" : "yds, middle of green",
-    val: heldNow() ? r1(bf.exact) : bf.pre,
+    val: (bf.shown = heldNow() || nearShot() ? +r1(bf.exact) : bf.pre),
     ok: "Enter",
     gps: true,
     aim: true,
@@ -61,17 +61,18 @@ function askFlag() {
     },
     done: (v, side, text) => {
       const d = v ?? parseFloat(text);
-      bf.fd = !(d >= 5) || d === bf.pre ? bf.exact : d;
+      bf.fd = !(d >= 5) || d === bf.shown ? bf.exact : d; // not changed: keep the pin where it is
       askBall(v == null);
     },
   });
   const open = padNow;
   // the last GPS fix can be half a minute old, so take a new one while he points
-  if (!heldNow())
+  if (!heldNow() && !nearShot())
     gpsFix(5000, () => {
       if (bf !== mine || padNow !== open || !padNow.fresh || !$("dPad").open) return;
       bf.exact = dist(pos(), flag());
       bf.pre = n(bf.exact);
+      bf.shown = bf.pre;
       padNow.buf = String(bf.pre);
       padShow();
     });
@@ -110,7 +111,7 @@ function askBall(byMap) {
 function toMap(t) {
   // the pin first: a new distance moves the pin, then the ball goes at the measured angle from it
   if (bf.fd !== bf.exact) {
-    const x = reading(bf.fd);
+    const x = takeShot(bf.fd, null, null, true);
     if (!x) {
       say(`A pin ${n(bf.fd)} yds away isn't on hole ${S.hole + 1}'s green from here. Check the number and the hole.`);
       return;

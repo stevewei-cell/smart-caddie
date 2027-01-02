@@ -3,6 +3,7 @@ const clearShot = () => {
   putting = "";
   pv.run++;
   target = me = sel = ball = null;
+  shortPick = "";
   unlock();
   mid = false;
 };
@@ -254,17 +255,13 @@ function onGreen(q) {
   const step = (e) => {
     const q = add(k.p, k.a, at(e));
     if (k.m === "pin") {
-      const L = S.reads[S.hole],
-        h = heldNow(),
-        on = h && h.kind === "pin",
-        w = bear(k.o, q),
-        A = on ? arc(k.o, k.d, w) : null;
-      if (L && L.length) L[L.length - 1].slid = true;
-      if (!on) {
-        S.pins = { ...S.pins, [S.hole]: onGreen(q) };
-        pinMoved();
-      }
-      if (A) S.pins = { ...S.pins, [S.hole]: move(k.o, clampB(w, A), k.d, 0) };
+      const L = readings();
+      if (pinLocked()) return;
+      if (L.length) {
+        const w = bear(L[0].o, q),
+          A = arc(L[0].o, L[0].d, w);
+        if (A) putPin(move(L[0].o, clampB(w, A), L[0].d, 0));
+      } else putPin(onGreen(q));
     } else {
       ball = { ...ball, b: bear(ball.o, q) };
       me = move(ball.o, ball.b, ball.d, 0);
@@ -274,12 +271,10 @@ function onGreen(q) {
   el.addEventListener("pointerdown", (e) => {
     if ((mode !== "pin" && mode !== "ball") || !e.isPrimary || e.button) return;
     if (mode === "pin") {
-      if (!S.pins[S.hole]) pinAt(dist(pos(), flag()));
-      const o = pos(),
-        p = flag(),
+      const p = flag(),
         was = S.pins,
         l0 = lock;
-      k = { m: "pin", o, p, d: dist(o, p), a: at(e) };
+      k = { m: "pin", p, a: at(e), xy: [e.clientX, e.clientY] };
       held = () => {
         S.pins = was;
         setLock(l0);
@@ -314,8 +309,19 @@ function onGreen(q) {
     }
   };
   el.addEventListener("pointerup", (e) => {
+    const from = k && drag === k.m && k.xy,
+      far = from ? Math.hypot(e.clientX - from[0], e.clientY - from[1]) : 0,
+      was = held;
+    if (from && far < 8) {
+      // a tap, not a slide
+      if (typeof was === "function") was();
+      end(e);
+      tapArc(e);
+      return;
+    }
     if (k && drag === k.m) step(e);
     end(e);
+    if (from && pinLocked()) lockedSay();
   });
   el.addEventListener("pointercancel", end);
 }

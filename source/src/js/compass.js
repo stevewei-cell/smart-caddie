@@ -4,7 +4,8 @@ let yaw = [], // the last second and a half of [time, heading]
   north = null, // the iPhone's own compass: { h: degrees from magnetic north, acc: how far out it may be, t }
   listening = false,
   listenT = 0,
-  onTurn = null;
+  onTurn = null,
+  onSleep = null; // what to tell him when it stops by itself
 const LISTEN_MS = 120000,
   SHAKE = 6; // degrees the phone may wobble in the half second before a tap
 // Which way the phone points: the top edge, so tilting it side to side doesn't matter. Only when it stands nearly upright, the back camera.
@@ -29,7 +30,10 @@ const listen = (on, each) => {
   onTurn = on ? each || null : null;
   clearTimeout(listenT);
   // never left running: it stops by itself after two minutes, and whenever the phone is locked
-  if (on) listenT = setTimeout(() => listen(false), LISTEN_MS);
+  if (on) listenT = setTimeout(() => {
+      listen(false);
+      if (onSleep) onSleep();
+    }, LISTEN_MS);
   if (on === listening) return;
   listening = on;
   yaw = [];

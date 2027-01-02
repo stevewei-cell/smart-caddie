@@ -34,6 +34,7 @@ function render() {
     r = solve(false, quick),
     sug = sel ? solve(true, quick) : r,
     T = S.tour;
+  if (r.c && !oldTests()) r.smart = quick ? last && last.smart : smartTarget(r);
   last = r;
   if (sug.auto) r.auto = sug.auto;
   {
@@ -62,12 +63,15 @@ function render() {
   const pinOff = S.pins[S.hole] && r.t && dist(r.t, flag()) > 1.5;
   const h0 = heldNow(),
     // is the number on show the one he typed?
-    mine0 = !!h0 && !r.ong && !!r.t && Math.abs(r.D - h0.d) < 0.6 && dist(r.t, heldTo(h0)) < 1.5;
-  distCell(mine0, (mine0 && dist(r.t, flag()) < 1.5 ? "To pin" : "To target") + (pinOff && nearG && !mine0 ? ` · Pin ${n(dist(r.p, flag()))}` : ""));
-  if (mine0) setText("dist", r1(h0.d));
+    shot0 = h0 ? null : nearShot(),
+    typed0 = h0 || shot0,
+    mine0 = !!typed0 && !r.ong && !!r.t && Math.abs(r.D - typed0.d) < 0.6 && dist(r.t, h0 ? heldTo(h0) : flag()) < 1.5;
+  distCell(mine0, (mine0 && dist(r.t, flag()) < 1.5 ? "To pin" : "To target"));
+  if (mine0) setText("dist", r1(typed0.d));
+  if (h0) setHidden($("dlk"), false); // his spot is held, even while the number shown is for something else
   setText("fb", nearG
     ? F
-      ? `F ${n(F[0])} · M ${n(dist(r.p, green()))} · B ${n(F[1])}`
+      ? `F ${n(F[0])} · ${pinOff && !mine0 ? `Pin ${n(dist(r.p, flag()))}` : `M ${n(dist(r.p, green()))}`} · B ${n(F[1])}`
       : "On the green"
     : `${n(r.dg)} to ${S.pins[S.hole] && !mid ? "pin" : "green"}`);
   const w = r.t && !r.close && dist(r.t, r.g) < 30 ? (r.w !== undefined ? r.w : safeWindow(r.p, r.t)) : null;
@@ -269,6 +273,10 @@ function render() {
     setText("dpt", L.length ? "Drop-off: " + L.map((x) => `${x[0]} ${x[1]} ft`).join(", ") : "");
   }
   puttCard(r);
+  shortCard(r);
+  smartUI(r);
+  findUI(r);
+  askUI();
   puttUI(r);
   flushText(); // before draw() measures the card
   draw(r);

@@ -115,7 +115,7 @@ function puttUI(r) {
   if (!putting) return;
   setText("pdistv", pv.lock ? paces(pv.lock, true) : paces(dist(pos(), flag())));
   setText("pdists", pv.lock ? "Locked. Tap to change" : "To hole. Tap to enter paces");
-  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : "Slide to move the ball. Touch the pin to move it.");
+  setText("ptop", pv.lock ? "Slide the ball around the pin. Its distance is locked." : pinLocked() ? "Slide to move the ball. The pin is locked." : "Slide to move the ball. Touch the pin to move it.");
   $("pdistb").classList.toggle("on", !!pv.lock);
   setHidden($("pdistl"), !pv.lock);
   setHidden($("plk1"), !!pv.lock);
@@ -174,7 +174,7 @@ $("pvdone").onclick = () => {
   const was = S.hole;
   if (was === N() - 1) return say("That was the last hole.");
   go(1);
-  say(`Hole ${was + 2}. Tap here to go back to hole ${was + 1}.`, () => go(-1));
+  say(`Hole ${was + 2}. Tap here to go back to hole ${was + 1}.`, () => go(was - S.hole));
 };
 $("pdistb").onclick = askPaces;
 $("plock").onclick = toggleLock;
@@ -231,7 +231,7 @@ $("mini").onclick = $("pvback").onclick = () => {
       f = px(flag()),
       m = px(pos()),
       df = Math.min(Math.hypot(c[0] - f[0], c[1] - f[1]), Math.hypot(c[0] - f[0] - 8, c[1] - f[1] + 28)),
-      pin = df < 30 && df < Math.hypot(c[0] - m[0], c[1] - m[1]),
+      pin = !pinLocked() && df < 30 && df < Math.hypot(c[0] - m[0], c[1] - m[1]),
       was = [me, S.pins, pv.state];
     k = { pin, p: pin ? flag() : pos(), a: at(e), from: bear(flag(), pos()) };
     drag = "putt";

@@ -85,6 +85,7 @@ const DEF = {
   stimp: 10,
   speeds: { pgcc: { by: "s", v: 10 } },
   toe: 12,
+  rolls: {}, // paces of roll for each pace of carry, by short-game shot, where he has measured his own: see short.js
   finger: 0.7,
   arm: 24,
   shots: "",
@@ -97,7 +98,9 @@ const DEF = {
   round: 0,
   wx: null,
   pins: {},
-  reads: {},
+  reads: {}, // rangefinder distances to the pin, by hole: see laser.js
+  numbers: {},
+  chose: {},
   sheet: null,
   lock: null, // a typed distance that is still held: see held.js
 };

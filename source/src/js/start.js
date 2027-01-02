@@ -22,10 +22,13 @@ function play(fresh) {
     S.hole = 0;
     S.pins = sheetOn() ? { ...S.sheet.pins } : {};
     S.reads = {};
+    S.numbers = {};
+    S.chose = {};
   }
   const keep = !fresh && S.lock && S.lock.hole === S.hole && Date.now() - S.lock.at < 108e5 ? S.lock : null; // 3 hours
   clearShot();
   setLock(keep);
+  if (keep && keep.ref) target = keep.ref; // the red dot he measured to
   zoom = opening();
   view = null;
   shown = "";
@@ -56,6 +59,8 @@ function showCourse(id) {
   S.hole = 0;
   S.pins = {};
   S.reads = {};
+  S.numbers = {};
+  S.chose = {};
   gps = null;
   clearShot();
   save();

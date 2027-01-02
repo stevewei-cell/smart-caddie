@@ -221,6 +221,11 @@ function solve(noPick, quick) {
       };
     }
   }
+  // off the green and close: a chip or a pitch, unless he has picked a club or a spot of his own
+  if (!own && !target && !S.tour && !oldTests() && patch() && dist(p, g) <= SHORT_MAX && lying(p) !== "water") {
+    const q = shortGame(p, g);
+    if (q) return { p, g, dg, t: g, D: dg, b: bear(p, g), kind: "green", close: true, short: q, shot: q[shortPick] || q.first };
+  }
   if (D < 8) return { p, g, dg, t, D, b, kind, close: true };
   const all = clubs.map((x) => ({ x, ...sim(x, c) }));
   const w = dist(t, g) < 30 ? safeWindow(p, t) : null,
